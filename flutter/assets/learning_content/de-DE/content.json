@@ -1,0 +1,343 @@
+{
+  "locale": "de-DE",
+  "version": 1,
+  "worlds": [
+    {
+      "id": "alphabet_forest",
+      "published": true,
+      "modules": [
+        {
+          "id": "letter_explorer",
+          "title": "Buchstaben-Forscher",
+          "subtitle": "Buchstaben finden",
+          "activities": [
+            "alphabet_letters_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number_city",
+      "published": true,
+      "modules": [
+        {
+          "id": "counting_market",
+          "title": "Zählmarkt",
+          "subtitle": "Obst auf dem Markt zählen",
+          "activities": [
+            "number_counting_001"
+          ]
+        },
+        {
+          "id": "addition_adventure",
+          "title": "Plus-Abenteuer",
+          "subtitle": "Gruppen zusammenzählen",
+          "activities": [
+            "number_addition_001"
+          ]
+        },
+        {
+          "id": "subtraction_island",
+          "title": "Minus-Insel",
+          "subtitle": "Etwas wegnehmen",
+          "activities": [
+            "number_subtract_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discovery_galaxy",
+      "published": false,
+      "modules": []
+    },
+    {
+      "id": "creativity_island",
+      "published": false,
+      "modules": []
+    }
+  ],
+  "activities": [
+    {
+      "id": "alphabet_letters_001",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "Buchstaben-Forscher",
+      "questions": [
+        {
+          "prompt": "Finde das B",
+          "options": [
+            "D",
+            "B",
+            "P",
+            "R"
+          ],
+          "answer": "B",
+          "hint": "Das B hat einen langen Strich und zwei Bäuche.",
+          "praise": "B wie Ball!"
+        },
+        {
+          "prompt": "Finde das A",
+          "options": [
+            "H",
+            "A",
+            "V",
+            "N"
+          ],
+          "answer": "A",
+          "hint": "Das A sieht aus wie ein spitzes Zelt.",
+          "praise": "A wie Apfel!"
+        },
+        {
+          "prompt": "Finde das Ä",
+          "options": [
+            "A",
+            "Ä",
+            "O",
+            "Ö"
+          ],
+          "answer": "Ä",
+          "hint": "Das Ä ist ein A mit zwei Punkten oben.",
+          "praise": "Ä wie Äpfel!"
+        },
+        {
+          "prompt": "Finde das M",
+          "options": [
+            "W",
+            "N",
+            "M",
+            "H"
+          ],
+          "answer": "M",
+          "hint": "Das M hat oben zwei Berge.",
+          "praise": "M wie Mond!"
+        },
+        {
+          "prompt": "Finde das S",
+          "options": [
+            "C",
+            "Z",
+            "G",
+            "S"
+          ],
+          "answer": "S",
+          "hint": "Das S schlängelt sich wie eine Schlange.",
+          "praise": "S wie Sonne!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_001",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "Zählmarkt",
+      "questions": [
+        {
+          "prompt": "Wie viele Äpfel?",
+          "object": "apple",
+          "count": 5,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 5! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Autos?",
+          "object": "car",
+          "count": 3,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 3! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Sterne?",
+          "object": "star",
+          "count": 6,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "answer": 6,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 6! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Bälle?",
+          "object": "ball",
+          "count": 4,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "answer": 4,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 4! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Vögel?",
+          "object": "bird",
+          "count": 2,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "answer": 2,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 2! Super gezählt!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_001",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "Plus-Abenteuer",
+      "questions": [
+        {
+          "prompt": "Wie viele Autos sind es zusammen?",
+          "object": "car",
+          "a": 2,
+          "b": 3,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "Zähle alle zusammen. Fang bei 2 an und zähl weiter.",
+          "praise": "2 + 3 = 5. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind es zusammen?",
+          "object": "apple",
+          "a": 1,
+          "b": 2,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Zähle alle zusammen. Fang bei 1 an und zähl weiter.",
+          "praise": "1 + 2 = 3. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind es zusammen?",
+          "object": "star",
+          "a": 3,
+          "b": 3,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "answer": 6,
+          "hint": "Zähle alle zusammen. Fang bei 3 an und zähl weiter.",
+          "praise": "3 + 3 = 6. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind es zusammen?",
+          "object": "ball",
+          "a": 4,
+          "b": 1,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "Zähle alle zusammen. Fang bei 4 an und zähl weiter.",
+          "praise": "4 + 1 = 5. Toll gerechnet!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_001",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "Minus-Insel",
+      "questions": [
+        {
+          "prompt": "Wie viele Vögel sind noch da?",
+          "object": "bird",
+          "a": 5,
+          "b": 2,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "5 − 2 = 3. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind noch da?",
+          "object": "apple",
+          "a": 4,
+          "b": 1,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "4 − 1 = 3. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind noch da?",
+          "object": "star",
+          "a": 6,
+          "b": 2,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "answer": 4,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "6 − 2 = 4. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind noch da?",
+          "object": "ball",
+          "a": 3,
+          "b": 1,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "answer": 2,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "3 − 1 = 2. Gut gemacht!"
+        }
+      ]
+    }
+  ]
+}

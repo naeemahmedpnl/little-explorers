@@ -1,0 +1,343 @@
+{
+  "locale": "en-GB",
+  "version": 1,
+  "worlds": [
+    {
+      "id": "alphabet_forest",
+      "published": true,
+      "modules": [
+        {
+          "id": "letter_explorer",
+          "title": "Letter Explorer",
+          "subtitle": "Find and match letters",
+          "activities": [
+            "alphabet_letters_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number_city",
+      "published": true,
+      "modules": [
+        {
+          "id": "counting_market",
+          "title": "Counting Market",
+          "subtitle": "Count the fruit at the market",
+          "activities": [
+            "number_counting_001"
+          ]
+        },
+        {
+          "id": "addition_adventure",
+          "title": "Addition Adventure",
+          "subtitle": "Join groups together",
+          "activities": [
+            "number_addition_001"
+          ]
+        },
+        {
+          "id": "subtraction_island",
+          "title": "Subtraction Island",
+          "subtitle": "Take some away",
+          "activities": [
+            "number_subtract_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discovery_galaxy",
+      "published": false,
+      "modules": []
+    },
+    {
+      "id": "creativity_island",
+      "published": false,
+      "modules": []
+    }
+  ],
+  "activities": [
+    {
+      "id": "alphabet_letters_001",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "Letter Explorer",
+      "questions": [
+        {
+          "prompt": "Find the letter B",
+          "options": [
+            "D",
+            "B",
+            "P",
+            "R"
+          ],
+          "answer": "B",
+          "hint": "B has a tall line and two round bumps.",
+          "praise": "B says “buh” — like ball!"
+        },
+        {
+          "prompt": "Find the letter A",
+          "options": [
+            "H",
+            "A",
+            "V",
+            "N"
+          ],
+          "answer": "A",
+          "hint": "A looks like a pointy tent.",
+          "praise": "A says “a” — like apple!"
+        },
+        {
+          "prompt": "Find the letter M",
+          "options": [
+            "W",
+            "N",
+            "M",
+            "H"
+          ],
+          "answer": "M",
+          "hint": "M has two pointy hills on top.",
+          "praise": "M says “mmm” — like moon!"
+        },
+        {
+          "prompt": "Find the letter S",
+          "options": [
+            "C",
+            "Z",
+            "G",
+            "S"
+          ],
+          "answer": "S",
+          "hint": "S curves like a snake.",
+          "praise": "S says “sss” — like sun!"
+        },
+        {
+          "prompt": "Find the letter D",
+          "options": [
+            "B",
+            "P",
+            "O",
+            "D"
+          ],
+          "answer": "D",
+          "hint": "D has a straight back and one big round tummy.",
+          "praise": "D says “duh” — like dog!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_001",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "Counting Market",
+      "questions": [
+        {
+          "prompt": "How many apples?",
+          "object": "apple",
+          "count": 5,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 5! Super counting!"
+        },
+        {
+          "prompt": "How many cars?",
+          "object": "car",
+          "count": 3,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 3! Super counting!"
+        },
+        {
+          "prompt": "How many stars?",
+          "object": "star",
+          "count": 6,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "answer": 6,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 6! Super counting!"
+        },
+        {
+          "prompt": "How many balls?",
+          "object": "ball",
+          "count": 4,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "answer": 4,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 4! Super counting!"
+        },
+        {
+          "prompt": "How many birds?",
+          "object": "bird",
+          "count": 2,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "answer": 2,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 2! Super counting!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_001",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "Addition Adventure",
+      "questions": [
+        {
+          "prompt": "How many cars in all?",
+          "object": "car",
+          "a": 2,
+          "b": 3,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "Count all of them together. Start at 2, then count on.",
+          "praise": "2 + 3 = 5. Great adding!"
+        },
+        {
+          "prompt": "How many apples in all?",
+          "object": "apple",
+          "a": 1,
+          "b": 2,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Count all of them together. Start at 1, then count on.",
+          "praise": "1 + 2 = 3. Great adding!"
+        },
+        {
+          "prompt": "How many stars in all?",
+          "object": "star",
+          "a": 3,
+          "b": 3,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "answer": 6,
+          "hint": "Count all of them together. Start at 3, then count on.",
+          "praise": "3 + 3 = 6. Great adding!"
+        },
+        {
+          "prompt": "How many balls in all?",
+          "object": "ball",
+          "a": 4,
+          "b": 1,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "Count all of them together. Start at 4, then count on.",
+          "praise": "4 + 1 = 5. Great adding!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_001",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "Subtraction Island",
+      "questions": [
+        {
+          "prompt": "How many birds are left?",
+          "object": "bird",
+          "a": 5,
+          "b": 2,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Count only the ones that stayed.",
+          "praise": "5 − 2 = 3. Well done!"
+        },
+        {
+          "prompt": "How many apples are left?",
+          "object": "apple",
+          "a": 4,
+          "b": 1,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "Count only the ones that stayed.",
+          "praise": "4 − 1 = 3. Well done!"
+        },
+        {
+          "prompt": "How many stars are left?",
+          "object": "star",
+          "a": 6,
+          "b": 2,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "answer": 4,
+          "hint": "Count only the ones that stayed.",
+          "praise": "6 − 2 = 4. Well done!"
+        },
+        {
+          "prompt": "How many balls are left?",
+          "object": "ball",
+          "a": 3,
+          "b": 1,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "answer": 2,
+          "hint": "Count only the ones that stayed.",
+          "praise": "3 − 1 = 2. Well done!"
+        }
+      ]
+    }
+  ]
+}

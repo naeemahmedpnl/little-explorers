@@ -1,0 +1,343 @@
+{
+  "locale": "ur-PK",
+  "version": 1,
+  "worlds": [
+    {
+      "id": "alphabet_forest",
+      "published": true,
+      "modules": [
+        {
+          "id": "letter_explorer",
+          "title": "حروف کی پہچان",
+          "subtitle": "حروف تلاش کریں",
+          "activities": [
+            "alphabet_letters_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number_city",
+      "published": true,
+      "modules": [
+        {
+          "id": "counting_market",
+          "title": "گنتی بازار",
+          "subtitle": "بازار میں پھل گنیں",
+          "activities": [
+            "number_counting_001"
+          ]
+        },
+        {
+          "id": "addition_adventure",
+          "title": "جمع کی مہم",
+          "subtitle": "گروہ ملائیں",
+          "activities": [
+            "number_addition_001"
+          ]
+        },
+        {
+          "id": "subtraction_island",
+          "title": "تفریق کا جزیرہ",
+          "subtitle": "کچھ کم کریں",
+          "activities": [
+            "number_subtract_001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discovery_galaxy",
+      "published": false,
+      "modules": []
+    },
+    {
+      "id": "creativity_island",
+      "published": false,
+      "modules": []
+    }
+  ],
+  "activities": [
+    {
+      "id": "alphabet_letters_001",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "حروف کی پہچان",
+      "questions": [
+        {
+          "prompt": "حرف ب تلاش کریں",
+          "options": [
+            "پ",
+            "ب",
+            "ث",
+            "ت"
+          ],
+          "answer": "ب",
+          "hint": "ب کے نیچے صرف ایک نقطہ ہوتا ہے۔",
+          "praise": "شاباش! ب سے بکری۔"
+        },
+        {
+          "prompt": "حرف ا تلاش کریں",
+          "options": [
+            "ا",
+            "ل",
+            "د",
+            "ر"
+          ],
+          "answer": "ا",
+          "hint": "الف سیدھی کھڑی لکیر ہے۔",
+          "praise": "شاباش! ا سے انار۔"
+        },
+        {
+          "prompt": "حرف ت تلاش کریں",
+          "options": [
+            "ب",
+            "ث",
+            "ت",
+            "پ"
+          ],
+          "answer": "ت",
+          "hint": "ت کے اوپر دو نقطے ہوتے ہیں۔",
+          "praise": "شاباش! ت سے تتلی۔"
+        },
+        {
+          "prompt": "حرف ج تلاش کریں",
+          "options": [
+            "ح",
+            "خ",
+            "چ",
+            "ج"
+          ],
+          "answer": "ج",
+          "hint": "ج کے پیٹ میں ایک نقطہ ہوتا ہے۔",
+          "praise": "شاباش! ج سے جہاز۔"
+        },
+        {
+          "prompt": "حرف س تلاش کریں",
+          "options": [
+            "ش",
+            "س",
+            "ص",
+            "ض"
+          ],
+          "answer": "س",
+          "hint": "س کے اوپر کوئی نقطہ نہیں ہوتا۔",
+          "praise": "شاباش! س سے سیب۔"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_001",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "گنتی بازار",
+      "questions": [
+        {
+          "prompt": "سیب کی تعداد بتائیں",
+          "object": "apple",
+          "count": 5,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "ہر ایک کو گنتے ہوئے چھوئیں — آخری عدد آپ کا جواب ہے۔",
+          "praise": "جی ہاں — ۵! زبردست گنتی!"
+        },
+        {
+          "prompt": "گاڑیوں کی تعداد بتائیں",
+          "object": "car",
+          "count": 3,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "ہر ایک کو گنتے ہوئے چھوئیں — آخری عدد آپ کا جواب ہے۔",
+          "praise": "جی ہاں — ۳! زبردست گنتی!"
+        },
+        {
+          "prompt": "ستاروں کی تعداد بتائیں",
+          "object": "star",
+          "count": 6,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "answer": 6,
+          "hint": "ہر ایک کو گنتے ہوئے چھوئیں — آخری عدد آپ کا جواب ہے۔",
+          "praise": "جی ہاں — ۶! زبردست گنتی!"
+        },
+        {
+          "prompt": "گیندوں کی تعداد بتائیں",
+          "object": "ball",
+          "count": 4,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "answer": 4,
+          "hint": "ہر ایک کو گنتے ہوئے چھوئیں — آخری عدد آپ کا جواب ہے۔",
+          "praise": "جی ہاں — ۴! زبردست گنتی!"
+        },
+        {
+          "prompt": "پرندوں کی تعداد بتائیں",
+          "object": "bird",
+          "count": 2,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "answer": 2,
+          "hint": "ہر ایک کو گنتے ہوئے چھوئیں — آخری عدد آپ کا جواب ہے۔",
+          "praise": "جی ہاں — ۲! زبردست گنتی!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_001",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "جمع کی مہم",
+      "questions": [
+        {
+          "prompt": "سب گاڑیوں کی کل تعداد کیا ہے؟",
+          "object": "car",
+          "a": 2,
+          "b": 3,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "سب کو ملا کر گنیں۔ ۲ سے شروع کریں اور آگے گنیں۔",
+          "praise": "۲ + ۳ = ۵۔ شاباش!"
+        },
+        {
+          "prompt": "سب سیب کی کل تعداد کیا ہے؟",
+          "object": "apple",
+          "a": 1,
+          "b": 2,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "سب کو ملا کر گنیں۔ ۱ سے شروع کریں اور آگے گنیں۔",
+          "praise": "۱ + ۲ = ۳۔ شاباش!"
+        },
+        {
+          "prompt": "سب ستاروں کی کل تعداد کیا ہے؟",
+          "object": "star",
+          "a": 3,
+          "b": 3,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "answer": 6,
+          "hint": "سب کو ملا کر گنیں۔ ۳ سے شروع کریں اور آگے گنیں۔",
+          "praise": "۳ + ۳ = ۶۔ شاباش!"
+        },
+        {
+          "prompt": "سب گیندوں کی کل تعداد کیا ہے؟",
+          "object": "ball",
+          "a": 4,
+          "b": 1,
+          "options": [
+            4,
+            5,
+            6
+          ],
+          "answer": 5,
+          "hint": "سب کو ملا کر گنیں۔ ۴ سے شروع کریں اور آگے گنیں۔",
+          "praise": "۴ + ۱ = ۵۔ شاباش!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_001",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "تفریق کا جزیرہ",
+      "questions": [
+        {
+          "prompt": "باقی پرندوں کی تعداد کیا ہے؟",
+          "object": "bird",
+          "a": 5,
+          "b": 2,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "صرف وہ گنیں جو باقی رہ گئے۔",
+          "praise": "۵ − ۲ = ۳۔ بہت خوب!"
+        },
+        {
+          "prompt": "باقی سیب کی تعداد کیا ہے؟",
+          "object": "apple",
+          "a": 4,
+          "b": 1,
+          "options": [
+            2,
+            3,
+            4
+          ],
+          "answer": 3,
+          "hint": "صرف وہ گنیں جو باقی رہ گئے۔",
+          "praise": "۴ − ۱ = ۳۔ بہت خوب!"
+        },
+        {
+          "prompt": "باقی ستاروں کی تعداد کیا ہے؟",
+          "object": "star",
+          "a": 6,
+          "b": 2,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "answer": 4,
+          "hint": "صرف وہ گنیں جو باقی رہ گئے۔",
+          "praise": "۶ − ۲ = ۴۔ بہت خوب!"
+        },
+        {
+          "prompt": "باقی گیندوں کی تعداد کیا ہے؟",
+          "object": "ball",
+          "a": 3,
+          "b": 1,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "answer": 2,
+          "hint": "صرف وہ گنیں جو باقی رہ گئے۔",
+          "praise": "۳ − ۱ = ۲۔ بہت خوب!"
+        }
+      ]
+    }
+  ]
+}

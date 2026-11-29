@@ -1,0 +1,371 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router/routes.dart';
+import '../../../app/session/app_session_cubit.dart';
+import '../../../core/design_system/app_colors.dart';
+import '../../../core/design_system/app_metrics.dart';
+import '../../../core/design_system/app_theme.dart';
+import '../../../core/design_system/widgets/clay.dart';
+import '../../../core/design_system/widgets/pip_mascot.dart';
+import '../../../core/utils/digits.dart';
+import '../../../l10n/l10n.dart';
+import '../bloc/overview_cubit.dart';
+import '../domain/learning_content.dart';
+import 'world_style.dart';
+
+/// Home: the adventure map with the four worlds on a winding path.
+class MapPage extends StatelessWidget {
+  const MapPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final session = context.watch<AppSessionCubit>().state;
+    return Scaffold(
+      backgroundColor: AppColors.bgSky,
+      body: SafeArea(
+        child: BlocBuilder<OverviewCubit, OverviewState>(
+          builder: (context, overview) {
+            final content = overview.content;
+            return Column(
+              children: [
+                _TopBar(
+                  nickname: session.profile?.nickname ?? l10n.explorer,
+                  stars: overview.progress.totalStars,
+                  soundOn: session.settings.soundOn,
+                ),
+                Expanded(
+                  child: content == null
+                      ? const Center(child: CircularProgressIndicator())
+                      : _WorldPath(content: content, overview: overview),
+                ),
+                if (overview.upNext case final next?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s4),
+                    child: _UpNextCard(activity: next),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.nickname, required this.stars, required this.soundOn});
+
+  final String nickname;
+  final int stars;
+  final bool soundOn;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context);
+    final session = context.read<AppSessionCubit>();
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.s4),
+      child: Row(
+        children: [
+          // The name pill takes all free room (no Spacer competing for it).
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 14, 4),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(99),
+                  boxShadow: const [BoxShadow(color: Color(0xFFA9C7E6), offset: Offset(0, 4))],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CircleAvatar(
+                      radius: 20,
+                      backgroundColor: Color(0xFFFFE1C7),
+                      child: PipMascot(size: 34, animate: false),
+                    ),
+                    const SizedBox(width: AppSpacing.s2),
+                    Flexible(
+                      child: Text(
+                        nickname,
+                        style: context.text.titleLarge!.copyWith(fontSize: 17),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s2),
+          ClayPressable(
+            color: AppColors.surface,
+            shade: const Color(0xFFA9C7E6),
+            radius: 99,
+            depth: AppClay.sm,
+            height: AppSpacing.minTouchTarget,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
+            onTap: () => context.push(Routes.rewards),
+            semanticLabel: '${l10n.rewardsTitle}: ${l10n.starsEarned(stars)}',
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.star_rounded, color: AppColors.accent, size: 26),
+                const SizedBox(width: AppSpacing.s1),
+                Text(localizeDigits(stars, locale), style: context.typo.tile(18)),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s2),
+          ClayIconButton(
+            icon: soundOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+            semanticLabel: soundOn ? l10n.soundOn : l10n.soundOff,
+            shade: const Color(0xFFA9C7E6),
+            onPressed: () => session.updateSettings(session.state.settings.copyWith(soundOn: !soundOn)),
+          ),
+          const SizedBox(width: AppSpacing.s2),
+          ClayIconButton(
+            icon: Icons.lock_outline_rounded,
+            semanticLabel: l10n.parentArea,
+            shade: const Color(0xFFA9C7E6),
+            onPressed: () => context.push(Routes.gate(next: Routes.parent)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WorldPath extends StatelessWidget {
+  const _WorldPath({required this.content, required this.overview});
+
+  final LearningContent content;
+  final OverviewState overview;
+
+  @override
+  Widget build(BuildContext context) {
+    final worlds = content.worlds;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Zig-zag from the bottom; mirrored for right-to-left languages.
+        Offset position(int i) {
+          final t = worlds.length == 1 ? .5 : i / (worlds.length - 1);
+          final leftSide = i.isEven != rtl;
+          return Offset(box.maxWidth * (leftSide ? .27 : .73), box.maxHeight * (.82 - t * .68));
+        }
+
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: CustomPaint(painter: _PathPainter([for (var i = 0; i < worlds.length; i++) position(i)])),
+            ),
+            for (var i = 0; i < worlds.length; i++)
+              Positioned(
+                left: position(i).dx - 75,
+                top: position(i).dy - 80,
+                width: 150,
+                child: _WorldNode(
+                  world: worlds[i],
+                  completed: overview.completedIn(worlds[i]),
+                  isCurrent: overview.upNext?.worldId == worlds[i].id,
+                  floatPhase: i * .7,
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _PathPainter extends CustomPainter {
+  _PathPainter(this.points);
+
+  final List<Offset> points;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (points.length < 2) return;
+    final path = Path()..moveTo(points.first.dx, points.first.dy);
+    for (var i = 1; i < points.length; i++) {
+      final a = points[i - 1];
+      final b = points[i];
+      final midY = (a.dy + b.dy) / 2;
+      path.cubicTo(a.dx, midY, b.dx, midY, b.dx, b.dy);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = Colors.white.withValues(alpha: .55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 16
+        ..strokeCap = StrokeCap.round,
+    );
+    final dot = Paint()..color = Colors.white;
+    for (final metric in path.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += 16) {
+        final tangent = metric.getTangentForOffset(d);
+        if (tangent != null) canvas.drawCircle(tangent.position, 2.5, dot);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PathPainter old) => old.points != points;
+}
+
+class _WorldNode extends StatefulWidget {
+  const _WorldNode({required this.world, required this.completed, required this.isCurrent, required this.floatPhase});
+
+  final LearningWorld world;
+  final int completed;
+  final bool isCurrent;
+  final double floatPhase;
+
+  @override
+  State<_WorldNode> createState() => _WorldNodeState();
+}
+
+class _WorldNodeState extends State<_WorldNode> with SingleTickerProviderStateMixin {
+  late final AnimationController _float = AnimationController(vsync: this, duration: const Duration(seconds: 4));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.reduceMotion ? _float.stop() : _float.repeat();
+  }
+
+  @override
+  void dispose() {
+    _float.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context);
+    final style = WorldStyle.of(widget.world.id);
+    final name = WorldStyle.name(l10n, widget.world.id);
+    final open = widget.world.published;
+    final total = widget.world.activityIds.length;
+    final status = open
+        ? l10n.doneCount(localizeDigits(widget.completed, locale), localizeDigits(total, locale))
+        : l10n.comingSoon;
+    final size = widget.isCurrent ? 124.0 : 108.0;
+
+    final disc = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: style.color,
+        shape: BoxShape.circle,
+        border: widget.isCurrent ? Border.all(color: Colors.white, width: 5) : null,
+        boxShadow: [BoxShadow(color: style.shade, offset: const Offset(0, 9))],
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Icon(style.icon, size: size * .52, color: Colors.white.withValues(alpha: .95)),
+          if (!open)
+            const PositionedDirectional(
+              top: 0,
+              end: 0,
+              child: CircleAvatar(
+                radius: 17,
+                backgroundColor: AppColors.ink,
+                child: Icon(Icons.lock_rounded, size: 17, color: Colors.white),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    return AnimatedBuilder(
+      animation: _float,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, -6 * math.sin((_float.value + widget.floatPhase) * 2 * math.pi)),
+        child: child,
+      ),
+      child: Semantics(
+        button: open,
+        label: '$name, $status',
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: open ? () => context.push(Routes.world(widget.world.id)) : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              disc,
+              const SizedBox(height: AppSpacing.s3),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s1),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  boxShadow: const [BoxShadow(color: Color(0xFFA9C7E6), offset: Offset(0, 3))],
+                ),
+                child: Column(
+                  children: [
+                    Text(name, style: context.text.titleLarge!.copyWith(fontSize: 15), textAlign: TextAlign.center),
+                    Text(status, style: context.text.labelSmall!.copyWith(color: AppColors.ink3, letterSpacing: 0)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _UpNextCard extends StatelessWidget {
+  const _UpNextCard({required this.activity});
+
+  final Activity activity;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = WorldStyle.of(activity.worldId);
+    return ClayPressable(
+      color: AppColors.surface,
+      shade: const Color(0xFFA9C7E6),
+      radius: AppRadius.xl,
+      depth: AppClay.lg - 1,
+      height: 88,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
+      onTap: () => context.push(Routes.activity(activity.id)),
+      semanticLabel: '${context.l10n.play}: ${activity.title}',
+      child: Row(
+        children: [
+          Container(
+            width: 60,
+            height: 60,
+            decoration: BoxDecoration(
+              color: style.color.withValues(alpha: .2),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Icon(style.icon, color: style.shade, size: 32),
+          ),
+          const SizedBox(width: AppSpacing.s3),
+          Expanded(child: Text(activity.title, style: context.text.titleLarge, maxLines: 2)),
+          const CircleAvatar(
+            radius: 28,
+            backgroundColor: AppColors.primary,
+            child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 32),
+          ),
+        ],
+      ),
+    );
+  }
+}
