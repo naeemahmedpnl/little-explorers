@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:little_explorers/app/app.dart';
 import 'package:little_explorers/core/database/app_database.dart';
 import 'package:little_explorers/features/learning/data/progress_repository.dart';
+import 'package:little_explorers/features/offline/content_packs.dart';
 import 'package:little_explorers/features/profile/data/profile_repository.dart';
 import 'package:little_explorers/features/profile/domain/profile.dart';
 import 'package:little_explorers/features/sync/sync_repository.dart';
@@ -26,6 +29,7 @@ void main() {
           content: FakeContentRepository(testContent),
           progress: ProgressRepository(db),
           sync: const DisabledSyncRepository(),
+          packStore: PackStore(Directory.systemTemp.createTempSync('packs')),
           useGoogleFonts: false,
         ),
       ),

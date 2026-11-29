@@ -50,15 +50,18 @@ class _Card extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.only(bottom: AppSpacing.s4),
-    padding: padding,
-    decoration: BoxDecoration(
+  // Material (not a coloured DecoratedBox) so ListTile ink splashes show.
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.s4),
+    child: Material(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      border: Border.all(color: AppColors.line),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        side: const BorderSide(color: AppColors.line),
+      ),
+      child: Padding(padding: padding, child: child),
     ),
-    child: child,
   );
 }
 
@@ -131,6 +134,14 @@ class ParentDashboardPage extends StatelessWidget {
                     title: Text(l10n.settings),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push(Routes.parentSettings),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.download_for_offline_outlined),
+                    title: Text(l10n.offlineLibrary),
+                    subtitle: Text(l10n.offlineLibraryBody),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push(Routes.parentOffline),
                   ),
                   const Divider(height: 1),
                   ListTile(

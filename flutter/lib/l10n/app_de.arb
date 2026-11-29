@@ -4,7 +4,6 @@
   "tagline": "Lernen. Spielen. Entdecken.",
   "letsExplore": "Los geht's",
   "loadingBackpack": "Der Rucksack wird gepackt…",
-
   "welcomeTitle": "Hallo! Ich bin Pip.",
   "welcomeBody": "Little Explorers ist für Kinder von 4 bis 8 Jahren. Bitte richte die App mit einem Erwachsenen ein.",
   "welcomeNoAds": "Keine Werbung in Lektionen",
@@ -14,7 +13,6 @@
   "welcomeNoAccount": "Kein Kinderkonto nötig",
   "welcomeNoAccountBody": "Keine Namen, E-Mails, Fotos oder Standorte",
   "imAGrownUp": "Ich bin erwachsen",
-
   "grownUpsOnly": "Nur für Erwachsene",
   "gateAskGrownUp": "Bitte frag einen Erwachsenen!",
   "gateInstruction": "Tippe diese Zahlen der Reihe nach",
@@ -27,7 +25,6 @@
   "tryAgain": "Nochmal versuchen",
   "backToPlaying": "Zurück zum Spielen",
   "continueLabel": "Weiter",
-
   "setupTitle": "Richte deinen Entdecker ein",
   "setupSubtitle": "Wir passen die Aktivitäten an das richtige Niveau an.",
   "ageBand": "Altersgruppe",
@@ -36,7 +33,6 @@
   "nicknameOptional": "Spitzname (optional)",
   "nicknameHelp": "Nimm einen lustigen Namen — nie den echten Namen deines Kindes.",
   "startAdventure": "Abenteuer starten",
-
   "explorer": "Entdecker",
   "worldAlphabetForest": "Buchstabenwald",
   "worldNumberCity": "Zahlenstadt",
@@ -49,7 +45,6 @@
   "soundOff": "Ton aus",
   "play": "Spielen",
   "locked": "Gesperrt",
-
   "listenAgain": "Nochmal hören",
   "almostTryAgain": "Fast! Versuch es nochmal",
   "greatJob": "Super gemacht!",
@@ -58,7 +53,6 @@
   "questionProgress": "Frage {current} von {total}",
   "answerCorrect": "{label}, richtig",
   "answerWrong": "{label}, nicht dieses",
-
   "youDidIt": "Geschafft!",
   "starsEarned": "{count, plural, =1{1 Stern} other{{count} Sterne}}",
   "scoreLine": "{correct} von {total} beim ersten Mal richtig",
@@ -69,13 +63,11 @@
   "recommendPractice": "Ein bisschen mehr Übung hilft.",
   "recommendContinue": "Bereit für das nächste Abenteuer!",
   "recommendHarder": "Wow! Probier als Nächstes etwas Schwereres.",
-
   "rewardsTitle": "Meine Schatztruhe",
   "starsCollected": "Sterne gesammelt",
   "collectAtOwnPace": "Sammle in deinem Tempo",
   "noStarsYet": "Deine Truhe wartet auf Schätze!",
   "findFirstStar": "Meinen ersten Stern finden",
-
   "parentDashboardTitle": "Fortschritt",
   "kidMode": "Kindermodus",
   "activitiesLabel": "Aktivitäten",
@@ -86,7 +78,6 @@
   "noLearningYetBody": "Der Fortschritt erscheint nach der ersten Aktivität deines Kindes.",
   "settings": "Einstellungen",
   "privacyCenter": "Datenschutz",
-
   "voiceNarration": "Sprachausgabe",
   "voiceNarrationBody": "Pip liest Anweisungen vor",
   "soundEffects": "Soundeffekte",
@@ -94,7 +85,6 @@
   "reduceMotionBody": "Weniger Animationen",
   "breakReminder": "Pausen-Erinnerung",
   "breakReminderBody": "Pip schlägt nach 20 Minuten eine Pause vor",
-
   "privacyPrivateByDefault": "Standardmäßig privat",
   "privacyPrivateByDefaultBody": "Der Lernfortschritt bleibt auf diesem Gerät, außer du aktivierst die Sicherung.",
   "privacyWhatWeKeep": "Was wir speichern",
@@ -110,5 +100,31 @@
   "deleteAllConfirmBody": "Sterne, Abzeichen und Fortschritt auf diesem Gerät werden entfernt. Das kann nicht rückgängig gemacht werden.",
   "cancel": "Abbrechen",
   "delete": "Löschen",
-  "dataDeleted": "Alle Lerndaten auf diesem Gerät wurden gelöscht."
+  "dataDeleted": "Alle Lerndaten auf diesem Gerät wurden gelöscht.",
+  "activityErrorTitle": "Dieses Abenteuer ging nicht auf",
+  "activityErrorBody": "Versuch es nochmal oder wähle ein anderes Abenteuer auf der Karte.",
+  "contentErrorTitle": "Pip findet die Karte nicht",
+  "contentErrorBody": "Beim Laden der Lektionen ist etwas schiefgelaufen.",
+  "playSound": "Laut {sound} abspielen",
+  "traceAreaLabel": "Nachspur-Feld für {letter}. Fang bei Punkt 1 an.",
+  "tracedPercent": "{percent} % nachgespurt",
+  "watchMe": "Schau zu",
+  "startOver": "Neu anfangen",
+  "offlineLibrary": "Offline-Bibliothek",
+  "offlineIntro": "Lektionen in diesen Sprachen funktionieren ohne Internet.",
+  "packBuiltIn": "Integriert",
+  "packDownloaded": "Heruntergeladen",
+  "packDownload": "Herunterladen",
+  "packUpdate": "Aktualisieren",
+  "packDownloading": "Wird geladen…",
+  "packRemove": "Entfernen",
+  "packSizeMb": "{mb} MB",
+  "packVersion": "Version {version}",
+  "catalogUnavailable": "Online-Pakete können gerade nicht geprüft werden. Integrierte Lektionen funktionieren weiter.",
+  "errorNoInternetTitle": "Keine Internetverbindung",
+  "errorNoInternetBody": "Verbinde dich mit WLAN, um Pakete zu laden. Integrierte Lektionen funktionieren weiter.",
+  "errorDownloadFailed": "Download fehlgeschlagen. Der Lernfortschritt ist nicht betroffen.",
+  "errorDownloadDamaged": "Der Download war beschädigt und wurde nicht gespeichert. Bitte versuch es nochmal.",
+  "errorStorageFull": "Nicht genug Speicher. Entferne ein Paket oder schaffe Platz.",
+  "offlineLibraryBody": "Downloads und Speicher"
 }

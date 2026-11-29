@@ -10,6 +10,7 @@ import '../../../core/design_system/app_metrics.dart';
 import '../../../core/design_system/app_theme.dart';
 import '../../../core/design_system/widgets/answer_tile.dart';
 import '../../../core/design_system/widgets/clay.dart';
+import '../../../core/design_system/widgets/error_view.dart';
 import '../../../core/design_system/widgets/feedback_sheet.dart';
 import '../../../core/design_system/widgets/pip_mascot.dart';
 import '../../../core/design_system/widgets/step_progress.dart';
@@ -19,7 +20,9 @@ import '../bloc/activity_bloc.dart';
 import '../data/content_repository.dart';
 import '../data/progress_repository.dart';
 import '../domain/learning_content.dart';
+import 'picture_words.dart';
 import 'question_visuals.dart';
+import 'trace_board.dart';
 import 'world_style.dart';
 
 /// Plays one activity of any type (canvas 05, 09–12, 14–15).
@@ -38,13 +41,15 @@ class ActivityPage extends StatelessWidget {
         localeTag: profile.language.tag,
         profileId: profile.id,
       )..add(ActivityStarted(activityId)),
-      child: const _ActivityView(),
+      child: _ActivityView(activityId: activityId),
     );
   }
 }
 
 class _ActivityView extends StatelessWidget {
-  const _ActivityView();
+  const _ActivityView({required this.activityId});
+
+  final String activityId;
 
   void _speak(BuildContext context, String text) {
     final session = context.read<AppSessionCubit>().state;
@@ -69,7 +74,15 @@ class _ActivityView extends StatelessWidget {
         final question = state.question;
         if (state.status == ActivityStatus.failure) {
           return Scaffold(
-            body: Center(child: Text(l10n.tryAgain, style: context.text.titleLarge)),
+            body: ErrorView(
+              icon: Icons.extension_off_rounded,
+              title: l10n.activityErrorTitle,
+              message: l10n.activityErrorBody,
+              retryLabel: l10n.tryAgain,
+              onRetry: () => context.read<ActivityBloc>().add(ActivityStarted(activityId)),
+              backLabel: l10n.backToMap,
+              onBack: () => context.go(Routes.map),
+            ),
           );
         }
         if (activity == null || question == null) {
@@ -111,17 +124,32 @@ class _ActivityView extends StatelessWidget {
                         onListen: () => _speak(context, question.prompt),
                       ),
                       const SizedBox(height: AppSpacing.s4),
-                      if (question.visual is! NoVisual)
-                        Flexible(
-                          child: QuestionVisualView(visual: question.visual, revealAnswer: state.solved),
+                      if (question.visual case final TraceVisual trace)
+                        Expanded(
+                          child: TraceBoard(
+                            key: ValueKey('trace-${state.index}'),
+                            visual: trace,
+                            enabled: !state.solved,
+                            onTraced: () => bloc.add(const AnswerTapped(TraceVisual.traceAnswer)),
+                          ),
+                        )
+                      else ...[
+                        if (question.visual is! NoVisual)
+                          Flexible(
+                            child: QuestionVisualView(
+                              visual: question.visual,
+                              revealAnswer: state.solved,
+                              onPlaySound: () => _speak(context, question.prompt),
+                            ),
+                          ),
+                        const Spacer(),
+                        _Options(
+                          question: question,
+                          wrong: state.wrong,
+                          solved: state.solved,
+                          onTap: (o) => bloc.add(AnswerTapped(o)),
                         ),
-                      const Spacer(),
-                      _Options(
-                        question: question,
-                        wrong: state.wrong,
-                        solved: state.solved,
-                        onTap: (o) => bloc.add(AnswerTapped(o)),
-                      ),
+                      ],
                       // Leave room for the feedback sheet; Nastaliq text makes it taller.
                       SizedBox(height: state.solved || state.showHint ? (context.typo.isUrdu ? 250 : 170) : 0),
                     ],
@@ -226,9 +254,10 @@ class _Options extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context);
     final columns = question.options.length == 4 ? 2 : question.options.length;
-    final tileHeight = columns == 2 ? 130.0 : 100.0;
-    final fontSize = columns == 2 ? 78.0 : 54.0;
-    String label(String raw) => question.numeric ? localizeDigits(int.parse(raw), locale) : raw;
+    final pictures = question.optionLabels.isNotEmpty;
+    final tileHeight = pictures ? 140.0 : (columns == 2 ? 130.0 : 100.0);
+    final fontSize = pictures ? 56.0 : (columns == 2 ? 78.0 : 54.0);
+    String label(String raw) => question.numeric ? localizeDigits(int.parse(raw), locale) : question.labelFor(raw);
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -242,6 +271,8 @@ class _Options extends StatelessWidget {
                 width: width,
                 child: AnswerTile(
                   label: label(option),
+                  icon: pictures ? PictureArt.of(option).$1 : null,
+                  iconColor: pictures ? PictureArt.of(option).$2 : null,
                   height: tileHeight,
                   fontSize: fontSize,
                   state: solved && question.isCorrect(option)

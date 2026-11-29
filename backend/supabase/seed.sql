@@ -20,6 +20,8 @@ insert into public.learning_modules (id, world_id, skill_category, sort_order, u
 insert into public.activities
   (id, module_id, activity_type, difficulty, min_age_band, max_age_band, est_seconds, is_published) values
   ('alphabet_letters_001', 'letter_explorer',    'choose_symbol',    1, '4-5', '6-7', 180, true),
+  ('phonics_sounds_001',   'phonics_garden',     'phonics_picture',  1, '4-5', '6-7', 180, true),
+  ('trace_letters_001',    'trace_write',        'trace_letter',     1, '4-5', '6-7', 240, true),
   ('number_counting_001',  'counting_market',    'count_objects',    1, '4-5', '5-6', 180, true),
   ('number_addition_001',  'addition_adventure', 'add_objects',      2, '5-6', '7-8', 180, true),
   ('number_subtract_001',  'subtraction_island', 'subtract_objects', 2, '5-6', '7-8', 180, true);
@@ -40,6 +42,6 @@ insert into public.achievements (id, achievement_type, rule) values
   ('counting_star',   'module',    '{"module": "counting_market", "min_stars": 2}');
 
 insert into public.content_packs (id, locale, version, download_size, storage_path, sha256, is_published) values
-  ('en-US-core', 'en-US', 1, 96468992, 'packs/en-US-core-v1.zip', 'REPLACE_WITH_SHA256', true),
-  ('ur-PK-core', 'ur-PK', 1, 67108864, 'packs/ur-PK-core-v1.zip', 'REPLACE_WITH_SHA256', true),
-  ('de-DE-core', 'de-DE', 1, 73400320, 'packs/de-DE-core-v1.zip', 'REPLACE_WITH_SHA256', true);
+  ('en-US-core', 'en-US', 1, 96468992, 'en-US/content-v1.json', 'REPLACE_WITH_SHA256', true),
+  ('ur-PK-core', 'ur-PK', 1, 67108864, 'ur-PK/content-v1.json', 'REPLACE_WITH_SHA256', true),
+  ('de-DE-core', 'de-DE', 1, 73400320, 'de-DE/content-v1.json', 'REPLACE_WITH_SHA256', true);
