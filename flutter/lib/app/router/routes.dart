@@ -1,0 +1,20 @@
+/// Route paths. The canvas screen numbers are noted for designers.
+abstract final class Routes {
+  static const splash = '/'; // 01
+  static const welcome = '/welcome'; // 16
+  static const setup = '/setup'; // 03 (parent only)
+  static const map = '/map'; // 04 · 13 · 27
+  static const rewards = '/rewards'; // 21 · 31
+  static const complete = '/complete'; // 06
+  static const parent = '/parent'; // 07 · 30 (parent only)
+  static const parentSettings = '/parent/settings'; // 22
+  static const parentPrivacy = '/parent/privacy'; // 23
+
+  static String world(String id) => '/world/$id'; // 08 · 17
+  static String activity(String id) => '/activity/$id'; // 05 · 09–12
+
+  /// Parent gate (02 · 32) that continues to [next] once solved.
+  static String gate({required String next}) => Uri(path: '/gate', queryParameters: {'next': next}).toString();
+
+  static bool isParentOnly(String location) => location == setup || location.startsWith(parent);
+}

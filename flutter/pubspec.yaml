@@ -1,0 +1,43 @@
+name: little_explorers
+description: "Little Explorers — learning adventures for children aged 4–8."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.2
+  flutter_localizations:
+    sdk: flutter
+  go_router: ^18.1.4
+  google_fonts: ^9.0.0
+  intl: ^0.20.3
+  path_provider: ^2.1.6
+  supabase_flutter: ^2.18.3
+  uuid: ^4.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.3
+  build_runner: ^2.16.1
+  bloc_test: ^10.0.1
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/learning_content/en-US/
+    - assets/learning_content/en-GB/
+    - assets/learning_content/de-DE/
+    - assets/learning_content/ur-PK/
+    # Bundle .ttf files here so google_fonts works offline (see README).
+    - assets/google_fonts/

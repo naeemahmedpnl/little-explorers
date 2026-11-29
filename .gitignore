@@ -1,0 +1,13 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Secrets
+.env
+.env.*
+!.env.example
+backend/supabase/.env.local
+backend/supabase/.temp/
+backend/supabase/.branches/
