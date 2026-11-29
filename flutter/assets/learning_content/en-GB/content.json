@@ -13,6 +13,22 @@
           "activities": [
             "alphabet_letters_001"
           ]
+        },
+        {
+          "id": "phonics_garden",
+          "title": "Phonics Garden",
+          "subtitle": "Hear the sound each letter makes",
+          "activities": [
+            "phonics_sounds_001"
+          ]
+        },
+        {
+          "id": "trace_write",
+          "title": "Trace & Write",
+          "subtitle": "Draw letters with your finger",
+          "activities": [
+            "trace_letters_001"
+          ]
         }
       ]
     },
@@ -336,6 +352,207 @@
           "answer": 2,
           "hint": "Count only the ones that stayed.",
           "praise": "3 − 1 = 2. Well done!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_001",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 1,
+      "title": "Phonics Garden",
+      "questions": [
+        {
+          "prompt": "Which one starts with “b”?",
+          "sound": "b",
+          "options": [
+            "sun",
+            "ball",
+            "apple"
+          ],
+          "answer": "ball",
+          "labels": {
+            "sun": "sun",
+            "ball": "ball",
+            "apple": "apple"
+          },
+          "hint": "Say each picture out loud. Listen for “b” at the start.",
+          "praise": "ball starts with “b”!"
+        },
+        {
+          "prompt": "Which one starts with “s”?",
+          "sound": "s",
+          "options": [
+            "moon",
+            "car",
+            "sun"
+          ],
+          "answer": "sun",
+          "labels": {
+            "moon": "moon",
+            "car": "car",
+            "sun": "sun"
+          },
+          "hint": "Say each picture out loud. Listen for “s” at the start.",
+          "praise": "sun starts with “s”!"
+        },
+        {
+          "prompt": "Which one starts with “m”?",
+          "sound": "m",
+          "options": [
+            "moon",
+            "house",
+            "ball"
+          ],
+          "answer": "moon",
+          "labels": {
+            "moon": "moon",
+            "house": "house",
+            "ball": "ball"
+          },
+          "hint": "Say each picture out loud. Listen for “m” at the start.",
+          "praise": "moon starts with “m”!"
+        },
+        {
+          "prompt": "Which one starts with “h”?",
+          "sound": "h",
+          "options": [
+            "apple",
+            "house",
+            "star"
+          ],
+          "answer": "house",
+          "labels": {
+            "apple": "apple",
+            "house": "house",
+            "star": "star"
+          },
+          "hint": "Say each picture out loud. Listen for “h” at the start.",
+          "praise": "house starts with “h”!"
+        },
+        {
+          "prompt": "Which one starts with “k”?",
+          "sound": "k",
+          "options": [
+            "bird",
+            "sun",
+            "car"
+          ],
+          "answer": "car",
+          "labels": {
+            "bird": "bird",
+            "sun": "sun",
+            "car": "car"
+          },
+          "hint": "Say each picture out loud. Listen for “k” at the start.",
+          "praise": "car starts with “k”!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_001",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 1,
+      "title": "Trace & Write",
+      "questions": [
+        {
+          "prompt": "Trace the letter A",
+          "letter": "A",
+          "strokes": [
+            [
+              [
+                150,
+                40
+              ],
+              [
+                70,
+                260
+              ]
+            ],
+            [
+              [
+                150,
+                40
+              ],
+              [
+                230,
+                260
+              ]
+            ],
+            [
+              [
+                100,
+                175
+              ],
+              [
+                200,
+                175
+              ]
+            ]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful A! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter L",
+          "letter": "L",
+          "strokes": [
+            [
+              [
+                100,
+                40
+              ],
+              [
+                100,
+                260
+              ]
+            ],
+            [
+              [
+                100,
+                260
+              ],
+              [
+                220,
+                260
+              ]
+            ]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful L! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter T",
+          "letter": "T",
+          "strokes": [
+            [
+              [
+                60,
+                50
+              ],
+              [
+                240,
+                50
+              ]
+            ],
+            [
+              [
+                150,
+                50
+              ],
+              [
+                150,
+                260
+              ]
+            ]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful T! You wrote it!"
         }
       ]
     }

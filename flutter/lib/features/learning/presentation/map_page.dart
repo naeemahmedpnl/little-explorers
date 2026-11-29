@@ -10,6 +10,7 @@ import '../../../core/design_system/app_colors.dart';
 import '../../../core/design_system/app_metrics.dart';
 import '../../../core/design_system/app_theme.dart';
 import '../../../core/design_system/widgets/clay.dart';
+import '../../../core/design_system/widgets/error_view.dart';
 import '../../../core/design_system/widgets/pip_mascot.dart';
 import '../../../core/utils/digits.dart';
 import '../../../l10n/l10n.dart';
@@ -31,6 +32,18 @@ class MapPage extends StatelessWidget {
         child: BlocBuilder<OverviewCubit, OverviewState>(
           builder: (context, overview) {
             final content = overview.content;
+            if (overview.error && content == null) {
+              return ErrorView(
+                icon: Icons.map_outlined,
+                title: l10n.contentErrorTitle,
+                message: l10n.contentErrorBody,
+                retryLabel: l10n.tryAgain,
+                onRetry: () {
+                  final tag = session.profile?.language.tag;
+                  if (tag != null) context.read<OverviewCubit>().load(tag);
+                },
+              );
+            }
             return Column(
               children: [
                 _TopBar(
@@ -39,9 +52,7 @@ class MapPage extends StatelessWidget {
                   soundOn: session.settings.soundOn,
                 ),
                 Expanded(
-                  child: content == null
-                      ? const Center(child: CircularProgressIndicator())
-                      : _WorldPath(content: content, overview: overview),
+                  child: content == null ? const _MapSkeleton() : _WorldPath(content: content, overview: overview),
                 ),
                 if (overview.upNext case final next?)
                   Padding(
@@ -365,6 +376,73 @@ class _UpNextCard extends StatelessWidget {
             child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 32),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Placeholder shown while lesson content loads (canvas screen 33).
+class _MapSkeleton extends StatefulWidget {
+  const _MapSkeleton();
+
+  @override
+  State<_MapSkeleton> createState() => _MapSkeletonState();
+}
+
+class _MapSkeletonState extends State<_MapSkeleton> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+    lowerBound: .45,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.reduceMotion ? _pulse.value = .7 : _pulse.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: context.l10n.loadingBackpack,
+      child: FadeTransition(
+        opacity: _pulse,
+        child: LayoutBuilder(
+          builder: (context, box) => Stack(
+            children: [
+              for (var i = 0; i < 4; i++)
+                Positioned(
+                  left: box.maxWidth * (i.isEven ? .27 : .73) - 56,
+                  top: box.maxHeight * (.82 - i / 3 * .68) - 70,
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 112,
+                        height: 112,
+                        decoration: const BoxDecoration(color: Color(0xFFD9ECFB), shape: BoxShape.circle),
+                      ),
+                      const SizedBox(height: AppSpacing.s2),
+                      Container(
+                        width: 90,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD9ECFB),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

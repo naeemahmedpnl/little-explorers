@@ -8,6 +8,7 @@ import '../core/design_system/app_theme.dart';
 import '../features/learning/bloc/overview_cubit.dart';
 import '../features/learning/data/content_repository.dart';
 import '../features/learning/data/progress_repository.dart';
+import '../features/offline/content_packs.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/domain/profile.dart';
 import '../features/sync/sync_repository.dart';
@@ -22,6 +23,9 @@ class AppDependencies {
     required this.content,
     required this.progress,
     required this.sync,
+    required this.packStore,
+    this.packCatalog = const EmptyPackCatalog(),
+    this.packDownloader,
     this.audio = const SilentAudioService(),
     this.useGoogleFonts = true,
   });
@@ -30,6 +34,9 @@ class AppDependencies {
   final ContentRepository content;
   final ProgressRepository progress;
   final SyncRepository sync;
+  final PackStore packStore;
+  final PackCatalog packCatalog;
+  final PackDownloader? packDownloader;
   final AudioService audio;
   final bool useGoogleFonts;
 }
@@ -65,6 +72,9 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
         RepositoryProvider.value(value: deps.progress),
         RepositoryProvider.value(value: deps.sync),
         RepositoryProvider.value(value: deps.audio),
+        RepositoryProvider.value(value: deps.packStore),
+        RepositoryProvider.value(value: deps.packCatalog),
+        RepositoryProvider(create: (_) => deps.packDownloader ?? PackDownloader()),
       ],
       child: MultiBlocProvider(
         providers: [

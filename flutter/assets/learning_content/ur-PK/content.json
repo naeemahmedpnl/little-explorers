@@ -13,6 +13,22 @@
           "activities": [
             "alphabet_letters_001"
           ]
+        },
+        {
+          "id": "phonics_garden",
+          "title": "آوازوں کا باغ",
+          "subtitle": "ہر حرف کی آواز سنیں",
+          "activities": [
+            "phonics_sounds_001"
+          ]
+        },
+        {
+          "id": "trace_write",
+          "title": "لکھنے کی مشق",
+          "subtitle": "انگلی سے حروف بنائیں",
+          "activities": [
+            "trace_letters_001"
+          ]
         }
       ]
     },
@@ -336,6 +352,182 @@
           "answer": 2,
           "hint": "صرف وہ گنیں جو باقی رہ گئے۔",
           "praise": "۳ − ۱ = ۲۔ بہت خوب!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_001",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 1,
+      "title": "آوازوں کا باغ",
+      "questions": [
+        {
+          "prompt": "کون سی چیز “چ” سے شروع ہوتی ہے؟",
+          "sound": "چ",
+          "options": [
+            "moon",
+            "house",
+            "bird"
+          ],
+          "answer": "moon",
+          "labels": {
+            "moon": "چاند",
+            "house": "گھر",
+            "bird": "پرندہ"
+          },
+          "hint": "ہر تصویر کا نام بولیں۔ شروع میں “چ” کی آواز سنیں۔",
+          "praise": "چاند “چ” سے شروع ہوتا ہے!"
+        },
+        {
+          "prompt": "کون سی چیز “پ” سے شروع ہوتی ہے؟",
+          "sound": "پ",
+          "options": [
+            "apple",
+            "bird",
+            "moon"
+          ],
+          "answer": "bird",
+          "labels": {
+            "apple": "سیب",
+            "bird": "پرندہ",
+            "moon": "چاند"
+          },
+          "hint": "ہر تصویر کا نام بولیں۔ شروع میں “پ” کی آواز سنیں۔",
+          "praise": "پرندہ “پ” سے شروع ہوتا ہے!"
+        },
+        {
+          "prompt": "کون سی چیز “گ” سے شروع ہوتی ہے؟",
+          "sound": "گ",
+          "options": [
+            "apple",
+            "house",
+            "star"
+          ],
+          "answer": "house",
+          "labels": {
+            "apple": "سیب",
+            "house": "گھر",
+            "star": "ستارہ"
+          },
+          "hint": "ہر تصویر کا نام بولیں۔ شروع میں “گ” کی آواز سنیں۔",
+          "praise": "گھر “گ” سے شروع ہوتا ہے!"
+        },
+        {
+          "prompt": "کون سی چیز “س” سے شروع ہوتی ہے؟",
+          "sound": "س",
+          "options": [
+            "moon",
+            "bird",
+            "apple"
+          ],
+          "answer": "apple",
+          "labels": {
+            "moon": "چاند",
+            "bird": "پرندہ",
+            "apple": "سیب"
+          },
+          "hint": "ہر تصویر کا نام بولیں۔ شروع میں “س” کی آواز سنیں۔",
+          "praise": "سیب “س” سے شروع ہوتا ہے!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_001",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 1,
+      "title": "لکھنے کی مشق",
+      "questions": [
+        {
+          "prompt": "حرف ا لکھیں",
+          "letter": "ا",
+          "strokes": [
+            [
+              [
+                150,
+                40
+              ],
+              [
+                150,
+                260
+              ]
+            ]
+          ],
+          "hint": "نقطہ ۱ سے شروع کریں اور راستے پر چلیں۔",
+          "praise": "شاباش! آپ نے ا لکھ دیا!"
+        },
+        {
+          "prompt": "حرف ب لکھیں",
+          "letter": "ب",
+          "strokes": [
+            [
+              [
+                240,
+                140
+              ],
+              [
+                232,
+                195
+              ],
+              [
+                200,
+                210
+              ],
+              [
+                100,
+                210
+              ],
+              [
+                68,
+                195
+              ],
+              [
+                60,
+                140
+              ]
+            ]
+          ],
+          "hint": "نقطہ ۱ سے شروع کریں اور راستے پر چلیں۔",
+          "praise": "شاباش! آپ نے ب لکھ دیا!"
+        },
+        {
+          "prompt": "حرف ل لکھیں",
+          "letter": "ل",
+          "strokes": [
+            [
+              [
+                200,
+                40
+              ],
+              [
+                200,
+                215
+              ],
+              [
+                180,
+                250
+              ],
+              [
+                130,
+                258
+              ],
+              [
+                90,
+                240
+              ],
+              [
+                78,
+                205
+              ]
+            ]
+          ],
+          "hint": "نقطہ ۱ سے شروع کریں اور راستے پر چلیں۔",
+          "praise": "شاباش! آپ نے ل لکھ دیا!"
         }
       ]
     }

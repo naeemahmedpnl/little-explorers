@@ -5,31 +5,53 @@ import 'package:flutter/services.dart';
 
 import '../domain/learning_content.dart';
 
-/// Loads lesson content bundled with the app (offline-first).
-///
-/// Downloaded content packs can later be read from app storage through the
-/// same [ContentParser], so screens never care where content came from.
+/// Downloaded content, if any, for a locale (see `PackStore`).
+typedef DownloadedContentReader = Future<String?> Function(String localeTag);
+
+/// Loads lesson content: a downloaded pack when it is newer than the
+/// built-in content, otherwise the content bundled with the app.
 class ContentRepository {
-  ContentRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+  ContentRepository({AssetBundle? bundle, this._downloaded}) : _bundle = bundle ?? rootBundle;
 
   static const fallbackTag = 'en-US';
 
   final AssetBundle _bundle;
+  final DownloadedContentReader? _downloaded;
   final Map<String, LearningContent> _cache = {};
+
+  /// Forget cached content after a pack is installed or removed.
+  void invalidate(String localeTag) => _cache.remove(localeTag);
 
   Future<LearningContent> load(String localeTag) async {
     final cached = _cache[localeTag];
     if (cached != null) return cached;
+    final bundled = await _loadBundled(localeTag);
+    var content = bundled;
+    final raw = await _downloaded?.call(localeTag);
+    if (raw != null) {
+      try {
+        final pack = ContentParser.parse(raw);
+        if (pack.version > bundled.version) content = pack;
+      } on FormatException {
+        // A broken download must never block learning: keep built-in content.
+      }
+    }
+    _cache[localeTag] = content;
+    return content;
+  }
+
+  /// Version of the content shipped inside the app for [localeTag].
+  Future<int> bundledVersion(String localeTag) async => (await _loadBundled(localeTag)).version;
+
+  Future<LearningContent> _loadBundled(String localeTag) async {
     String raw;
     try {
       raw = await _bundle.loadString('assets/learning_content/$localeTag/content.json');
     } on FlutterError {
       if (localeTag == fallbackTag) rethrow;
-      return load(fallbackTag);
+      return _loadBundled(fallbackTag);
     }
-    final content = ContentParser.parse(raw);
-    _cache[localeTag] = content;
-    return content;
+    return ContentParser.parse(raw);
   }
 }
 
@@ -48,7 +70,12 @@ abstract final class ContentParser {
         if (!activities.containsKey(id)) throw FormatException('World ${world.id} lists unknown activity $id');
       }
     }
-    return LearningContent(localeTag: _string(json, 'locale'), worlds: worlds, activities: activities);
+    return LearningContent(
+      localeTag: _string(json, 'locale'),
+      version: (json['version'] as num?)?.toInt() ?? 1,
+      worlds: worlds,
+      activities: activities,
+    );
   }
 
   static LearningWorld _world(Map<String, Object?> json) => LearningWorld(
@@ -82,6 +109,7 @@ abstract final class ContentParser {
   }
 
   static Question _question(ActivityType type, Map<String, Object?> json) {
+    if (type == ActivityType.traceLetter) return _traceQuestion(json);
     final options = _list(json['options'], 'options').map((o) => '$o').toList();
     final answer = '${json['answer']}';
     if (!options.contains(answer)) throw FormatException('Answer "$answer" is not one of the options $options');
@@ -92,7 +120,17 @@ abstract final class ContentParser {
       ActivityType.countObjects => CountVisual(object, n('count')),
       ActivityType.addObjects => AddVisual(object, n('a'), n('b')),
       ActivityType.subtractObjects => SubtractVisual(object, n('a'), n('b')),
+      ActivityType.phonicsPicture => PhonicsVisual(_string(json, 'sound')),
+      ActivityType.traceLetter => throw StateError('handled above'),
     };
+    final labels = <String, String>{};
+    if (type == ActivityType.phonicsPicture) {
+      final raw = _map(json['labels'], 'labels');
+      for (final option in options) {
+        PictureWord.values.byName(option); // throws for an unknown picture
+        labels[option] = raw[option] is String ? raw[option]! as String : throw FormatException('No label for $option');
+      }
+    }
     return Question(
       prompt: _string(json, 'prompt'),
       options: options,
@@ -100,7 +138,31 @@ abstract final class ContentParser {
       hint: _string(json, 'hint'),
       praise: _string(json, 'praise'),
       visual: visual,
-      numeric: type != ActivityType.chooseSymbol,
+      numeric: type != ActivityType.chooseSymbol && type != ActivityType.phonicsPicture,
+      optionLabels: labels,
+    );
+  }
+
+  static Question _traceQuestion(Map<String, Object?> json) {
+    final strokes = _list(json['strokes'], 'strokes').map((s) {
+      final points = _list(s, 'stroke').map((p) {
+        final xy = _list(p, 'point');
+        if (xy.length != 2) throw const FormatException('A point needs [x, y]');
+        final (x, y) = ((xy[0]! as num).toDouble(), (xy[1]! as num).toDouble());
+        if (x < 0 || x > 300 || y < 0 || y > 300) throw FormatException('Point ($x, $y) is outside the 300 × 300 grid');
+        return (x: x, y: y);
+      }).toList();
+      if (points.length < 2) throw const FormatException('A stroke needs at least two points');
+      return points;
+    }).toList();
+    if (strokes.isEmpty) throw const FormatException('A trace question needs strokes');
+    return Question(
+      prompt: _string(json, 'prompt'),
+      options: const [TraceVisual.traceAnswer],
+      answer: TraceVisual.traceAnswer,
+      hint: _string(json, 'hint'),
+      praise: _string(json, 'praise'),
+      visual: TraceVisual(_string(json, 'letter'), strokes),
     );
   }
 

@@ -50,7 +50,7 @@ void main() {
           CountVisual(:final count) => count,
           AddVisual(:final a, :final b) => a + b,
           SubtractVisual(:final total, :final takeAway) => total - takeAway,
-          NoVisual() => null,
+          NoVisual() || PhonicsVisual() || TraceVisual() => null,
         };
         if (expected != null) expect(q.answer, '$expected', reason: q.prompt);
       }

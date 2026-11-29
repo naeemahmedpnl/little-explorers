@@ -5,7 +5,9 @@ enum ActivityType {
   chooseSymbol('choose_symbol'),
   countObjects('count_objects'),
   addObjects('add_objects'),
-  subtractObjects('subtract_objects');
+  subtractObjects('subtract_objects'),
+  phonicsPicture('phonics_picture'),
+  traceLetter('trace_letter');
 
   const ActivityType(this.code);
 
@@ -17,6 +19,16 @@ enum ActivityType {
 
 /// Picture objects used in maths questions.
 enum CountableObject { apple, car, bird, star, ball }
+
+/// Pictures used as answers in phonics questions ("which one starts with /b/?").
+/// Words are localised in content; the picture is the same in every language.
+enum PictureWord { apple, ball, sun, moon, car, house, star, bird }
+
+/// A point on the 300 × 300 tracing grid.
+typedef TracePoint = ({double x, double y});
+
+/// A stroke is drawn in one finger movement, start to end.
+typedef TraceStroke = List<TracePoint>;
 
 /// What is drawn above the answer tiles.
 sealed class QuestionVisual extends Equatable {
@@ -62,6 +74,30 @@ class SubtractVisual extends QuestionVisual {
   List<Object?> get props => [object, total, takeAway];
 }
 
+/// Phonics: the sound to listen for, shown as a big letter button.
+class PhonicsVisual extends QuestionVisual {
+  const PhonicsVisual(this.sound);
+
+  final String sound;
+
+  @override
+  List<Object?> get props => [sound];
+}
+
+/// Tracing: guide strokes in stroke order. A question is answered by tracing
+/// every stroke closely enough; the engine then receives [traceAnswer].
+class TraceVisual extends QuestionVisual {
+  const TraceVisual(this.letter, this.strokes);
+
+  static const traceAnswer = 'traced';
+
+  final String letter;
+  final List<TraceStroke> strokes;
+
+  @override
+  List<Object?> get props => [letter, strokes];
+}
+
 class Question extends Equatable {
   const Question({
     required this.prompt,
@@ -71,6 +107,7 @@ class Question extends Equatable {
     required this.praise,
     this.visual = const NoVisual(),
     this.numeric = false,
+    this.optionLabels = const {},
   });
 
   final String prompt;
@@ -83,10 +120,15 @@ class Question extends Equatable {
   final QuestionVisual visual;
   final bool numeric;
 
+  /// Display words for picture options, e.g. {"ball": "Ball"}.
+  final Map<String, String> optionLabels;
+
   bool isCorrect(String option) => option == answer;
 
+  String labelFor(String option) => optionLabels[option] ?? option;
+
   @override
-  List<Object?> get props => [prompt, options, answer, hint, praise, visual, numeric];
+  List<Object?> get props => [prompt, options, answer, hint, praise, visual, numeric, optionLabels];
 }
 
 class Activity extends Equatable {
@@ -141,7 +183,15 @@ class LearningWorld extends Equatable {
 
 /// Everything shipped for one locale (one `content.json`).
 class LearningContent extends Equatable {
-  const LearningContent({required this.localeTag, required this.worlds, required this.activities});
+  const LearningContent({
+    required this.localeTag,
+    required this.worlds,
+    required this.activities,
+    this.version = 1,
+  });
+
+  /// Content version; a downloaded pack replaces built-in content when newer.
+  final int version;
 
   final String localeTag;
   final List<LearningWorld> worlds;
@@ -155,5 +205,5 @@ class LearningContent extends Equatable {
   }
 
   @override
-  List<Object?> get props => [localeTag, worlds, activities];
+  List<Object?> get props => [localeTag, version, worlds, activities];
 }
