@@ -134,7 +134,7 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
   <div class="meta">
     <span><b>Date:</b> 30 Nov 2026</span>
     <span><b>Repository:</b> naeemahmedpnl/little-explorers</span>
-    <span><b>Latest branch:</b> <code>feature/p0-screens</code> (commit <code>ed3efb1</code>, pushed, PR not opened yet)</span>
+    <span><b>Branch:</b> <code>main</code> (commit <code>bde3d83</code>, PR #1 merged)</span>
   </div>
 </header>
 
@@ -144,9 +144,9 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
     <div class="stat"><span class="n">33</span><span class="l">screens designed</span></div>
     <div class="stat"><span class="n">6</span><span class="l">playable activities</span></div>
     <div class="stat"><span class="n">4</span><span class="l">languages (en-US, en-GB, de-DE, ur-PK)</span></div>
-    <div class="stat"><span class="n">62</span><span class="l">automated tests, all passing</span></div>
-    <div class="stat"><span class="n">6,190</span><span class="l">lines of app code</span></div>
-    <div class="stat"><span class="n">896</span><span class="l">lines of tests</span></div>
+    <div class="stat"><span class="n">63</span><span class="l">automated tests, all passing</span></div>
+    <div class="stat"><span class="n">6,216</span><span class="l">lines of app code</span></div>
+    <div class="stat"><span class="n">927</span><span class="l">lines of tests</span></div>
     <div class="stat"><span class="n">15</span><span class="l">database tables, all with row-level security</span></div>
     <div class="stat"><span class="n">575</span><span class="l">lines of backend SQL and TypeScript</span></div>
   </div>
@@ -170,6 +170,7 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
         <li>Onboarding, parent gate, child profile, world map, 6 activities, rewards</li>
         <li>Parent dashboard, settings, privacy centre, offline library</li>
         <li>Works fully offline; progress saved on the phone</li>
+        <li>Runs on iPhone and on the Android emulator (debug and release builds)</li>
         <li>Missing: sound, ads, parent sign-in, real 3D art</li>
       </ul>
     </div>
@@ -185,6 +186,8 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
       <div class="area-head"><h3>Git, CI and release</h3><span class="chip part">CI done, release not started</span></div>
       <ul>
         <li>Code on GitHub; CI checks format, analysis, tests, migrations and the edge function on every push</li>
+        <li>PR #1 (P0 screens and Android fixes) merged into <code>main</code></li>
+        <li>CI does not build an Android or iOS app yet</li>
         <li>Not started: signing, store listings, privacy policy</li>
       </ul>
     </div>
@@ -216,7 +219,8 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
         <tr><td>Languages</td><td>127 interface strings in English, British English, German and Urdu. Urdu uses Nastaliq type, right-to-left layout and Urdu digits.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Error and loading states</td><td>Friendly error screen with retry for lessons and the map; loading skeleton on the map.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Accessibility</td><td>Screen-reader labels on game elements; the OS or parent "Reduce motion" setting turns off animations.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td>Tests</td><td>62 tests covering learning rules, content parsing, parent gate, activity flow, storage, offline packs and the app start-up flow.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Android</td><td>Every screen checked on a Pixel 9 emulator in Urdu and English: right-to-left layout, Nastaliq, tracing, completion and the parent area. Fixed: Back closing the app on the parent dashboard and setup, a map label hidden behind the "Up next" card, and the missing internet permission in release builds.</td><td><span class="chip part">Emulator only</span></td></tr>
+        <tr><td>Tests</td><td>63 tests covering learning rules, content parsing, parent gate, activity flow, storage, offline packs, the app start-up flow and Android Back on the parent dashboard.</td><td><span class="chip done">Done</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -290,23 +294,25 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
       <li><b>No sound at all.</b> Prompts are not read aloud, and phonics has no letter sounds. A 4-year-old cannot use the app without audio.</li>
       <li><b>Progress never leaves the phone.</b> The sync code exists, but there is no parent sign-in and nothing triggers an upload.</li>
       <li><b>"Delete all" only clears this phone.</b> The server-side deletion request is built but not called from the app.</li>
-      <li><b>Only tested on iPhone.</b> Android has not been run yet.</li>
+      <li><b>Android checked on the emulator only.</b> Start-up took about 8 seconds there, but the emulator itself was slow; it needs measuring on a real phone.</li>
+      <li><b>"Send anonymous crash reports" is on by default</b>, but crash reporting is not built yet. For a kids' app it may be better to start it switched off.</li>
     </ul>
   </div>
 
   <div class="tasks">
-    <div class="task"><span class="pri">P0</span><div class="t">Open the pull request for <code>feature/p0-screens</code> <span class="who">You: run gh auth login</span></div><div class="d">The GitHub CLI is installed. Once you are logged in, the PR text is ready.</div></div>
     <div class="task"><span class="pri">P0</span><div class="t">Create and connect a Supabase project <span class="who">You: project URL and key</span></div><div class="d">Push the migrations, deploy <code>process-deletions</code>, schedule it and <code>purge_old_attempts</code>, then build the app with the two keys.</div></div>
     <div class="task"><span class="pri">P0</span><div class="t">Audio: spoken prompts and letter sounds <span class="who">You: decide recordings or text-to-speech</span></div><div class="d">Replace the silent audio service. Phonics needs real recorded sounds per language; prompts and praise can use device text-to-speech at first.</div></div>
     <div class="task"><span class="pri">P0</span><div class="t">Parent account and sync <span class="who">Claude</span></div><div class="d">Add parent sign-in (email link or Apple/Google), link the child profile, upload attempts when online, and send deletion requests to the server.</div></div>
-    <div class="task"><span class="pri">P0</span><div class="t">Run and fix on Android <span class="who">Claude</span></div><div class="d">Emulator check of every screen, fonts, RTL and the tracing board.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Check on a real Android phone <span class="who">You: connect a phone; Claude: test</span></div><div class="d">The emulator walkthrough passed and its fixes are merged. Still to do on a phone: start-up time, tracing with a real finger, and Nastaliq on a smaller screen.</div></div>
     <div class="task"><span class="pri">P0</span><div class="t">Privacy policy and consent <span class="who">You, with legal review</span></div><div class="d">Required for the App Store Kids category, Google Play Families, COPPA and GDPR-K. The consent tables already exist in the database.</div></div>
     <div class="task"><span class="pri p1">P1</span><div class="t">Upload lesson packs and real checksums <span class="who">Claude</span></div><div class="d">Put pack files in the <code>content-packs</code> bucket and replace <code>REPLACE_WITH_SHA256</code> in <code>seed.sql</code>, then test a real download.</div></div>
     <div class="task"><span class="pri p1">P1</span><div class="t">Final Pip character and art <span class="who">You: 3D artist</span></div><div class="d">The 3D brief is in the design canvas. Today the app uses a simple drawn mascot and icons.</div></div>
     <div class="task"><span class="pri p1">P1</span><div class="t">Kid-safe ads <span class="who">You: choose ad network; Claude: build</span></div><div class="d">The ad break is designed but not built. Must use child-directed settings (no personalised ads) and appear only between activities.</div></div>
-    <div class="task"><span class="pri p1">P1</span><div class="t">App icon, splash screen and signing <span class="who">Claude, with your developer accounts</span></div><div class="d">Generate icons and splash for both platforms; set up iOS certificates and the Android keystore.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">App icon, splash screen and signing <span class="who">Claude, with your developer accounts</span></div><div class="d">Generate icons and splash for both platforms (Android still shows the Flutter logo); set up iOS certificates and the Android keystore; add an app build to CI.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Crash report switch off by default <span class="who">You: decide; Claude: change</span></div><div class="d">The privacy screen offers anonymous crash reports switched on, before any crash reporting exists. Decide the default before launch.</div></div>
     <div class="task"><span class="pri p2">P2</span><div class="t">Store listings <span class="who">You and Claude</span></div><div class="d">Screenshots from the real app (designs exist), descriptions in four languages, age rating forms.</div></div>
     <div class="task"><span class="pri p2">P2</span><div class="t">Crash reporting and privacy-safe analytics <span class="who">Claude</span></div><div class="d">Know about crashes after launch without collecting personal data about children.</div></div>
+    <div class="task"><span class="pri p2">P2</span><div class="t">Tracing: add letter dots <span class="who">Claude</span></div><div class="d">Urdu ب is traced without its dot (nuqta). Add dot strokes to the lesson content for letters that have them.</div></div>
   </div>
 </section>
 
@@ -371,6 +377,6 @@ flutter test</pre>
   </div>
 </section>
 
-<footer>Prepared from the repository on 30 Nov 2026 at commit <code>ed3efb1</code>. Line counts cover tracked <code>.dart</code>, <code>.sql</code> and <code>.ts</code> files.</footer>
+<footer>Prepared from the repository on 30 Nov 2026 at commit <code>bde3d83</code>, after the Android emulator check. Line counts cover tracked <code>.dart</code>, <code>.sql</code> and <code>.ts</code> files.</footer>
 
 </div>
