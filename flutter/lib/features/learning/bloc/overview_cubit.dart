@@ -51,15 +51,27 @@ class OverviewCubit extends Cubit<OverviewState> {
   final ContentRepository _content;
   final ProgressRepository _progress;
   StreamSubscription<ProgressSummary>? _sub;
+  int _generation = 0;
 
   Future<void> load(String localeTag) async {
+    final generation = ++_generation;
     await _sub?.cancel();
-    _sub = _progress.watchSummary().listen((p) => emit(state.copyWith(progress: p)));
+    _sub = _progress.watchSummary().listen(
+      (p) => emit(state.copyWith(progress: p)),
+      onError: (Object _) {}, // Keep the last known progress; the map still works.
+    );
+    // Await into a local first: `state.copyWith(content: await …)` would read
+    // `state` before the await and drop progress emitted while loading.
+    final LearningContent content;
     try {
-      emit(state.copyWith(content: await _content.load(localeTag), error: false));
+      content = await _content.load(localeTag);
     } on Object {
-      emit(state.copyWith(error: true));
+      if (generation == _generation && !isClosed) emit(state.copyWith(error: true));
+      return;
     }
+    // A newer load (language switch) wins over a slower, older one.
+    if (generation != _generation || isClosed) return;
+    emit(state.copyWith(content: content, error: false));
   }
 
   @override

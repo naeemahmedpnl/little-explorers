@@ -4,13 +4,17 @@ import '../../../core/design_system/app_colors.dart';
 import '../../../core/design_system/app_metrics.dart';
 import '../../../core/design_system/app_theme.dart';
 import '../../../core/utils/digits.dart';
+import '../../../l10n/l10n.dart';
 import '../domain/learning_content.dart';
 
 /// Picture area for maths questions: objects to count, join or take away.
 class QuestionVisualView extends StatelessWidget {
-  const QuestionVisualView({super.key, required this.visual, required this.revealAnswer});
+  const QuestionVisualView({super.key, required this.visual, required this.revealAnswer, this.onPlaySound});
 
   final QuestionVisual visual;
+
+  /// Phonics: plays the target sound when the big letter is tapped.
+  final VoidCallback? onPlaySound;
 
   /// After a correct answer, numbers appear on the objects to model counting.
   final bool revealAnswer;
@@ -29,6 +33,13 @@ class QuestionVisualView extends StatelessWidget {
       child: Center(
         heightFactor: 1,
         child: switch (visual) {
+          // scaleDown keeps the button whole when the feedback sheet takes space.
+          PhonicsVisual(:final sound) => FittedBox(
+            fit: BoxFit.scaleDown,
+            child: _SoundButton(sound: sound, onTap: onPlaySound),
+          ),
+          // Tracing has its own full-size board in the activity page.
+          TraceVisual() => const SizedBox.shrink(),
           NoVisual() => const SizedBox.shrink(),
           CountVisual(:final object, :final count) => _Group(
             object: object,
@@ -137,6 +148,42 @@ class _Group extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// The big letter a child taps to hear the sound (Phonics Garden).
+class _SoundButton extends StatelessWidget {
+  const _SoundButton({required this.sound, required this.onTap});
+
+  final String sound;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: context.l10n.playSound(sound),
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 150,
+          height: 150,
+          decoration: const BoxDecoration(
+            color: AppColors.success,
+            shape: BoxShape.circle,
+            boxShadow: [BoxShadow(color: AppColors.successShade, offset: Offset(0, 9))],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(sound, style: context.typo.tile(64).copyWith(color: Colors.white)),
+              const Icon(Icons.graphic_eq_rounded, color: Colors.white, size: 30),
+            ],
+          ),
+        ),
       ),
     );
   }

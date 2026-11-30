@@ -9,6 +9,7 @@ abstract final class Routes {
   static const parent = '/parent'; // 07 · 30 (parent only)
   static const parentSettings = '/parent/settings'; // 22
   static const parentPrivacy = '/parent/privacy'; // 23
+  static const parentOffline = '/parent/offline'; // 24 · 29
 
   static String world(String id) => '/world/$id'; // 08 · 17
   static String activity(String id) => '/activity/$id'; // 05 · 09–12
