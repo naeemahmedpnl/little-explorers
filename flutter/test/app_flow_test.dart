@@ -59,4 +59,35 @@ void main() {
     expect(find.text('Alphabet Forest'), findsOneWidget);
     expect(find.text('Letter Explorer'), findsOneWidget);
   });
+
+  testWidgets('system Back on the parent dashboard locks it and returns to the map', (tester) async {
+    await ProfileRepository(db).createProfile(ageBand: AgeBand.fiveToSix, language: AppLanguage.enUS);
+    await pumpApp(tester);
+    Future<void> frames() async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await tester.tap(find.byIcon(Icons.lock_outline_rounded));
+    await frames();
+
+    // Solve the gate by reading the spelled-out numbers.
+    const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+    final prompt = tester.widget<Text>(find.textContaining(' · ')).data!;
+    for (final word in prompt.split(' · ')) {
+      await tester.tap(find.text('${words.indexOf(word)}').last);
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await frames();
+    expect(find.text("Explorer's progress"), findsOneWidget);
+
+    // Android's Back button. Before the fix there was no page under the
+    // dashboard, so this closed the app instead.
+    await tester.binding.handlePopRoute();
+    await frames();
+
+    expect(find.text('Alphabet Forest'), findsOneWidget);
+    expect(find.text("Explorer's progress"), findsNothing);
+  });
 }

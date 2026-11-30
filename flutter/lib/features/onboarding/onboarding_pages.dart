@@ -195,73 +195,81 @@ class _SetupPageState extends State<SetupPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.s6),
-          children: [
-            Text(l10n.setupTitle, style: context.text.headlineLarge),
-            const SizedBox(height: AppSpacing.s1),
-            Text(l10n.setupSubtitle, style: context.text.bodyMedium!.copyWith(color: AppColors.ink3)),
-            const SizedBox(height: AppSpacing.s6),
-            _SectionLabel(l10n.ageBand),
-            Row(
-              children: [
-                for (final band in AgeBand.values) ...[
-                  if (band != AgeBand.values.first) const SizedBox(width: AppSpacing.s2),
-                  Expanded(
-                    child: _ChoiceCard(
-                      selected: band == _age,
-                      semanticLabel: '${band.label} ${l10n.years}',
-                      onTap: () => setState(() => _age = band),
-                      child: Text(
-                        localizeDigitsIn(band.label, Localizations.localeOf(context)),
-                        style: context.typo.tile(22),
+    // The gate replaces the route stack, so Android's Back button would
+    // otherwise close the app instead of returning to the welcome screen.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_saving) context.go(Routes.welcome);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.s6),
+            children: [
+              Text(l10n.setupTitle, style: context.text.headlineLarge),
+              const SizedBox(height: AppSpacing.s1),
+              Text(l10n.setupSubtitle, style: context.text.bodyMedium!.copyWith(color: AppColors.ink3)),
+              const SizedBox(height: AppSpacing.s6),
+              _SectionLabel(l10n.ageBand),
+              Row(
+                children: [
+                  for (final band in AgeBand.values) ...[
+                    if (band != AgeBand.values.first) const SizedBox(width: AppSpacing.s2),
+                    Expanded(
+                      child: _ChoiceCard(
+                        selected: band == _age,
+                        semanticLabel: '${band.label} ${l10n.years}',
+                        onTap: () => setState(() => _age = band),
+                        child: Text(
+                          localizeDigitsIn(band.label, Localizations.localeOf(context)),
+                          style: context.typo.tile(22),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
-            ),
-            const SizedBox(height: AppSpacing.s6),
-            _SectionLabel(l10n.learningLanguage),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: AppSpacing.s3,
-              crossAxisSpacing: AppSpacing.s3,
-              childAspectRatio: 1.6,
-              children: [
-                for (final lang in AppLanguage.values)
-                  _ChoiceCard(
-                    height: 92,
-                    selected: lang == _language,
-                    semanticLabel: '${lang.nativeName}, ${lang.englishName}',
-                    onTap: () => setState(() => _language = lang),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          lang.nativeName,
-                          style: AppTypography(
-                            locale: lang.locale,
-                            useGoogleFonts: context.typo.useGoogleFonts,
-                          ).heading(24),
-                        ),
-                        Text('${lang.badge} · ${lang.englishName}', style: context.text.bodySmall),
-                      ],
+              ),
+              const SizedBox(height: AppSpacing.s6),
+              _SectionLabel(l10n.learningLanguage),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: AppSpacing.s3,
+                crossAxisSpacing: AppSpacing.s3,
+                childAspectRatio: 1.6,
+                children: [
+                  for (final lang in AppLanguage.values)
+                    _ChoiceCard(
+                      height: 92,
+                      selected: lang == _language,
+                      semanticLabel: '${lang.nativeName}, ${lang.englishName}',
+                      onTap: () => setState(() => _language = lang),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            lang.nativeName,
+                            style: AppTypography(
+                              locale: lang.locale,
+                              useGoogleFonts: context.typo.useGoogleFonts,
+                            ).heading(24),
+                          ),
+                          Text('${lang.badge} · ${lang.englishName}', style: context.text.bodySmall),
+                        ],
+                      ),
                     ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.s6),
-            _SectionLabel(l10n.nicknameOptional),
-            TextField(controller: _nickname, maxLength: 16, textInputAction: TextInputAction.done),
-            Text(l10n.nicknameHelp, style: context.text.bodySmall!.copyWith(color: AppColors.ink3)),
-            const SizedBox(height: AppSpacing.s8),
-            ClayButton(label: l10n.startAdventure, onPressed: _saving ? null : _start),
-          ],
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s6),
+              _SectionLabel(l10n.nicknameOptional),
+              TextField(controller: _nickname, maxLength: 16, textInputAction: TextInputAction.done),
+              Text(l10n.nicknameHelp, style: context.text.bodySmall!.copyWith(color: AppColors.ink3)),
+              const SizedBox(height: AppSpacing.s8),
+              ClayButton(label: l10n.startAdventure, onPressed: _saving ? null : _start),
+            ],
+          ),
         ),
       ),
     );
