@@ -168,10 +168,17 @@ class _WorldPath extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         // Zig-zag from the bottom; mirrored for right-to-left languages.
+        // Nodes are spread over the room left after their own height, so the
+        // lowest label never slides under the "Up next" card on short screens
+        // (Nastaliq labels are the tallest).
+        const nodeExtent = 210.0; // current-world disc + gap + two-line label
+        const floatRoom = 8.0; // the gentle bob animation
+        final span = math.max(0.0, box.maxHeight - nodeExtent - 2 * floatRoom);
         Offset position(int i) {
           final t = worlds.length == 1 ? .5 : i / (worlds.length - 1);
           final leftSide = i.isEven != rtl;
-          return Offset(box.maxWidth * (leftSide ? .27 : .73), box.maxHeight * (.82 - t * .68));
+          final top = floatRoom + span * (1 - t);
+          return Offset(box.maxWidth * (leftSide ? .27 : .73), top + 80);
         }
 
         return Stack(

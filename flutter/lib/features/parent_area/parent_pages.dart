@@ -79,81 +79,92 @@ class ParentDashboardPage extends StatelessWidget {
         final avg = p.skills.isEmpty
             ? 0
             : (p.skills.map((s) => s.averageScore).reduce((a, b) => a + b) / p.skills.length).round();
-        return _ParentScaffold(
-          title: l10n.parentDashboardTitle,
-          leading: IconButton(
-            tooltip: l10n.kidMode,
-            icon: const Icon(Icons.arrow_back_rounded),
-            onPressed: () {
-              context.read<AppSessionCubit>().lockParent();
-              context.go(Routes.map);
-            },
+        void backToKidMode() {
+          context.read<AppSessionCubit>().lockParent();
+          context.go(Routes.map);
+        }
+
+        // The gate replaces the route stack, so the dashboard is usually the
+        // only page: without this, Android's Back button would close the app
+        // and leave the parent area unlocked.
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) backToKidMode();
+          },
+          child: _ParentScaffold(
+            title: l10n.parentDashboardTitle,
+            leading: IconButton(
+              tooltip: l10n.kidMode,
+              icon: const Icon(Icons.arrow_back_rounded),
+              onPressed: backToKidMode,
+            ),
+            children: [
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Stat(value: localizeDigits(p.activitiesCompleted, locale), label: l10n.activitiesLabel),
+                    const SizedBox(width: AppSpacing.s3),
+                    _Stat(value: localizeDigits(p.totalStars, locale), label: l10n.starsLabel),
+                    const SizedBox(width: AppSpacing.s3),
+                    _Stat(value: p.isEmpty ? '–' : '${localizeDigits(avg, locale)}%', label: l10n.averageScore),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s4),
+              if (p.isEmpty)
+                _Card(
+                  child: Column(
+                    children: [
+                      const PipMascot(size: 110),
+                      Text(l10n.noLearningYet, style: context.text.titleLarge, textAlign: TextAlign.center),
+                      const SizedBox(height: AppSpacing.s1),
+                      Text(l10n.noLearningYetBody, style: context.text.bodySmall, textAlign: TextAlign.center),
+                    ],
+                  ),
+                )
+              else
+                _Card(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.skillsPractised, style: context.text.bodyMedium!.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: AppSpacing.s3),
+                      for (final s in p.skills) _SkillBar(skill: s, title: _skillTitle(overview, s.skill)),
+                    ],
+                  ),
+                ),
+              _Card(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.tune_rounded),
+                      title: Text(l10n.settings),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(Routes.parentSettings),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.download_for_offline_outlined),
+                      title: Text(l10n.offlineLibrary),
+                      subtitle: Text(l10n.offlineLibraryBody),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(Routes.parentOffline),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.shield_outlined),
+                      title: Text(l10n.privacyCenter),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(Routes.parentPrivacy),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          children: [
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _Stat(value: localizeDigits(p.activitiesCompleted, locale), label: l10n.activitiesLabel),
-                  const SizedBox(width: AppSpacing.s3),
-                  _Stat(value: localizeDigits(p.totalStars, locale), label: l10n.starsLabel),
-                  const SizedBox(width: AppSpacing.s3),
-                  _Stat(value: p.isEmpty ? '–' : '${localizeDigits(avg, locale)}%', label: l10n.averageScore),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.s4),
-            if (p.isEmpty)
-              _Card(
-                child: Column(
-                  children: [
-                    const PipMascot(size: 110),
-                    Text(l10n.noLearningYet, style: context.text.titleLarge, textAlign: TextAlign.center),
-                    const SizedBox(height: AppSpacing.s1),
-                    Text(l10n.noLearningYetBody, style: context.text.bodySmall, textAlign: TextAlign.center),
-                  ],
-                ),
-              )
-            else
-              _Card(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.skillsPractised, style: context.text.bodyMedium!.copyWith(fontWeight: FontWeight.w800)),
-                    const SizedBox(height: AppSpacing.s3),
-                    for (final s in p.skills) _SkillBar(skill: s, title: _skillTitle(overview, s.skill)),
-                  ],
-                ),
-              ),
-            _Card(
-              padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.tune_rounded),
-                    title: Text(l10n.settings),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push(Routes.parentSettings),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.download_for_offline_outlined),
-                    title: Text(l10n.offlineLibrary),
-                    subtitle: Text(l10n.offlineLibraryBody),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push(Routes.parentOffline),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.shield_outlined),
-                    title: Text(l10n.privacyCenter),
-                    trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => context.push(Routes.parentPrivacy),
-                  ),
-                ],
-              ),
-            ),
-          ],
         );
       },
     );
