@@ -1,0 +1,376 @@
+<title>Little Explorers Status</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status chips carry state; folder map and task lists are scannable tables. */
+:root {
+  --bg: #F5F8FD;
+  --surface: #FFFFFF;
+  --ink: #17233D;
+  --ink-2: #44526E;
+  --ink-3: #6B7893;
+  --line: #DCE3EF;
+  --primary: #2563EB;
+  --primary-tint: #E6EEFE;
+  --pip: #E8742A;
+  --pip-tint: #FDEEE2;
+  --done: #1E9B5A;
+  --done-tint: #E2F5EA;
+  --part: #A86A00;
+  --part-tint: #FDF2DA;
+  --todo: #C2413B;
+  --todo-tint: #FBE7E5;
+  --code-bg: #EEF2F9;
+  --display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1626; --surface: #172238; --ink: #E8EEF9; --ink-2: #BAC5DA; --ink-3: #8E9AB3; --line: #2A3854;
+    --primary: #7EA6FF; --primary-tint: #1C2C4F; --pip: #F59A5A; --pip-tint: #3A2618;
+    --done: #5FD49A; --done-tint: #143426; --part: #F0BE5A; --part-tint: #3A2D12; --todo: #F28B84; --todo-tint: #3D1C1B;
+    --code-bg: #1D2A44; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1626; --surface: #172238; --ink: #E8EEF9; --ink-2: #BAC5DA; --ink-3: #8E9AB3; --line: #2A3854;
+  --primary: #7EA6FF; --primary-tint: #1C2C4F; --pip: #F59A5A; --pip-tint: #3A2618;
+  --done: #5FD49A; --done-tint: #143426; --part: #F0BE5A; --part-tint: #3A2D12; --todo: #F28B84; --todo-tint: #3D1C1B;
+  --code-bg: #1D2A44; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.75rem; font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+code, .path { font-family: var(--mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 1px 6px; border-radius: 6px; }
+a { color: var(--primary); }
+.eyebrow { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pip); }
+.muted { color: var(--ink-3); }
+section { display: grid; gap: 18px; }
+.lede { color: var(--ink-2); max-width: 68ch; font-size: 1.05rem; }
+
+/* Header */
+header { display: grid; gap: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--ink-3); font-size: 0.92rem; }
+.meta b { color: var(--ink-2); font-weight: 700; }
+
+/* Numbers */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: grid; gap: 2px; }
+.stat .n { font-family: var(--display); font-size: 2rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--ink-3); font-size: 0.88rem; }
+
+/* Area summary */
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.area-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.area ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); display: grid; gap: 4px; }
+
+/* Chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.done { color: var(--done); background: var(--done-tint); }
+.part { color: var(--part); background: var(--part-tint); }
+.todo { color: var(--todo); background: var(--todo-tint); }
+.who { font-size: 0.76rem; font-weight: 700; color: var(--primary); background: var(--primary-tint); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); font-weight: 800; background: var(--bg); }
+td { color: var(--ink-2); font-size: 0.95rem; }
+td.path { color: var(--ink); white-space: nowrap; font-size: 0.84rem; }
+tr.group td { background: var(--primary-tint); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.02rem; padding-block: 8px; }
+.indent { padding-left: 34px; }
+
+/* Task lists */
+.tasks { display: grid; gap: 10px; }
+.task { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+.task .pri { font-family: var(--display); font-weight: 800; font-size: 0.95rem; color: var(--surface); background: var(--todo); border-radius: 8px; padding: 0 8px; height: 26px; display: grid; place-items: center; grid-row: span 2; }
+.task .pri.p1 { background: var(--part); }
+.task .pri.p2 { background: var(--ink-3); }
+.task .t { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 800; color: var(--ink); }
+.task .d { color: var(--ink-2); font-size: 0.95rem; }
+
+.gaps { background: var(--todo-tint); border-radius: 16px; padding: 18px 20px; display: grid; gap: 10px; }
+.gaps h3 { color: var(--todo); }
+.gaps ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--ink); }
+
+.future { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.future .area h3 { font-size: 1.05rem; }
+
+pre { margin: 0; background: var(--code-bg); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.84rem; line-height: 1.7; color: var(--ink); }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cols > div { display: grid; gap: 8px; min-width: 0; }
+
+footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 18px; }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .areas, .future, .cols { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Project status report</span>
+  <h1>Little Explorers: where things stand</h1>
+  <p class="lede">A 3D learning app for children aged 4–8, built in Flutter with a Supabase backend. It teaches letters, phonics, writing and numbers in four languages. This report covers what is finished, where each part lives in the repository, what is still needed before launch, and what comes after.</p>
+  <div class="meta">
+    <span><b>Date:</b> 30 Nov 2026</span>
+    <span><b>Repository:</b> naeemahmedpnl/little-explorers</span>
+    <span><b>Latest branch:</b> <code>feature/p0-screens</code> (commit <code>ed3efb1</code>, pushed, PR not opened yet)</span>
+  </div>
+</header>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="stats">
+    <div class="stat"><span class="n">33</span><span class="l">screens designed</span></div>
+    <div class="stat"><span class="n">6</span><span class="l">playable activities</span></div>
+    <div class="stat"><span class="n">4</span><span class="l">languages (en-US, en-GB, de-DE, ur-PK)</span></div>
+    <div class="stat"><span class="n">62</span><span class="l">automated tests, all passing</span></div>
+    <div class="stat"><span class="n">6,190</span><span class="l">lines of app code</span></div>
+    <div class="stat"><span class="n">896</span><span class="l">lines of tests</span></div>
+    <div class="stat"><span class="n">15</span><span class="l">database tables, all with row-level security</span></div>
+    <div class="stat"><span class="n">575</span><span class="l">lines of backend SQL and TypeScript</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Status by area</h2>
+  <div class="areas">
+    <div class="area">
+      <div class="area-head"><h3>Design</h3><span class="chip done">Complete</span></div>
+      <ul>
+        <li>33 app screens, including Urdu RTL, German and error, empty and loading states</li>
+        <li>Pip character sheet, 3D brief, logo, app icon and 8 store screenshots</li>
+        <li>Developer handoff: colour and type tokens, component specs, Flutter guide</li>
+      </ul>
+      <p class="muted">Canvas: <a href="https://claude.ai/artifact/PGzVrvE1DamRVcszoRt3qE" target="_blank" rel="noopener">Little Explorers design</a></p>
+    </div>
+    <div class="area">
+      <div class="area-head"><h3>Flutter app</h3><span class="chip part">Core done</span></div>
+      <ul>
+        <li>Onboarding, parent gate, child profile, world map, 6 activities, rewards</li>
+        <li>Parent dashboard, settings, privacy centre, offline library</li>
+        <li>Works fully offline; progress saved on the phone</li>
+        <li>Missing: sound, ads, parent sign-in, real 3D art</li>
+      </ul>
+    </div>
+    <div class="area">
+      <div class="area-head"><h3>Supabase backend</h3><span class="chip part">Built, not connected</span></div>
+      <ul>
+        <li>Schema, security rules, progress sync function, account deletion, data clean-up</li>
+        <li>Storage bucket for downloadable lesson packs</li>
+        <li>Runs locally and in CI; no live Supabase project yet</li>
+      </ul>
+    </div>
+    <div class="area">
+      <div class="area-head"><h3>Git, CI and release</h3><span class="chip part">CI done, release not started</span></div>
+      <ul>
+        <li>Code on GitHub; CI checks format, analysis, tests, migrations and the edge function on every push</li>
+        <li>Not started: signing, store listings, privacy policy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What is complete</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>What it does</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="3">For the child</td></tr>
+        <tr><td>Welcome and setup</td><td>First launch screen. A grown-up passes the parent gate, then picks the child's age band and language.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>World map</td><td>Four worlds on a path. Alphabet Forest and Number City are open; Creative Island and Explorer Galaxy show "coming soon". Shows stars and an "Up next" card. Mirrored for Urdu.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Letter recognition</td><td>Find the right letter among choices.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Counting, addition, subtraction</td><td>Count objects, add two groups, take objects away. Numbers appear on the objects after a correct answer.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Phonics Garden</td><td>Hear a sound, pick the picture that starts with it (for example چ → چاند).</td><td><span class="chip part">Done, no audio yet</span></td></tr>
+        <tr><td>Trace &amp; Write</td><td>Trace a letter with a finger. Checks that at least 80% of each stroke is covered. Has a "Watch me" demo and Start over.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Hints and feedback</td><td>Wrong answer gives a gentle hint; right answer gives praise. Stars: 3 at 90%+, 2 at 71%+, otherwise 1.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Completion and rewards</td><td>Stars screen after each activity, break reminder, rewards page.</td><td><span class="chip done">Done</span></td></tr>
+        <tr class="group"><td colspan="3">For parents</td></tr>
+        <tr><td>Parent gate</td><td>Tap numbers in the order they are spelled out. Locks for 30 seconds after 3 wrong tries.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Dashboard</td><td>Activities completed, stars, average score and a bar per skill.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Settings</td><td>Learning options and reduce motion, in the parent's language.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Privacy centre</td><td>Explains what is stored. "Delete all" removes learning data from this phone.</td><td><span class="chip part">Phone only</span></td></tr>
+        <tr><td>Offline library</td><td>Lists built-in lesson packs per language, downloads newer packs, checks them before installing, shows clear errors (no internet, damaged, storage full).</td><td><span class="chip part">Done, untested with live server</span></td></tr>
+        <tr class="group"><td colspan="3">Quality</td></tr>
+        <tr><td>Languages</td><td>127 interface strings in English, British English, German and Urdu. Urdu uses Nastaliq type, right-to-left layout and Urdu digits.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Error and loading states</td><td>Friendly error screen with retry for lessons and the map; loading skeleton on the map.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Accessibility</td><td>Screen-reader labels on game elements; the OS or parent "Reduce motion" setting turns off animations.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Tests</td><td>62 tests covering learning rules, content parsing, parent gate, activity flow, storage, offline packs and the app start-up flow.</td><td><span class="chip done">Done</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Folder map</h2>
+  <p class="lede">Everything lives in <code>Documents/LittleE</code>. Generated platform folders (<code>ios/</code>, <code>android/</code> and so on) and font files are left out.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Path</th><th>What is inside</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="3">Repository root</td></tr>
+        <tr><td class="path">README.md</td><td>Project overview and how to run both parts.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">.github/workflows/ci.yml</td><td>CI with two jobs: Flutter (format, analyze, test with coverage) and Backend (start Supabase, apply migrations and seed, lint, type-check the edge function).</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">docs/</td><td>This report.</td><td><span class="chip done">New</span></td></tr>
+
+        <tr class="group"><td colspan="3">backend/supabase</td></tr>
+        <tr><td class="path">config.toml</td><td>Local Supabase settings.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">migrations/…initial_schema.sql</td><td>15 tables (parents, child profiles, consents, worlds, modules, activities, translations, questions, achievements, content packs, progress, attempts and more), 7 enum types, row-level security on every table.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">migrations/…sync_and_privacy_functions.sql</td><td><code>sync_progress</code> (uploads attempts once, even if sent twice), <code>request_account_deletion</code>, <code>purge_old_attempts</code> (removes attempts older than 90 days), ownership checks.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">migrations/…content_pack_storage.sql</td><td>Public <code>content-packs</code> storage bucket for lesson downloads.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">seed.sql</td><td>Worlds, modules, the 6 activities and pack rows. Pack checksums are still placeholders.</td><td><span class="chip part">Needs real checksums</span></td></tr>
+        <tr><td class="path">functions/process-deletions/</td><td>Edge function that carries out deletion requests. Protected by a cron secret.</td><td><span class="chip done">Done</span></td></tr>
+
+        <tr class="group"><td colspan="3">flutter/ (project settings)</td></tr>
+        <tr><td class="path">pubspec.yaml</td><td>Packages: flutter_bloc, go_router, drift, supabase_flutter, google_fonts, http, crypto, intl, uuid; tests use bloc_test and mocktail.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">analysis_options.yaml, l10n.yaml, build.yaml</td><td>Strict lint rules, translation generation, database code generation.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">assets/learning_content/&lt;locale&gt;/content.json</td><td>All lesson content per language: worlds, modules, questions, hints, praise, trace strokes. Adding lessons means editing these files, not code.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">assets/google_fonts/</td><td>Bundled fonts (Baloo 2, Nunito, Noto Nastaliq Urdu, Noto Naskh Arabic) so the app works offline.</td><td><span class="chip done">Done</span></td></tr>
+
+        <tr class="group"><td colspan="3">flutter/lib/app</td></tr>
+        <tr><td class="path">main.dart, app/app.dart</td><td>Start-up: opens the database, connects Supabase when keys are given, sets theme, language and reduce motion.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">app/router/</td><td>All 10 routes, with guards so setup and the parent area are reachable only through the parent gate.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">app/session/</td><td>Tracks the active child profile and parent settings.</td><td><span class="chip done">Done</span></td></tr>
+
+        <tr class="group"><td colspan="3">flutter/lib/core</td></tr>
+        <tr><td class="path">core/design_system/</td><td>Colours, spacing, type, and shared widgets: clay buttons, answer tiles, feedback sheet, Pip mascot, step progress, error view.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">core/database/</td><td>Local database (Drift/SQLite): profiles, attempts, settings.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">core/audio/</td><td>Audio interface. Only a silent version exists today.</td><td><span class="chip todo">Not built</span></td></tr>
+        <tr><td class="path">core/config/env.dart</td><td>Reads <code>SUPABASE_URL</code> and <code>SUPABASE_PUBLISHABLE_KEY</code> at build time.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">core/utils/digits.dart</td><td>Converts digits to Urdu numerals.</td><td><span class="chip done">Done</span></td></tr>
+
+        <tr class="group"><td colspan="3">flutter/lib/features</td></tr>
+        <tr><td class="path">learning/domain/</td><td>Lesson model (worlds, activities, question types) and scoring rules.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">learning/data/</td><td>Loads and validates lesson content; saves and summarises progress.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">learning/bloc/</td><td>Activity game logic and the map overview (content plus live progress).</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">learning/presentation/</td><td>Map, world, activity, completion and rewards screens; tracing board; picture words.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">onboarding/</td><td>Welcome and child setup screens.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">parent_gate/</td><td>Gate screen and its lock-out logic.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">parent_area/</td><td>Dashboard, settings and privacy screens.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">offline/</td><td>Pack catalogue, downloader, safe installer and the offline library screen.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">profile/</td><td>Child profile model and storage.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">sync/</td><td>Uploads unsynced attempts to Supabase. Written and tested, but nothing calls it yet.</td><td><span class="chip part">Not wired up</span></td></tr>
+        <tr><td class="path">l10n/</td><td>Translation files: <code>app_en.arb</code>, <code>app_en_GB.arb</code>, <code>app_de.arb</code>, <code>app_ur.arb</code>.</td><td><span class="chip done">Done</span></td></tr>
+
+        <tr class="group"><td colspan="3">flutter/test</td></tr>
+        <tr><td class="path">test/*.dart</td><td>10 files: learning rules, content parser, parent gate, activity flow, repositories, widgets, app flow, overview, P0 features, shared helpers.</td><td><span class="chip done">Done</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Remaining before launch</h2>
+  <p class="lede">Ordered by priority. P0 blocks launch, P1 is needed for a good first release, P2 can follow shortly after. "Owner" says who has to act.</p>
+
+  <div class="gaps">
+    <h3>Gaps to know about</h3>
+    <ul>
+      <li><b>No sound at all.</b> Prompts are not read aloud, and phonics has no letter sounds. A 4-year-old cannot use the app without audio.</li>
+      <li><b>Progress never leaves the phone.</b> The sync code exists, but there is no parent sign-in and nothing triggers an upload.</li>
+      <li><b>"Delete all" only clears this phone.</b> The server-side deletion request is built but not called from the app.</li>
+      <li><b>Only tested on iPhone.</b> Android has not been run yet.</li>
+    </ul>
+  </div>
+
+  <div class="tasks">
+    <div class="task"><span class="pri">P0</span><div class="t">Open the pull request for <code>feature/p0-screens</code> <span class="who">You: run gh auth login</span></div><div class="d">The GitHub CLI is installed. Once you are logged in, the PR text is ready.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Create and connect a Supabase project <span class="who">You: project URL and key</span></div><div class="d">Push the migrations, deploy <code>process-deletions</code>, schedule it and <code>purge_old_attempts</code>, then build the app with the two keys.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Audio: spoken prompts and letter sounds <span class="who">You: decide recordings or text-to-speech</span></div><div class="d">Replace the silent audio service. Phonics needs real recorded sounds per language; prompts and praise can use device text-to-speech at first.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Parent account and sync <span class="who">Claude</span></div><div class="d">Add parent sign-in (email link or Apple/Google), link the child profile, upload attempts when online, and send deletion requests to the server.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Run and fix on Android <span class="who">Claude</span></div><div class="d">Emulator check of every screen, fonts, RTL and the tracing board.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Privacy policy and consent <span class="who">You, with legal review</span></div><div class="d">Required for the App Store Kids category, Google Play Families, COPPA and GDPR-K. The consent tables already exist in the database.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Upload lesson packs and real checksums <span class="who">Claude</span></div><div class="d">Put pack files in the <code>content-packs</code> bucket and replace <code>REPLACE_WITH_SHA256</code> in <code>seed.sql</code>, then test a real download.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Final Pip character and art <span class="who">You: 3D artist</span></div><div class="d">The 3D brief is in the design canvas. Today the app uses a simple drawn mascot and icons.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Kid-safe ads <span class="who">You: choose ad network; Claude: build</span></div><div class="d">The ad break is designed but not built. Must use child-directed settings (no personalised ads) and appear only between activities.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">App icon, splash screen and signing <span class="who">Claude, with your developer accounts</span></div><div class="d">Generate icons and splash for both platforms; set up iOS certificates and the Android keystore.</div></div>
+    <div class="task"><span class="pri p2">P2</span><div class="t">Store listings <span class="who">You and Claude</span></div><div class="d">Screenshots from the real app (designs exist), descriptions in four languages, age rating forms.</div></div>
+    <div class="task"><span class="pri p2">P2</span><div class="t">Crash reporting and privacy-safe analytics <span class="who">Claude</span></div><div class="d">Know about crashes after launch without collecting personal data about children.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Future work after launch</h2>
+  <div class="future">
+    <div class="area">
+      <h3>More learning</h3>
+      <ul>
+        <li>Creative Island: drawing, colours, music</li>
+        <li>Explorer Galaxy: shapes, science, nature</li>
+        <li>Shapes activity (already designed)</li>
+        <li>Full alphabet tracing, two-letter words, simple reading</li>
+        <li>Adaptive difficulty from the score bands</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Family features</h3>
+      <ul>
+        <li>Several children per family</li>
+        <li>Weekly progress email for parents</li>
+        <li>Daily screen-time limit and bedtime lock</li>
+        <li>Progress on more than one device</li>
+      </ul>
+    </div>
+    <div class="area">
+      <h3>Reach and revenue</h3>
+      <ul>
+        <li>More languages (Arabic, Hindi, Spanish)</li>
+        <li>Ad-free subscription</li>
+        <li>Content editor for the team to publish lesson packs without code</li>
+        <li>Tablet and landscape layouts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How to run it</h2>
+  <div class="cols">
+    <div>
+      <h3>App</h3>
+<pre>cd flutter
+flutter pub get
+dart run build_runner build
+flutter run
+# with Supabase:
+flutter run \
+  --dart-define=SUPABASE_URL=… \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=…</pre>
+    </div>
+    <div>
+      <h3>Backend (needs Docker)</h3>
+<pre>cd backend
+supabase start
+supabase db reset   # migrations + seed
+supabase functions serve process-deletions</pre>
+      <h3>Checks</h3>
+<pre>flutter analyze --fatal-infos
+flutter test</pre>
+    </div>
+  </div>
+</section>
+
+<footer>Prepared from the repository on 30 Nov 2026 at commit <code>ed3efb1</code>. Line counts cover tracked <code>.dart</code>, <code>.sql</code> and <code>.ts</code> files.</footer>
+
+</div>
