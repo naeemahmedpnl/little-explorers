@@ -1,0 +1,71 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:little_explorers/features/learning/bloc/overview_cubit.dart';
+import 'package:little_explorers/features/learning/data/content_repository.dart';
+import 'package:little_explorers/features/learning/data/progress_repository.dart';
+import 'package:little_explorers/features/learning/domain/learning_content.dart';
+import 'package:little_explorers/features/learning/domain/learning_rules.dart';
+import 'package:little_explorers/features/profile/data/profile_repository.dart';
+import 'package:little_explorers/features/profile/domain/profile.dart';
+
+import 'helpers.dart';
+
+/// Content that arrives only when the test says so, like a pack read from disk.
+class SlowContentRepository extends ContentRepository {
+  final pending = <String, Completer<LearningContent>>{};
+
+  @override
+  Future<LearningContent> load(String localeTag) => (pending[localeTag] = Completer()).future;
+}
+
+void main() {
+  test('progress that arrives while content loads is kept', () async {
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    final profile = await ProfileRepository(db).createProfile(ageBand: AgeBand.fiveToSix, language: AppLanguage.enUS);
+    final progress = ProgressRepository(db);
+    await progress.recordAttempt(
+      profileId: profile.id,
+      result: const ActivityResult(
+        activityId: 'alphabet_letters_001',
+        worldId: 'alphabet_forest',
+        skill: 'letter_recognition',
+        correctFirstTry: 5,
+        total: 5,
+        hintsUsed: 0,
+      ),
+    );
+    final content = SlowContentRepository();
+    final cubit = OverviewCubit(content: content, progress: progress);
+    addTearDown(cubit.close);
+
+    final loading = cubit.load('en-US');
+    await pumpEventQueue();
+    expect(cubit.state.progress.activitiesCompleted, 1, reason: 'progress streamed in before content');
+
+    content.pending['en-US']!.complete(testContent);
+    await loading;
+    expect(cubit.state.content, testContent);
+    expect(cubit.state.progress.activitiesCompleted, 1);
+  });
+
+  test('a slower load for an old language does not overwrite the new one', () async {
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    final content = SlowContentRepository();
+    final cubit = OverviewCubit(content: content, progress: ProgressRepository(db));
+    addTearDown(cubit.close);
+
+    final first = cubit.load('en-US');
+    await pumpEventQueue();
+    final second = cubit.load('de-DE');
+    await pumpEventQueue();
+    const german = LearningContent(localeTag: 'de-DE', worlds: [], activities: {});
+    content.pending['de-DE']!.complete(german);
+    await second;
+    content.pending['en-US']!.complete(testContent);
+    await first;
+    expect(cubit.state.content, german);
+  });
+}

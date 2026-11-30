@@ -25,6 +25,8 @@ class AnswerTile extends StatefulWidget {
     this.ink = AppColors.primaryText,
     this.fill = AppColors.surface,
     this.shade = const Color(0xFFB5C9F5),
+    this.icon,
+    this.iconColor,
   });
 
   final String label;
@@ -35,6 +37,10 @@ class AnswerTile extends StatefulWidget {
   final Color ink;
   final Color fill;
   final Color shade;
+
+  /// Picture answers (phonics): a large icon with [label] as its caption.
+  final IconData? icon;
+  final Color? iconColor;
 
   @override
   State<AnswerTile> createState() => _AnswerTileState();
@@ -94,7 +100,24 @@ class _AnswerTileState extends State<AnswerTile> with SingleTickerProviderStateM
         alignment: Alignment.center,
         children: [
           Center(
-            child: Text(widget.label, style: context.typo.tile(widget.fontSize).copyWith(color: ink)),
+            child: widget.icon == null
+                ? Text(widget.label, style: context.typo.tile(widget.fontSize).copyWith(color: ink))
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        widget.icon,
+                        size: widget.fontSize,
+                        color: widget.state == AnswerState.idle ? widget.iconColor : ink,
+                      ),
+                      Text(
+                        widget.label,
+                        style: context.text.titleLarge!.copyWith(color: ink, height: 1.2),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
           ),
           if (widget.state != AnswerState.idle)
             PositionedDirectional(

@@ -1,14 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/learning/data/content_repository.dart';
 import '../../features/learning/domain/learning_rules.dart';
 import '../../features/learning/presentation/activity_page.dart';
 import '../../features/learning/presentation/completion_page.dart';
 import '../../features/learning/presentation/map_page.dart';
 import '../../features/learning/presentation/rewards_page.dart';
 import '../../features/learning/presentation/world_page.dart';
+import '../../features/offline/content_packs.dart';
+import '../../features/offline/offline_cubit.dart';
+import '../../features/offline/offline_page.dart';
 import '../../features/onboarding/onboarding_pages.dart';
 import '../../features/parent_area/parent_pages.dart';
 import '../../features/parent_gate/parent_gate_page.dart';
@@ -63,6 +68,18 @@ GoRouter buildRouter(AppSessionCubit session) {
         routes: [
           GoRoute(path: 'settings', builder: (_, _) => const ParentSettingsPage()),
           GoRoute(path: 'privacy', builder: (_, _) => const PrivacyPage()),
+          GoRoute(
+            path: 'offline',
+            builder: (context, _) => BlocProvider(
+              create: (context) => OfflineCubit(
+                catalog: context.read<PackCatalog>(),
+                downloader: context.read<PackDownloader>(),
+                store: context.read<PackStore>(),
+                content: context.read<ContentRepository>(),
+              )..load(),
+              child: const OfflinePage(),
+            ),
+          ),
         ],
       ),
     ],

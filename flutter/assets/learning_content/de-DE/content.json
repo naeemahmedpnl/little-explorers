@@ -13,6 +13,22 @@
           "activities": [
             "alphabet_letters_001"
           ]
+        },
+        {
+          "id": "phonics_garden",
+          "title": "Laut-Garten",
+          "subtitle": "Hör den Laut jedes Buchstabens",
+          "activities": [
+            "phonics_sounds_001"
+          ]
+        },
+        {
+          "id": "trace_write",
+          "title": "Nachspuren",
+          "subtitle": "Buchstaben mit dem Finger schreiben",
+          "activities": [
+            "trace_letters_001"
+          ]
         }
       ]
     },
@@ -336,6 +352,207 @@
           "answer": 2,
           "hint": "Zähle nur die, die noch da sind.",
           "praise": "3 − 1 = 2. Gut gemacht!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_001",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 1,
+      "title": "Laut-Garten",
+      "questions": [
+        {
+          "prompt": "Was fängt mit „B“ an?",
+          "sound": "B",
+          "options": [
+            "sun",
+            "ball",
+            "apple"
+          ],
+          "answer": "ball",
+          "labels": {
+            "sun": "Sonne",
+            "ball": "Ball",
+            "apple": "Apfel"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „B“ am Anfang.",
+          "praise": "Ball fängt mit „B“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „S“ an?",
+          "sound": "S",
+          "options": [
+            "moon",
+            "car",
+            "sun"
+          ],
+          "answer": "sun",
+          "labels": {
+            "moon": "Mond",
+            "car": "Auto",
+            "sun": "Sonne"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „S“ am Anfang.",
+          "praise": "Sonne fängt mit „S“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „M“ an?",
+          "sound": "M",
+          "options": [
+            "moon",
+            "house",
+            "ball"
+          ],
+          "answer": "moon",
+          "labels": {
+            "moon": "Mond",
+            "house": "Haus",
+            "ball": "Ball"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „M“ am Anfang.",
+          "praise": "Mond fängt mit „M“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „H“ an?",
+          "sound": "H",
+          "options": [
+            "apple",
+            "house",
+            "star"
+          ],
+          "answer": "house",
+          "labels": {
+            "apple": "Apfel",
+            "house": "Haus",
+            "star": "Stern"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „H“ am Anfang.",
+          "praise": "Haus fängt mit „H“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „A“ an?",
+          "sound": "A",
+          "options": [
+            "bird",
+            "apple",
+            "car"
+          ],
+          "answer": "apple",
+          "labels": {
+            "bird": "Vogel",
+            "apple": "Apfel",
+            "car": "Auto"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „A“ am Anfang.",
+          "praise": "Apfel fängt mit „A“ an!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_001",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 1,
+      "title": "Nachspuren",
+      "questions": [
+        {
+          "prompt": "Spur das A nach",
+          "letter": "A",
+          "strokes": [
+            [
+              [
+                150,
+                40
+              ],
+              [
+                70,
+                260
+              ]
+            ],
+            [
+              [
+                150,
+                40
+              ],
+              [
+                230,
+                260
+              ]
+            ],
+            [
+              [
+                100,
+                175
+              ],
+              [
+                200,
+                175
+              ]
+            ]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes A! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das L nach",
+          "letter": "L",
+          "strokes": [
+            [
+              [
+                100,
+                40
+              ],
+              [
+                100,
+                260
+              ]
+            ],
+            [
+              [
+                100,
+                260
+              ],
+              [
+                220,
+                260
+              ]
+            ]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes L! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das T nach",
+          "letter": "T",
+          "strokes": [
+            [
+              [
+                60,
+                50
+              ],
+              [
+                240,
+                50
+              ]
+            ],
+            [
+              [
+                150,
+                50
+              ],
+              [
+                150,
+                260
+              ]
+            ]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes T! Du hast es geschrieben!"
         }
       ]
     }

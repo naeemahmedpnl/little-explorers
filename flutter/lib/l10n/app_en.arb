@@ -4,7 +4,6 @@
   "tagline": "Learn. Play. Discover.",
   "letsExplore": "Let's explore",
   "loadingBackpack": "Packing the backpack…",
-
   "welcomeTitle": "Hi! I'm Pip.",
   "welcomeBody": "Little Explorers is made for kids aged 4–8. Let's ask a grown-up to set things up together.",
   "welcomeNoAds": "No ads during lessons",
@@ -14,22 +13,32 @@
   "welcomeNoAccount": "No child account needed",
   "welcomeNoAccountBody": "No names, emails, photos or location",
   "imAGrownUp": "I'm a grown-up",
-
   "grownUpsOnly": "Grown-ups only",
   "gateAskGrownUp": "Please ask a grown-up to help!",
   "gateInstruction": "Tap these numbers in order",
   "gateTriesLeft": "{count, plural, =1{Not quite — 1 try left} other{Not quite — {count} tries left}}",
-  "@gateTriesLeft": { "placeholders": { "count": { "type": "int" } } },
+  "@gateTriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "gateTooManyTries": "Too many tries",
   "gateLockedBody": "The grown-up area is paused for a moment to keep settings safe.",
   "gateTryAgainIn": "Try again in {seconds}s",
-  "@gateTryAgainIn": { "placeholders": { "seconds": { "type": "int" } } },
+  "@gateTryAgainIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "gateThanks": "Thanks, grown-up!",
   "deleteKey": "Delete",
   "tryAgain": "Try again",
   "backToPlaying": "Back to playing",
   "continueLabel": "Continue",
-
   "setupTitle": "Set up your explorer",
   "setupSubtitle": "We'll tune activities to the right level.",
   "ageBand": "Age band",
@@ -38,7 +47,6 @@
   "nicknameOptional": "Nickname (optional)",
   "nicknameHelp": "Use a fun name — never your child's real name.",
   "startAdventure": "Start adventure",
-
   "explorer": "Explorer",
   "worldAlphabetForest": "Alphabet Forest",
   "worldNumberCity": "Number City",
@@ -46,30 +54,73 @@
   "worldCreativityIsland": "Creativity Island",
   "comingSoon": "Coming soon",
   "doneCount": "{done} / {total} done",
-  "@doneCount": { "placeholders": { "done": { "type": "String" }, "total": { "type": "String" } } },
+  "@doneCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "parentArea": "Parent area (grown-ups only)",
   "soundOn": "Sound on",
   "soundOff": "Sound off",
   "play": "Play",
   "locked": "Locked",
-
   "listenAgain": "Listen again",
   "almostTryAgain": "Almost! Try again",
   "greatJob": "Great job!",
   "next": "Next",
   "close": "Close",
   "questionProgress": "Question {current} of {total}",
-  "@questionProgress": { "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } } },
+  "@questionProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "answerCorrect": "{label}, correct",
-  "@answerCorrect": { "placeholders": { "label": { "type": "String" } } },
+  "@answerCorrect": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "answerWrong": "{label}, not this one",
-  "@answerWrong": { "placeholders": { "label": { "type": "String" } } },
-
+  "@answerWrong": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "youDidIt": "You did it!",
   "starsEarned": "{count, plural, =1{1 star} other{{count} stars}}",
-  "@starsEarned": { "placeholders": { "count": { "type": "int" } } },
+  "@starsEarned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scoreLine": "{correct} of {total} right first time",
-  "@scoreLine": { "placeholders": { "correct": { "type": "String" }, "total": { "type": "String" } } },
+  "@scoreLine": {
+    "placeholders": {
+      "correct": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "breakSuggestion": "Great spot for a little break",
   "backToMap": "Back to map",
   "playAgain": "Play again",
@@ -77,13 +128,11 @@
   "recommendPractice": "A little more practice will help.",
   "recommendContinue": "Ready for the next adventure!",
   "recommendHarder": "Wow! Try a bigger challenge next.",
-
   "rewardsTitle": "My Treasure Chest",
   "starsCollected": "stars collected",
   "collectAtOwnPace": "Collect at your own pace",
   "noStarsYet": "Your chest is waiting for treasure!",
   "findFirstStar": "Find my first star",
-
   "parentDashboardTitle": "Explorer's progress",
   "kidMode": "Kid mode",
   "activitiesLabel": "Activities",
@@ -94,7 +143,6 @@
   "noLearningYetBody": "Progress appears here after your child's first activity.",
   "settings": "Settings",
   "privacyCenter": "Privacy center",
-
   "voiceNarration": "Voice narration",
   "voiceNarrationBody": "Pip reads instructions aloud",
   "soundEffects": "Sound effects",
@@ -102,7 +150,6 @@
   "reduceMotionBody": "Fewer moving animations",
   "breakReminder": "Break reminder",
   "breakReminderBody": "Pip suggests a break after 20 minutes",
-
   "privacyPrivateByDefault": "Private by default",
   "privacyPrivateByDefaultBody": "Your child's learning stays on this device unless you turn on backup.",
   "privacyWhatWeKeep": "What we keep",
@@ -118,5 +165,66 @@
   "deleteAllConfirmBody": "Stars, badges and progress on this device will be removed. This can't be undone.",
   "cancel": "Cancel",
   "delete": "Delete",
-  "dataDeleted": "All learning data on this device was deleted."
+  "dataDeleted": "All learning data on this device was deleted.",
+  "activityErrorTitle": "This adventure didn't open",
+  "activityErrorBody": "Let's try again, or pick another adventure on the map.",
+  "contentErrorTitle": "Pip can't find the map",
+  "contentErrorBody": "Something went wrong while loading lessons.",
+  "playSound": "Play the sound {sound}",
+  "@playSound": {
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "traceAreaLabel": "Tracing area for {letter}. Start at dot 1.",
+  "@traceAreaLabel": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "tracedPercent": "{percent}% traced",
+  "@tracedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "watchMe": "Watch me",
+  "startOver": "Start over",
+  "offlineLibrary": "Offline library",
+  "offlineIntro": "Lessons in these languages work without the internet.",
+  "packBuiltIn": "Built in",
+  "packDownloaded": "Downloaded",
+  "packDownload": "Download",
+  "packUpdate": "Update",
+  "packDownloading": "Downloading…",
+  "packRemove": "Remove",
+  "packSizeMb": "{mb} MB",
+  "@packSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "packVersion": "Version {version}",
+  "@packVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogUnavailable": "Online packs can't be checked right now. Built-in lessons still work.",
+  "errorNoInternetTitle": "No internet connection",
+  "errorNoInternetBody": "Connect to Wi-Fi to download lesson packs. Built-in lessons still work.",
+  "errorDownloadFailed": "Download failed. Your child's progress isn't affected.",
+  "errorDownloadDamaged": "The download was damaged, so it wasn't saved. Please try again.",
+  "errorStorageFull": "Not enough space on this device. Remove a pack or free up space.",
+  "offlineLibraryBody": "Downloads and storage"
 }

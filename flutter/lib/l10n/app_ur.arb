@@ -4,7 +4,6 @@
   "tagline": "سیکھیں۔ کھیلیں۔ کھوجیں۔",
   "letsExplore": "چلیں کھوجتے ہیں",
   "loadingBackpack": "بستہ تیار ہو رہا ہے…",
-
   "welcomeTitle": "السلام علیکم! میں پِپ ہوں۔",
   "welcomeBody": "یہ ایپ ۴ سے ۸ سال کے بچوں کے لیے ہے۔ کسی بڑے کے ساتھ مل کر شروع کریں۔",
   "welcomeNoAds": "سبق کے دوران کوئی اشتہار نہیں",
@@ -14,7 +13,6 @@
   "welcomeNoAccount": "بچے کا اکاؤنٹ ضروری نہیں",
   "welcomeNoAccountBody": "نام، ای میل، تصاویر یا مقام نہیں لیا جاتا",
   "imAGrownUp": "میں بڑا ہوں",
-
   "grownUpsOnly": "صرف بڑوں کے لیے",
   "gateAskGrownUp": "کسی بڑے سے مدد مانگیں!",
   "gateInstruction": "یہ نمبر ترتیب سے دبائیں",
@@ -27,7 +25,6 @@
   "tryAgain": "دوبارہ کوشش کریں",
   "backToPlaying": "واپس کھیلیں",
   "continueLabel": "آگے",
-
   "setupTitle": "اپنے ننھے کھوجی کو تیار کریں",
   "setupSubtitle": "ہم سرگرمیوں کو صحیح سطح پر رکھیں گے۔",
   "ageBand": "عمر",
@@ -36,7 +33,6 @@
   "nicknameOptional": "پیار کا نام (اختیاری)",
   "nicknameHelp": "کوئی مزے کا نام رکھیں — بچے کا اصل نام نہیں۔",
   "startAdventure": "مہم شروع کریں",
-
   "explorer": "ننھا کھوجی",
   "worldAlphabetForest": "حروف کا جنگل",
   "worldNumberCity": "گنتی کا شہر",
@@ -49,7 +45,6 @@
   "soundOff": "آواز بند",
   "play": "کھیلیں",
   "locked": "بند",
-
   "listenAgain": "دوبارہ سنیں",
   "almostTryAgain": "تقریباً! دوبارہ کوشش کریں",
   "greatJob": "شاباش!",
@@ -58,7 +53,6 @@
   "questionProgress": "سوال {current} از {total}",
   "answerCorrect": "{label}، درست",
   "answerWrong": "{label}، یہ نہیں",
-
   "youDidIt": "آپ نے کر دکھایا!",
   "starsEarned": "{count, plural, =1{ایک ستارہ} other{{count} ستارے}}",
   "scoreLine": "{total} میں سے {correct} پہلی بار میں درست",
@@ -69,13 +63,11 @@
   "recommendPractice": "تھوڑی اور مشق مدد کرے گی۔",
   "recommendContinue": "اگلی مہم کے لیے تیار!",
   "recommendHarder": "واہ! اگلی بار مشکل چیلنج آزمائیں۔",
-
   "rewardsTitle": "میرا خزانہ",
   "starsCollected": "ستارے جمع کیے",
   "collectAtOwnPace": "اپنی رفتار سے جمع کریں",
   "noStarsYet": "آپ کا صندوق خزانے کا انتظار کر رہا ہے!",
   "findFirstStar": "اپنا پہلا ستارہ ڈھونڈیں",
-
   "parentDashboardTitle": "بچے کی پیش رفت",
   "kidMode": "بچوں کا موڈ",
   "activitiesLabel": "سرگرمیاں",
@@ -86,7 +78,6 @@
   "noLearningYetBody": "پہلی سرگرمی کے بعد یہاں پیش رفت نظر آئے گی۔",
   "settings": "ترتیبات",
   "privacyCenter": "رازداری",
-
   "voiceNarration": "آواز میں ہدایات",
   "voiceNarrationBody": "پِپ ہدایات پڑھ کر سناتا ہے",
   "soundEffects": "آوازیں",
@@ -94,7 +85,6 @@
   "reduceMotionBody": "کم اینیمیشن",
   "breakReminder": "وقفے کی یاد دہانی",
   "breakReminderBody": "۲۰ منٹ بعد پِپ وقفے کا کہتا ہے",
-
   "privacyPrivateByDefault": "شروع سے نجی",
   "privacyPrivateByDefaultBody": "بیک اپ چالو کیے بغیر بچے کی پیش رفت اسی آلے پر رہتی ہے۔",
   "privacyWhatWeKeep": "ہم کیا رکھتے ہیں",
@@ -110,5 +100,31 @@
   "deleteAllConfirmBody": "اس آلے سے ستارے، بیج اور پیش رفت ہٹا دی جائے گی۔ یہ واپس نہیں ہو سکتا۔",
   "cancel": "منسوخ",
   "delete": "مٹائیں",
-  "dataDeleted": "اس آلے کا تمام تعلیمی ڈیٹا مٹا دیا گیا۔"
+  "dataDeleted": "اس آلے کا تمام تعلیمی ڈیٹا مٹا دیا گیا۔",
+  "activityErrorTitle": "یہ مہم نہیں کھلی",
+  "activityErrorBody": "دوبارہ کوشش کریں، یا نقشے سے کوئی اور مہم چنیں۔",
+  "contentErrorTitle": "پِپ کو نقشہ نہیں مل رہا",
+  "contentErrorBody": "اسباق لوڈ کرتے ہوئے کچھ گڑبڑ ہو گئی۔",
+  "playSound": "آواز {sound} سنیں",
+  "traceAreaLabel": "{letter} لکھنے کی جگہ۔ نقطہ ۱ سے شروع کریں۔",
+  "tracedPercent": "{percent}٪ مکمل",
+  "watchMe": "دیکھیں",
+  "startOver": "دوبارہ شروع",
+  "offlineLibrary": "آف لائن لائبریری",
+  "offlineIntro": "ان زبانوں کے اسباق انٹرنیٹ کے بغیر چلتے ہیں۔",
+  "packBuiltIn": "ایپ میں شامل",
+  "packDownloaded": "ڈاؤن لوڈ شدہ",
+  "packDownload": "ڈاؤن لوڈ",
+  "packUpdate": "اپ ڈیٹ",
+  "packDownloading": "ڈاؤن لوڈ ہو رہا ہے…",
+  "packRemove": "ہٹائیں",
+  "packSizeMb": "{mb} ایم بی",
+  "packVersion": "ورژن {version}",
+  "catalogUnavailable": "ابھی آن لائن پیک چیک نہیں ہو سکتے۔ ایپ کے اسباق چلتے رہیں گے۔",
+  "errorNoInternetTitle": "انٹرنیٹ کنکشن نہیں",
+  "errorNoInternetBody": "پیک ڈاؤن لوڈ کرنے کے لیے وائی فائی سے جڑیں۔ ایپ کے اسباق چلتے رہیں گے۔",
+  "errorDownloadFailed": "ڈاؤن لوڈ ناکام۔ بچے کی پیش رفت محفوظ ہے۔",
+  "errorDownloadDamaged": "ڈاؤن لوڈ خراب تھا اس لیے محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔",
+  "errorStorageFull": "آلے میں جگہ کم ہے۔ کوئی پیک ہٹائیں یا جگہ خالی کریں۔",
+  "offlineLibraryBody": "ڈاؤن لوڈ اور اسٹوریج"
 }
