@@ -24,7 +24,10 @@ cd backend
 supabase start            # starts Postgres, Auth, API on localhost
 supabase db reset         # applies migrations + seed.sql
 supabase functions serve process-deletions --env-file ./supabase/.env.local
+supabase test db          # pgTAP: row-level security and the deletion worker
 ```
+
+`supabase db start` starts only Postgres, which is enough for `supabase test db`.
 
 `supabase/.env.local` (never commit it):
 
@@ -84,13 +87,15 @@ can't be reached.
 | Writes | The app never inserts progress directly. `sync_progress(profile_id, attempts)` checks ownership, caps batch size and upserts aggregates. |
 | Offline sync | Each attempt carries a device-generated `client_attempt_id`; `unique (profile_id, client_attempt_id)` makes retries harmless. |
 | Retention | Raw attempts are purged after 90 days; `learning_progress` keeps the aggregate. |
-| Deletion | `request_account_deletion()` queues a request; the edge function deletes the auth user, which cascades through all family data. |
+| Deletion | `request_account_deletion()` queues a request; the edge function deletes the auth user, which cascades through all family data. It claims requests with `claim_deletion_requests()` (row locks, so overlapping runs never share a request), retries failures with backoff (30 min, 1 h, 2 h, … up to 5 tries), picks up requests stuck in "processing" for 30 minutes, and reports the ones that ran out of tries as `needs_attention`. |
 | Consent | `parent_consents` is an append-only history per purpose. |
 
 ## Before launch
 
-- Run the migrations against a real project and add pgTAP tests for the RLS
-  policies (each policy: owner can, other parent cannot, anon cannot).
+- Run the migrations against a real project. pgTAP tests for the RLS policies
+  and the deletion worker are in `supabase/tests/database/`.
+- Alert on `needs_attention > 0` from `process-deletions` (a parent's deletion
+  failed five times and needs a person).
 - Legal review of COPPA (US), GDPR (Germany) and Pakistan requirements against
   the actual data flows (PRD §10).
 - Test sign-in end to end on a real project (the app code is covered only by
