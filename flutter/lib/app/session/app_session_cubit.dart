@@ -60,6 +60,14 @@ class AppSessionCubit extends Cubit<AppSessionState> {
     emit(AppSessionState(status: SessionStatus.ready, profile: profile, settings: settings));
   }
 
+  /// Re-reads profile and settings (after cloud backup changes them) without
+  /// closing the parent area.
+  Future<void> refresh() async {
+    final profile = await _profiles.currentProfile();
+    final settings = await _profiles.settings();
+    emit(state.copyWith(profile: profile, clearProfile: profile == null, settings: settings));
+  }
+
   Future<void> createProfile({required AgeBand ageBand, required AppLanguage language, String? nickname}) async {
     final profile = await _profiles.createProfile(ageBand: ageBand, language: language, nickname: nickname);
     emit(state.copyWith(profile: profile));

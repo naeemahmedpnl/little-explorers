@@ -54,6 +54,13 @@ class ProfileRepository {
     );
   }
 
+  /// Links the local profile to its backend row (cloud backup).
+  Future<void> setRemoteId(String profileId, String? remoteId) async {
+    await (_db.update(_db.childProfiles)..where((t) => t.id.equals(profileId))).write(
+      ChildProfilesCompanion(remoteId: Value(remoteId)),
+    );
+  }
+
   Future<AppSettings> settings() async {
     final row = await (_db.select(_db.parentSettings)..where((t) => t.id.equals(1))).getSingleOrNull();
     if (row == null) return const AppSettings();
@@ -92,5 +99,6 @@ class ProfileRepository {
     ageBand: AgeBand.fromCode(row.ageBand),
     language: AppLanguage.fromTag(row.localeTag),
     createdAt: row.createdAt,
+    remoteId: row.remoteId,
   );
 }

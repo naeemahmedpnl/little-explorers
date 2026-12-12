@@ -16,6 +16,7 @@ import '../../../core/design_system/widgets/pip_mascot.dart';
 import '../../../core/design_system/widgets/step_progress.dart';
 import '../../../core/utils/digits.dart';
 import '../../../l10n/l10n.dart';
+import '../../sync/cloud_backup.dart';
 import '../bloc/activity_bloc.dart';
 import '../data/content_repository.dart';
 import '../data/progress_repository.dart';
@@ -86,6 +87,8 @@ class _ActivityView extends StatelessWidget {
       listener: (context, state) {
         if (state.status == ActivityStatus.finished && state.result != null) {
           _effect(context, SoundEffect.complete);
+          // The attempt is saved before this state; back it up if the parent opted in.
+          context.read<CloudBackupService>().syncNow();
           context.pushReplacement(Routes.complete, extra: state.result);
         } else if (state.status == ActivityStatus.playing && state.question != null) {
           _speak(context, state.question!.prompt);
