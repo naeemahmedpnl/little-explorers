@@ -57,13 +57,35 @@ class _ActivityView extends StatelessWidget {
     context.read<AudioService>().speak(text, localeTag: session.profile!.language.tag);
   }
 
+  void _effect(BuildContext context, SoundEffect effect) {
+    if (!context.read<AppSessionCubit>().state.settings.soundOn) return;
+    context.read<AudioService>().play(effect);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<ActivityBloc, ActivityState>(
+          listenWhen: (a, b) => a.index == b.index && !a.solved && b.solved,
+          listener: (context, _) => _effect(context, SoundEffect.correct),
+        ),
+        BlocListener<ActivityBloc, ActivityState>(
+          listenWhen: (a, b) => a.index == b.index && b.wrong.length > a.wrong.length,
+          listener: (context, _) => _effect(context, SoundEffect.wrong),
+        ),
+      ],
+      child: _buildActivity(context, l10n),
+    );
+  }
+
+  Widget _buildActivity(BuildContext context, AppLocalizations l10n) {
     return BlocConsumer<ActivityBloc, ActivityState>(
       listenWhen: (a, b) => a.index != b.index || a.status != b.status,
       listener: (context, state) {
         if (state.status == ActivityStatus.finished && state.result != null) {
+          _effect(context, SoundEffect.complete);
           context.pushReplacement(Routes.complete, extra: state.result);
         } else if (state.status == ActivityStatus.playing && state.question != null) {
           _speak(context, state.question!.prompt);

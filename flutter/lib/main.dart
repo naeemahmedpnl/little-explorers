@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
+import 'core/audio/device_audio_service.dart';
 import 'core/config/env.dart';
 import 'core/database/app_database.dart';
 import 'features/learning/data/content_repository.dart';
@@ -19,9 +20,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
-  // Prefer fonts bundled in assets/google_fonts; only fetch when missing.
-  GoogleFonts.config.allowRuntimeFetching = true;
+  // Every weight the theme uses is bundled in assets/google_fonts, so the app
+  // never downloads fonts (works offline from the very first launch).
+  GoogleFonts.config.allowRuntimeFetching = false;
 
+  final audio = await DeviceAudioService.create();
   final db = AppDatabase();
   final progress = ProgressRepository(db);
   final packStore = PackStore(Directory('${(await getApplicationSupportDirectory()).path}/content_packs'));
@@ -46,6 +49,7 @@ Future<void> main() async {
         sync: sync,
         packStore: packStore,
         packCatalog: catalog,
+        audio: audio,
       ),
     ),
   );
