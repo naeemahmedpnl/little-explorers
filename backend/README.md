@@ -46,6 +46,35 @@ Then schedule (Dashboard → Integrations → Cron, or pg_cron):
 - `process-deletions` hourly, with header `x-cron-secret`.
 - `select public.purge_old_attempts(90);` daily.
 
+## Connect the app
+
+The app builds and runs without a backend; cloud backup then says it isn't
+available. To turn it on:
+
+1. Create the Supabase project and run **Deploy** above.
+2. Dashboard → Authentication → Email Templates: paste
+   `supabase/templates/sign_in_code.html` into both **Confirm signup** and
+   **Magic Link** (the app asks for the 6-digit code, so the email must show
+   `{{ .Token }}`). Set the OTP length to 6 under Authentication → Providers → Email.
+3. Set up custom SMTP (Authentication → SMTP) before real parents use it; the
+   built-in mailer is rate-limited and meant for testing.
+4. Run the app with the project URL and the **publishable** key (never the
+   secret key, and never commit either):
+
+```bash
+flutter run \
+  --dart-define=SUPABASE_URL=https://<ref>.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=<publishable key>
+```
+
+Flow in the app: grown-up gate → Privacy center → turn on **Back up progress
+to the cloud** → email → code. That records `cloud_backup` consent, creates the
+child's row in `child_profiles` and calls `sync_progress`. After that the app
+syncs when it starts and after each finished activity. Turning backup off
+records the withdrawal; **Delete all learning data** calls
+`request_account_deletion()` first and keeps the device data if the server
+can't be reached.
+
 ## Design
 
 | Concern | How it is handled |
@@ -64,4 +93,6 @@ Then schedule (Dashboard → Integrations → Cron, or pg_cron):
   policies (each policy: owner can, other parent cannot, anon cannot).
 - Legal review of COPPA (US), GDPR (Germany) and Pakistan requirements against
   the actual data flows (PRD §10).
+- Test sign-in end to end on a real project (the app code is covered only by
+  unit and widget tests against a fake account so far).
 - Fill real `sha256` values for `content_packs` once packs are built.

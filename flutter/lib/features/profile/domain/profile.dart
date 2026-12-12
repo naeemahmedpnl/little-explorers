@@ -59,24 +59,30 @@ class ChildProfile extends Equatable {
     required this.language,
     required this.createdAt,
     this.nickname,
+    this.remoteId,
   });
 
   final String id;
+
+  /// Backend id once cloud backup is on; null while the profile is device-only.
+  final String? remoteId;
   final String? nickname;
   final AgeBand ageBand;
   final AppLanguage language;
   final DateTime createdAt;
 
-  ChildProfile copyWith({String? nickname, AgeBand? ageBand, AppLanguage? language}) => ChildProfile(
-    id: id,
-    nickname: nickname ?? this.nickname,
-    ageBand: ageBand ?? this.ageBand,
-    language: language ?? this.language,
-    createdAt: createdAt,
-  );
+  ChildProfile copyWith({String? nickname, AgeBand? ageBand, AppLanguage? language, String? remoteId}) =>
+      ChildProfile(
+        id: id,
+        nickname: nickname ?? this.nickname,
+        ageBand: ageBand ?? this.ageBand,
+        language: language ?? this.language,
+        createdAt: createdAt,
+        remoteId: remoteId ?? this.remoteId,
+      );
 
   @override
-  List<Object?> get props => [id, nickname, ageBand, language, createdAt];
+  List<Object?> get props => [id, nickname, ageBand, language, createdAt, remoteId];
 }
 
 class AppSettings extends Equatable {

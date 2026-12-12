@@ -13,6 +13,9 @@ import '../../l10n/l10n.dart';
 import '../learning/bloc/overview_cubit.dart';
 import '../learning/data/progress_repository.dart';
 import '../profile/domain/profile.dart';
+import '../sync/cloud_backup.dart';
+import '../sync/parent_account.dart';
+import 'sign_in_page.dart';
 
 /// Calm, adult-styled scaffold shared by every parent screen.
 class _ParentScaffold extends StatelessWidget {
@@ -347,11 +350,14 @@ class PrivacyPage extends StatelessWidget {
 
   Future<void> _confirmDelete(BuildContext context) async {
     final l10n = context.l10n;
+    final backup = context.read<CloudBackupService>();
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.deleteAllConfirmTitle),
-        content: Text(l10n.deleteAllConfirmBody),
+        content: Text(
+          backup.isSignedIn ? '${l10n.deleteAllConfirmBody}\n\n${l10n.deleteCloudNote}' : l10n.deleteAllConfirmBody,
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
           FilledButton(
@@ -364,6 +370,15 @@ class PrivacyPage extends StatelessWidget {
     );
     if (ok != true || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
+    try {
+      // Cloud first: if the server can't be reached, keep the device data so
+      // the parent can try again rather than leave an orphaned backup.
+      await backup.deleteCloudData();
+    } on CloudException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(cloudErrorText(l10n, e))));
+      return;
+    }
+    if (!context.mounted) return;
     await context.read<AppSessionCubit>().deleteAllLearningData();
     messenger.showSnackBar(SnackBar(content: Text(l10n.dataDeleted)));
     if (context.mounted) context.go(Routes.welcome);
@@ -417,12 +432,7 @@ class PrivacyPage extends StatelessWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              SwitchListTile(
-                title: Text(l10n.cloudBackup),
-                subtitle: Text(l10n.cloudBackupBody),
-                value: settings.cloudBackup,
-                onChanged: (v) => session.updateSettings(settings.copyWith(cloudBackup: v)),
-              ),
+              _BackupSection(on: settings.cloudBackup),
               SwitchListTile(
                 title: Text(l10n.crashReports),
                 subtitle: Text(l10n.crashReportsBody),
@@ -442,6 +452,89 @@ class PrivacyPage extends StatelessWidget {
           label: Text(l10n.deleteAllData),
           onPressed: () => _confirmDelete(context),
         ),
+      ],
+    );
+  }
+}
+
+/// Cloud backup switch, plus the signed-in parent and a sign-out button.
+class _BackupSection extends StatefulWidget {
+  const _BackupSection({required this.on});
+
+  final bool on;
+
+  @override
+  State<_BackupSection> createState() => _BackupSectionState();
+}
+
+class _BackupSectionState extends State<_BackupSection> {
+  bool _busy = false;
+
+  Future<void> _busyWhile(Future<void> Function() body) async {
+    setState(() => _busy = true);
+    try {
+      await body();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _toggle(bool on) async {
+    final l10n = context.l10n;
+    final backup = context.read<CloudBackupService>();
+    final session = context.read<AppSessionCubit>();
+    final messenger = ScaffoldMessenger.of(context);
+    if (!on) {
+      await _busyWhile(backup.disable);
+      await session.refresh();
+      return;
+    }
+    if (!backup.isAvailable) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.backupUnavailable)));
+      return;
+    }
+    if (!backup.isSignedIn) {
+      final signedIn = await context.push<bool>(Routes.parentSignIn);
+      if (signedIn != true || !mounted) return;
+    }
+    await _busyWhile(() async {
+      try {
+        await backup.enable();
+        messenger.showSnackBar(SnackBar(content: Text(l10n.backupOn)));
+      } on CloudException catch (e) {
+        messenger.showSnackBar(SnackBar(content: Text(cloudErrorText(l10n, e))));
+      }
+    });
+    await session.refresh();
+  }
+
+  Future<void> _signOut() async {
+    final session = context.read<AppSessionCubit>();
+    await _busyWhile(context.read<CloudBackupService>().signOut);
+    await session.refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final email = context.read<CloudBackupService>().signedInEmail;
+    return Column(
+      children: [
+        SwitchListTile(
+          title: Text(l10n.cloudBackup),
+          subtitle: Text(l10n.cloudBackupBody),
+          value: widget.on,
+          onChanged: _busy ? null : _toggle,
+          secondary: _busy
+              ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5))
+              : null,
+        ),
+        if (email != null)
+          ListTile(
+            leading: const Icon(Icons.account_circle_outlined, color: AppColors.primaryText),
+            title: Text(l10n.signedInAs(email), style: context.text.bodySmall),
+            trailing: TextButton(onPressed: _busy ? null : _signOut, child: Text(l10n.signOut)),
+          ),
       ],
     );
   }

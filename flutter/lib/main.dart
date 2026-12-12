@@ -14,6 +14,7 @@ import 'features/learning/data/content_repository.dart';
 import 'features/learning/data/progress_repository.dart';
 import 'features/offline/content_packs.dart';
 import 'features/profile/data/profile_repository.dart';
+import 'features/sync/parent_account.dart';
 import 'features/sync/sync_repository.dart';
 
 Future<void> main() async {
@@ -30,10 +31,12 @@ Future<void> main() async {
   final packStore = PackStore(Directory('${(await getApplicationSupportDirectory()).path}/content_packs'));
 
   SyncRepository sync = const DisabledSyncRepository();
+  ParentAccount account = const DisabledParentAccount();
   PackCatalog catalog = const EmptyPackCatalog();
   if (Env.hasSupabase) {
     await Supabase.initialize(url: Env.supabaseUrl, publishableKey: Env.supabasePublishableKey);
     sync = SupabaseSyncRepository(Supabase.instance.client, progress);
+    account = SupabaseParentAccount(Supabase.instance.client);
     catalog = SupabasePackCatalog(
       Supabase.instance.client,
       storageBaseUrl: '${Env.supabaseUrl}/storage/v1/object/public/content-packs/',
@@ -50,6 +53,7 @@ Future<void> main() async {
         packStore: packStore,
         packCatalog: catalog,
         audio: audio,
+        account: account,
       ),
     ),
   );
