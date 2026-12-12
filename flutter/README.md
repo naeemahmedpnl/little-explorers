@@ -83,6 +83,7 @@ in the backend `activities` table for sync.
   offline on first launch.
 - Replace the vector Pip (`PipMascot`) with the Rive file from the 3D artist.
 - Record native-speaker narration and swap `SilentAudioService`.
-- Parent sign-in flow (needed before cloud backup can be switched on).
-- Screens designed but not built yet: tracing, phonics, storybook, offline
-  library, help, ad break, error/loading states.
+- Parent sign-in flow (needed before cloud backup can be switched on), plus
+  creating the child profile on the server and storing its ID locally so
+  `SyncRepository.pushPending` has a profile to sync to.
+- Screens designed but not built yet: storybook, help, ad break, shapes.
