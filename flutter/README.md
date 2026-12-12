@@ -36,7 +36,7 @@ Feature-first clean architecture with BLoC, as specified in the PRD (§7.2).
 lib/
 ├── app/                    App shell, GoRouter + guards, app-wide session cubit
 ├── core/
-│   ├── audio/              AudioService (narration; silent until audio files land)
+│   ├── audio/              Device text-to-speech + generated sound effects
 │   ├── config/             --dart-define configuration
 │   ├── database/           Drift (SQLite) schema — local source of truth
 │   ├── design_system/      Tokens + ClayButton, AnswerTile, FeedbackSheet, Pip…
@@ -47,7 +47,7 @@ lib/
 │   ├── profile/            Child profile (age band, language, optional nickname)
 │   ├── learning/           Content loading, activity engine, map, worlds, rewards
 │   ├── parent_area/        Dashboard, settings, privacy center
-│   └── sync/               Idempotent progress upload to Supabase
+│   └── sync/               Parent account, cloud backup, idempotent progress upload
 └── l10n/                   ARB files (en, en_GB, de, ur) → generated/
 assets/learning_content/<locale>/content.json   Lessons per locale
 ```
@@ -64,7 +64,8 @@ recommendation using the PRD thresholds (0–40 / 41–70 / 71–89 / 90–100).
 
 - No child account, no real name, no birth date; age band only.
 - Parent area and setup are behind the parent gate (router guard).
-- Progress stays on the device; cloud backup is off by default.
+- Progress stays on the device; cloud backup is off by default. Turning it
+  on needs a parent sign-in (email code) and records consent on the server.
 - "Delete all learning data" wipes the profile, attempts and backup consent.
 - No ad SDK is integrated yet. Add one only after verifying it against
   Google Play's Families Self-Certified Ads SDK list, and only on a separate
@@ -77,13 +78,22 @@ that every answer is one of the options, that maths pictures match the answer,
 and that all locales ship the same activity IDs. Activity IDs must also exist
 in the backend `activities` table for sync.
 
+## Done recently
+
+- Fonts bundled in `assets/google_fonts/`; no runtime downloads.
+- Audio: prompts are spoken with device text-to-speech, plus correct, wrong
+  and finished sound effects (`DeviceAudioService`). The sound and voice
+  switches in Settings control them.
+- Parent sign-in with a one-time email code, cloud backup switch, sync after
+  each activity and on start, server-side deletion
+  (`lib/features/sync/`, local database schema version 2).
+
 ## Still to do
 
-- Bundle the fonts (see `assets/google_fonts/README.md`) so text renders
-  offline on first launch.
+- Connect a real Supabase project (see `backend/README.md` → "Connect the
+  app") and test sign-in and sync end to end.
+- Record native-speaker phonics sounds per language; text-to-speech covers
+  prompts and praise but not letter sounds.
 - Replace the vector Pip (`PipMascot`) with the Rive file from the 3D artist.
-- Record native-speaker narration and swap `SilentAudioService`.
-- Parent sign-in flow (needed before cloud backup can be switched on), plus
-  creating the child profile on the server and storing its ID locally so
-  `SyncRepository.pushPending` has a profile to sync to.
 - Screens designed but not built yet: storybook, help, ad break, shapes.
+- Check on a real Android phone (start-up time, tracing, Nastaliq).
