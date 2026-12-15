@@ -77,11 +77,8 @@ class WorldPage extends StatelessWidget {
                   itemBuilder: (context, i) => _ModuleCard(
                     module: world.modules[i],
                     style: style,
+                    overview: overview,
                     unlocked: overview.isModuleUnlocked(world, i),
-                    completed: world.modules[i].activityIds
-                        .where(overview.progress.completedActivityIds.contains)
-                        .length,
-                    next: overview.nextIn(world.modules[i]),
                   ),
                 ),
               ),
@@ -93,46 +90,41 @@ class WorldPage extends StatelessWidget {
   }
 }
 
+/// A module and its steps. Finished steps show a tick, the next one is open,
+/// and the ones after it stay locked until the step before them is done.
 class _ModuleCard extends StatelessWidget {
-  const _ModuleCard({
-    required this.module,
-    required this.style,
-    required this.unlocked,
-    required this.completed,
-    required this.next,
-  });
+  const _ModuleCard({required this.module, required this.style, required this.overview, required this.unlocked});
 
   final LearningModule module;
   final WorldStyle style;
+  final OverviewState overview;
   final bool unlocked;
-
-  /// Activities finished in this module.
-  final int completed;
-
-  /// Activity the card opens: the first one not finished yet.
-  final String next;
-
-  bool get done => completed == module.activityIds.length;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final total = module.activityIds.length;
     final locale = Localizations.localeOf(context);
+    final ids = module.activityIds;
+    final completed = ids.where(overview.isDone).length;
+    final done = completed == ids.length;
+    final next = overview.nextIn(module);
     // "2 / 5 done" once a module holds more than one activity. Kept in its own
     // Text: mixed with the subtitle, an Urdu ۰ (a dot) runs into the separator.
-    final count = total > 1 ? l10n.doneCount(localizeDigits(completed, locale), localizeDigits(total, locale)) : null;
-    final content = Row(
+    final count = ids.length > 1
+        ? l10n.doneCount(localizeDigits(completed, locale), localizeDigits(ids.length, locale))
+        : null;
+
+    final header = Row(
       children: [
         Container(
           width: 52,
           height: 52,
           decoration: BoxDecoration(
-            color: unlocked ? style.color : const Color(0xFFE2E8F3),
+            color: !unlocked ? const Color(0xFFE2E8F3) : (done ? AppColors.success : style.color),
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Icon(
-            unlocked ? (done ? Icons.check_rounded : Icons.play_arrow_rounded) : Icons.lock_rounded,
+            unlocked ? (done ? Icons.emoji_events_rounded : Icons.play_arrow_rounded) : Icons.lock_rounded,
             color: unlocked ? Colors.white : AppColors.ink3,
           ),
         ),
@@ -155,24 +147,34 @@ class _ModuleCard extends StatelessWidget {
                   ),
                   if (count != null) ...[
                     const SizedBox(width: AppSpacing.s2),
-                    Text(count, style: context.text.bodySmall!.copyWith(color: AppColors.primaryText)),
+                    Text(
+                      count,
+                      style: context.text.bodySmall!.copyWith(
+                        color: done ? AppColors.successText : AppColors.primaryText,
+                      ),
+                    ),
                   ],
                 ],
               ),
             ],
           ),
         ),
-        if (unlocked)
+        if (unlocked && !done)
+          ClayPressable(
+            color: AppColors.primary,
+            shade: const Color(0xFF1748B0),
+            radius: 12,
+            depth: AppClay.sm,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            onTap: () => context.push(Routes.activity(next)),
+            semanticLabel: '${l10n.play}: ${module.title}${count == null ? '' : '. $count'}',
+            child: Text(l10n.play, style: context.text.labelSmall!.copyWith(color: Colors.white)),
+          )
+        else if (done)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: done ? AppColors.successTint : AppColors.primary,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              done ? '★' : l10n.play,
-              style: context.text.labelSmall!.copyWith(color: done ? AppColors.successText : Colors.white),
-            ),
+            decoration: BoxDecoration(color: AppColors.successTint, borderRadius: BorderRadius.circular(10)),
+            child: Text('★', style: context.text.labelSmall!.copyWith(color: AppColors.successText)),
           ),
       ],
     );
@@ -189,20 +191,113 @@ class _ModuleCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadius.lg),
             border: Border.all(color: const Color(0xFFC3CDE0), width: 2),
           ),
-          child: content,
+          child: header,
         ),
       );
     }
-    return ClayPressable(
-      color: AppColors.surface,
-      shade: const Color(0xFFCFDCF7),
-      radius: AppRadius.lg,
-      depth: AppClay.md,
-      height: 80,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
-      onTap: () => context.push(Routes.activity(next)),
-      semanticLabel: '${module.title}. ${module.subtitle}${count == null ? '' : '. $count'}',
-      child: content,
+    return Container(
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s3, AppSpacing.s3, AppSpacing.s3, AppSpacing.s4),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        boxShadow: const [BoxShadow(color: Color(0xFFCFDCF7), offset: Offset(0, AppClay.md))],
+      ),
+      child: Column(
+        children: [
+          header,
+          if (ids.length > 1) ...[
+            const SizedBox(height: AppSpacing.s3),
+            Row(
+              children: [
+                for (var i = 0; i < ids.length; i++)
+                  Expanded(
+                    child: Center(
+                      child: _StepDot(
+                        key: ValueKey('step-${ids[i]}'),
+                        number: localizeDigits(i + 1, locale),
+                        title: overview.content?.activities[ids[i]]?.title ?? '',
+                        state: overview.isDone(ids[i])
+                            ? _StepState.done
+                            : overview.isStepUnlocked(module, i)
+                            ? _StepState.open
+                            : _StepState.locked,
+                        style: style,
+                        onTap: () => context.push(Routes.activity(ids[i])),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
+  }
+}
+
+enum _StepState { done, open, locked }
+
+class _StepDot extends StatelessWidget {
+  const _StepDot({
+    super.key,
+    required this.number,
+    required this.title,
+    required this.state,
+    required this.style,
+    required this.onTap,
+  });
+
+  final String number;
+  final String title;
+  final _StepState state;
+  final WorldStyle style;
+  final VoidCallback onTap;
+
+  static const size = 46.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final label = l10n.worldStep(number, title);
+    switch (state) {
+      case _StepState.locked:
+        return Semantics(
+          container: true,
+          label: '$label, ${l10n.locked}',
+          excludeSemantics: true,
+          child: Container(
+            width: size,
+            height: size,
+            decoration: const BoxDecoration(color: Color(0xFFE9EEF6), shape: BoxShape.circle),
+            child: const Icon(Icons.lock_rounded, size: 18, color: Color(0xFFA3B0C6)),
+          ),
+        );
+      case _StepState.done:
+        return ClayPressable(
+          color: AppColors.success,
+          shade: AppColors.successText,
+          radius: size / 2,
+          depth: AppClay.sm,
+          width: size,
+          height: size,
+          onTap: onTap,
+          semanticLabel: '$label, ${l10n.stepDone}',
+          child: const Center(child: Icon(Icons.check_rounded, color: Colors.white, size: 26)),
+        );
+      case _StepState.open:
+        return ClayPressable(
+          color: style.color,
+          shade: style.shade,
+          radius: size / 2,
+          depth: AppClay.sm,
+          width: size,
+          height: size,
+          onTap: onTap,
+          semanticLabel: '${l10n.play}: $label',
+          child: Center(
+            child: Text(number, style: context.typo.tile(20).copyWith(color: Colors.white)),
+          ),
+        );
+    }
   }
 }

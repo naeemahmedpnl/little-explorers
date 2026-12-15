@@ -21,7 +21,8 @@ abstract final class Routes {
   static const feedPip = '/games/feed-pip';
   static const wordTrain = '/games/word-train';
 
-  static String world(String id) => '/world/$id'; // 08 · 17
+  /// Under the map, so leaving a world (or a lesson's "Continue") lands on it.
+  static String world(String id) => '/map/world/$id'; // 08 · 17
   static String activity(String id) => '/activity/$id'; // 05 · 09–12
 
   /// Parent gate (02 · 32) that continues to [next] once solved.

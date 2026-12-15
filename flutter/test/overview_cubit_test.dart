@@ -80,4 +80,25 @@ void main() {
     expect(done({'a1', 'a3'}).nextIn(module), 'a2');
     expect(done({'a1', 'a2', 'a3'}).nextIn(module), 'a1');
   });
+
+  test('steps open one at a time, and the next module once this one is done', () {
+    const m1 = LearningModule(id: 'm1', title: 'M1', subtitle: 's', activityIds: ['a1', 'a2', 'a3']);
+    const m2 = LearningModule(id: 'm2', title: 'M2', subtitle: 's', activityIds: ['b1', 'b2']);
+    const world = LearningWorld(id: 'w', published: true, modules: [m1, m2]);
+    OverviewState done(Set<String> ids) => OverviewState(
+      progress: ProgressSummary(totalStars: 0, activitiesCompleted: ids.length, completedActivityIds: ids, skills: []),
+    );
+    List<bool> steps(OverviewState s, LearningModule m) => [
+      for (var i = 0; i < m.activityIds.length; i++) s.isStepUnlocked(m, i),
+    ];
+
+    expect(steps(done({}), m1), [true, false, false]);
+    expect(steps(done({'a1'}), m1), [true, true, false]);
+    expect(steps(done({'a1', 'a2'}), m1), [true, true, true]);
+
+    expect(done({}).isModuleUnlocked(world, 0), isTrue);
+    expect(done({'a1', 'a2'}).isModuleUnlocked(world, 1), isFalse, reason: 'M1 is not finished');
+    expect(done({'a1', 'a2', 'a3'}).isModuleUnlocked(world, 1), isTrue);
+    expect(done({'a1', 'b1'}).isModuleUnlocked(world, 1), isTrue, reason: 'progress already made stays open');
+  });
 }
