@@ -198,5 +198,7 @@
   "wordTrainLetter": "Buchstabe {letter}",
   "wordTrainLoaded": "{done} von {total} Buchstaben im Zug",
   "wordTrainProgress": "{done} von {total} Wörtern",
-  "wordTrainDoneBody": "Du hast {count} Wörter gebaut"
+  "wordTrainDoneBody": "Du hast {count} Wörter gebaut",
+  "worldStep": "Schritt {number}: {title}",
+  "stepDone": "geschafft"
 }
