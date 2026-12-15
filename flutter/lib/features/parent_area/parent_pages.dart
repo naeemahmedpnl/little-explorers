@@ -13,6 +13,9 @@ import '../../l10n/l10n.dart';
 import '../learning/bloc/overview_cubit.dart';
 import '../learning/data/progress_repository.dart';
 import '../profile/domain/profile.dart';
+import '../sync/cloud_backup.dart';
+import '../sync/parent_account.dart';
+import 'sign_in_page.dart';
 
 /// Calm, adult-styled scaffold shared by every parent screen.
 class _ParentScaffold extends StatelessWidget {
@@ -145,14 +148,15 @@ class ParentDashboardPage extends StatelessWidget {
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push(Routes.parentSettings),
                     ),
-                    const Divider(height: 1),
-                    ListTile(
-                      leading: const Icon(Icons.download_for_offline_outlined),
-                      title: Text(l10n.offlineLibrary),
-                      subtitle: Text(l10n.offlineLibraryBody),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: () => context.push(Routes.parentOffline),
-                    ),
+                    // BACKEND OFF: content packs download from Supabase.
+                    // const Divider(height: 1),
+                    // ListTile(
+                    //   leading: const Icon(Icons.download_for_offline_outlined),
+                    //   title: Text(l10n.offlineLibrary),
+                    //   subtitle: Text(l10n.offlineLibraryBody),
+                    //   trailing: const Icon(Icons.chevron_right_rounded),
+                    //   onTap: () => context.push(Routes.parentOffline),
+                    // ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.shield_outlined),
@@ -170,10 +174,13 @@ class ParentDashboardPage extends StatelessWidget {
     );
   }
 
+  /// The module that teaches [skill] names it ("Letter Explorer"); activity
+  /// titles are too narrow ("Letters A–E").
   static String _skillTitle(OverviewState overview, String skill) {
-    final activities = overview.content?.activities.values ?? const [];
-    for (final a in activities) {
-      if (a.skill == skill) return a.title;
+    final content = overview.content;
+    if (content == null) return skill;
+    for (final module in content.worlds.expand((w) => w.modules)) {
+      if (module.activityIds.any((id) => content.activities[id]?.skill == skill)) return module.title;
     }
     return skill;
   }
@@ -256,7 +263,11 @@ class _SkillBar extends StatelessWidget {
 
 /// Profile, language and comfort settings (canvas 22).
 class ParentSettingsPage extends StatelessWidget {
-  const ParentSettingsPage({super.key});
+  const ParentSettingsPage({super.key, this.backToMap = false});
+
+  /// Opened from the map's name pill: Back locks the parent area again and
+  /// returns to the map instead of the dashboard.
+  final bool backToMap;
 
   @override
   Widget build(BuildContext context) {
@@ -267,8 +278,20 @@ class ParentSettingsPage extends StatelessWidget {
     final settings = session.state.settings;
     void save(AppSettings s) => session.updateSettings(s);
 
-    return _ParentScaffold(
+    void backToKidMode() {
+      session.lockParent();
+      context.go(Routes.map);
+    }
+
+    final page = _ParentScaffold(
       title: l10n.settings,
+      leading: backToMap
+          ? IconButton(
+              tooltip: l10n.kidMode,
+              icon: const Icon(Icons.arrow_back_rounded),
+              onPressed: backToKidMode,
+            )
+          : null,
       children: [
         if (profile != null)
           _Card(
@@ -338,6 +361,15 @@ class ParentSettingsPage extends StatelessWidget {
         ),
       ],
     );
+    if (!backToMap) return page;
+    // Android Back must lock the parent area too, as on the dashboard.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) backToKidMode();
+      },
+      child: page,
+    );
   }
 }
 
@@ -347,11 +379,14 @@ class PrivacyPage extends StatelessWidget {
 
   Future<void> _confirmDelete(BuildContext context) async {
     final l10n = context.l10n;
+    final backup = context.read<CloudBackupService>();
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.deleteAllConfirmTitle),
-        content: Text(l10n.deleteAllConfirmBody),
+        content: Text(
+          backup.isSignedIn ? '${l10n.deleteAllConfirmBody}\n\n${l10n.deleteCloudNote}' : l10n.deleteAllConfirmBody,
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
           FilledButton(
@@ -364,6 +399,15 @@ class PrivacyPage extends StatelessWidget {
     );
     if (ok != true || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
+    try {
+      // Cloud first: if the server can't be reached, keep the device data so
+      // the parent can try again rather than leave an orphaned backup.
+      await backup.deleteCloudData();
+    } on CloudException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(cloudErrorText(l10n, e))));
+      return;
+    }
+    if (!context.mounted) return;
     await context.read<AppSessionCubit>().deleteAllLearningData();
     messenger.showSnackBar(SnackBar(content: Text(l10n.dataDeleted)));
     if (context.mounted) context.go(Routes.welcome);
@@ -417,12 +461,8 @@ class PrivacyPage extends StatelessWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              SwitchListTile(
-                title: Text(l10n.cloudBackup),
-                subtitle: Text(l10n.cloudBackupBody),
-                value: settings.cloudBackup,
-                onChanged: (v) => session.updateSettings(settings.copyWith(cloudBackup: v)),
-              ),
+              // BACKEND OFF: cloud backup needs Supabase.
+              // _BackupSection(on: settings.cloudBackup),
               SwitchListTile(
                 title: Text(l10n.crashReports),
                 subtitle: Text(l10n.crashReportsBody),
@@ -442,6 +482,91 @@ class PrivacyPage extends StatelessWidget {
           label: Text(l10n.deleteAllData),
           onPressed: () => _confirmDelete(context),
         ),
+      ],
+    );
+  }
+}
+
+/// Cloud backup switch, plus the signed-in parent and a sign-out button.
+// Not shown while the backend is off (see PrivacyPage); kept for later.
+// ignore: unused_element
+class _BackupSection extends StatefulWidget {
+  const _BackupSection({required this.on});
+
+  final bool on;
+
+  @override
+  State<_BackupSection> createState() => _BackupSectionState();
+}
+
+class _BackupSectionState extends State<_BackupSection> {
+  bool _busy = false;
+
+  Future<void> _busyWhile(Future<void> Function() body) async {
+    setState(() => _busy = true);
+    try {
+      await body();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _toggle(bool on) async {
+    final l10n = context.l10n;
+    final backup = context.read<CloudBackupService>();
+    final session = context.read<AppSessionCubit>();
+    final messenger = ScaffoldMessenger.of(context);
+    if (!on) {
+      await _busyWhile(backup.disable);
+      await session.refresh();
+      return;
+    }
+    if (!backup.isAvailable) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.backupUnavailable)));
+      return;
+    }
+    if (!backup.isSignedIn) {
+      final signedIn = await context.push<bool>(Routes.parentSignIn);
+      if (signedIn != true || !mounted) return;
+    }
+    await _busyWhile(() async {
+      try {
+        await backup.enable();
+        messenger.showSnackBar(SnackBar(content: Text(l10n.backupOn)));
+      } on CloudException catch (e) {
+        messenger.showSnackBar(SnackBar(content: Text(cloudErrorText(l10n, e))));
+      }
+    });
+    await session.refresh();
+  }
+
+  Future<void> _signOut() async {
+    final session = context.read<AppSessionCubit>();
+    await _busyWhile(context.read<CloudBackupService>().signOut);
+    await session.refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final email = context.read<CloudBackupService>().signedInEmail;
+    return Column(
+      children: [
+        SwitchListTile(
+          title: Text(l10n.cloudBackup),
+          subtitle: Text(l10n.cloudBackupBody),
+          value: widget.on,
+          onChanged: _busy ? null : _toggle,
+          secondary: _busy
+              ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5))
+              : null,
+        ),
+        if (email != null)
+          ListTile(
+            leading: const Icon(Icons.account_circle_outlined, color: AppColors.primaryText),
+            title: Text(l10n.signedInAs(email), style: context.text.bodySmall),
+            trailing: TextButton(onPressed: _busy ? null : _signOut, child: Text(l10n.signOut)),
+          ),
       ],
     );
   }

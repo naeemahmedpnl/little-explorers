@@ -88,21 +88,20 @@ class _TopBar extends StatelessWidget {
           Expanded(
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Container(
+              // Language and comfort settings live in Settings, behind the grown-up gate;
+              // the small lock tells children this one is for grown-ups.
+              child: ClayPressable(
+                color: AppColors.surface,
+                shade: const Color(0xFFA9C7E6),
+                radius: 99,
+                depth: AppClay.sm,
                 padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 14, 4),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(99),
-                  boxShadow: const [BoxShadow(color: Color(0xFFA9C7E6), offset: Offset(0, 4))],
-                ),
+                onTap: () => context.push(Routes.gate(next: Routes.parentSettingsFromMap)),
+                semanticLabel: '$nickname. ${l10n.profileSettingsHint}',
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircleAvatar(
-                      radius: 20,
-                      backgroundColor: Color(0xFFFFE1C7),
-                      child: PipMascot(size: 34, animate: false),
-                    ),
+                    const _ProfileAvatar(),
                     const SizedBox(width: AppSpacing.s2),
                     Flexible(
                       child: Text(
@@ -148,6 +147,42 @@ class _TopBar extends StatelessWidget {
             semanticLabel: l10n.parentArea,
             shade: const Color(0xFFA9C7E6),
             onPressed: () => context.push(Routes.gate(next: Routes.parent)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileAvatar extends StatelessWidget {
+  const _ProfileAvatar();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox.square(
+      dimension: 40,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: Color(0xFFFFE1C7),
+            child: PipMascot(size: 34, animate: false),
+          ),
+          PositionedDirectional(
+            end: -3,
+            bottom: -3,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.primaryText,
+                shape: BoxShape.circle,
+                border: Border.fromBorderSide(BorderSide(color: AppColors.surface, width: 2)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(3),
+                child: Icon(Icons.lock_rounded, size: 11, color: Colors.white),
+              ),
+            ),
           ),
         ],
       ),

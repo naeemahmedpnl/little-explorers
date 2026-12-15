@@ -8,8 +8,12 @@ abstract final class Routes {
   static const complete = '/complete'; // 06
   static const parent = '/parent'; // 07 · 30 (parent only)
   static const parentSettings = '/parent/settings'; // 22
+
+  /// Settings opened from the map's name pill; leaving returns to the map.
+  static const parentSettingsFromMap = '/parent/settings?back=map';
   static const parentPrivacy = '/parent/privacy'; // 23
   static const parentOffline = '/parent/offline'; // 24 · 29
+  static const parentSignIn = '/parent/sign-in';
 
   static String world(String id) => '/world/$id'; // 08 · 17
   static String activity(String id) => '/activity/$id'; // 05 · 09–12

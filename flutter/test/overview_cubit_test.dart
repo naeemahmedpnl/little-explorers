@@ -68,4 +68,16 @@ void main() {
     await first;
     expect(cubit.state.content, german);
   });
+
+  test('a module card opens the first unfinished activity, then starts over', () {
+    const module = LearningModule(id: 'm', title: 'M', subtitle: 's', activityIds: ['a1', 'a2', 'a3']);
+    OverviewState done(Set<String> ids) => OverviewState(
+      progress: ProgressSummary(totalStars: 0, activitiesCompleted: ids.length, completedActivityIds: ids, skills: []),
+    );
+
+    expect(done({}).nextIn(module), 'a1');
+    expect(done({'a1'}).nextIn(module), 'a2');
+    expect(done({'a1', 'a3'}).nextIn(module), 'a2');
+    expect(done({'a1', 'a2', 'a3'}).nextIn(module), 'a1');
+  });
 }

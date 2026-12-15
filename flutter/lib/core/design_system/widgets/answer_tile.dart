@@ -27,6 +27,8 @@ class AnswerTile extends StatefulWidget {
     this.shade = const Color(0xFFB5C9F5),
     this.icon,
     this.iconColor,
+    this.picture,
+    this.showCaption = true,
   });
 
   final String label;
@@ -41,6 +43,13 @@ class AnswerTile extends StatefulWidget {
   /// Picture answers (phonics): a large icon with [label] as its caption.
   final IconData? icon;
   final Color? iconColor;
+
+  /// Picture-choice answers: drawn artwork instead of [icon].
+  final Widget? picture;
+
+  /// Hidden when the word would give the answer away; [label] is still the
+  /// screen-reader text.
+  final bool showCaption;
 
   @override
   State<AnswerTile> createState() => _AnswerTileState();
@@ -100,22 +109,24 @@ class _AnswerTileState extends State<AnswerTile> with SingleTickerProviderStateM
         alignment: Alignment.center,
         children: [
           Center(
-            child: widget.icon == null
+            child: widget.icon == null && widget.picture == null
                 ? Text(widget.label, style: context.typo.tile(widget.fontSize).copyWith(color: ink))
                 : Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        widget.icon,
-                        size: widget.fontSize,
-                        color: widget.state == AnswerState.idle ? widget.iconColor : ink,
-                      ),
-                      Text(
-                        widget.label,
-                        style: context.text.titleLarge!.copyWith(color: ink, height: 1.2),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      widget.picture ??
+                          Icon(
+                            widget.icon,
+                            size: widget.fontSize,
+                            color: widget.state == AnswerState.idle ? widget.iconColor : ink,
+                          ),
+                      if (widget.showCaption)
+                        Text(
+                          widget.label,
+                          style: context.text.titleLarge!.copyWith(color: ink, height: 1.2),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                     ],
                   ),
           ),

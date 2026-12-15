@@ -115,13 +115,14 @@ abstract final class ContentParser {
     if (!options.contains(answer)) throw FormatException('Answer "$answer" is not one of the options $options');
     final object = CountableObject.values.byName((json['object'] as String?) ?? 'apple');
     int n(String key) => (json[key] as num).toInt();
+    if (type == ActivityType.pictureChoice) return _pictureQuestion(json, options, answer);
     final visual = switch (type) {
       ActivityType.chooseSymbol => const NoVisual(),
       ActivityType.countObjects => CountVisual(object, n('count')),
       ActivityType.addObjects => AddVisual(object, n('a'), n('b')),
       ActivityType.subtractObjects => SubtractVisual(object, n('a'), n('b')),
       ActivityType.phonicsPicture => PhonicsVisual(_string(json, 'sound')),
-      ActivityType.traceLetter => throw StateError('handled above'),
+      ActivityType.traceLetter || ActivityType.pictureChoice => throw StateError('handled above'),
     };
     final labels = <String, String>{};
     if (type == ActivityType.phonicsPicture) {
@@ -140,6 +141,36 @@ abstract final class ContentParser {
       visual: visual,
       numeric: type != ActivityType.chooseSymbol && type != ActivityType.phonicsPicture,
       optionLabels: labels,
+    );
+  }
+
+  static Question _pictureQuestion(Map<String, Object?> json, List<String> options, String answer) {
+    final specs = _map(json['pictures'], 'pictures');
+    final words = _map(json['labels'], 'labels');
+    final pictures = <String, Picture>{};
+    final labels = <String, String>{};
+    for (final option in options) {
+      final spec = specs[option];
+      pictures[option] = spec is String ? Picture.parse(spec) : throw FormatException('No picture for $option');
+      labels[option] = words[option] is String
+          ? words[option]! as String
+          : throw FormatException('No label for $option');
+    }
+    final show = (json['show'] as List<Object?>? ?? const []).map((p) => Picture.parse('$p')).toList();
+    final next = json['next'] == true;
+    if (next && show.isEmpty) throw const FormatException('"next" needs pictures to "show"');
+    return Question(
+      prompt: _string(json, 'prompt'),
+      options: options,
+      answer: answer,
+      hint: _string(json, 'hint'),
+      praise: _string(json, 'praise'),
+      visual: show.isEmpty
+          ? const NoVisual()
+          : PicturesVisual(show, join: json['join'] as String?, answer: next ? pictures[answer] : null),
+      optionLabels: labels,
+      pictures: pictures,
+      captions: json['captions'] != false,
     );
   }
 

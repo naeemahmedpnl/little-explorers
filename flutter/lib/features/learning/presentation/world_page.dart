@@ -8,6 +8,7 @@ import '../../../core/design_system/app_metrics.dart';
 import '../../../core/design_system/app_theme.dart';
 import '../../../core/design_system/widgets/clay.dart';
 import '../../../core/design_system/widgets/pip_mascot.dart';
+import '../../../core/utils/digits.dart';
 import '../../../l10n/l10n.dart';
 import '../bloc/overview_cubit.dart';
 import '../domain/learning_content.dart';
@@ -77,7 +78,10 @@ class WorldPage extends StatelessWidget {
                     module: world.modules[i],
                     style: style,
                     unlocked: overview.isModuleUnlocked(world, i),
-                    done: world.modules[i].activityIds.every(overview.progress.completedActivityIds.contains),
+                    completed: world.modules[i].activityIds
+                        .where(overview.progress.completedActivityIds.contains)
+                        .length,
+                    next: overview.nextIn(world.modules[i]),
                   ),
                 ),
               ),
@@ -90,16 +94,34 @@ class WorldPage extends StatelessWidget {
 }
 
 class _ModuleCard extends StatelessWidget {
-  const _ModuleCard({required this.module, required this.style, required this.unlocked, required this.done});
+  const _ModuleCard({
+    required this.module,
+    required this.style,
+    required this.unlocked,
+    required this.completed,
+    required this.next,
+  });
 
   final LearningModule module;
   final WorldStyle style;
   final bool unlocked;
-  final bool done;
+
+  /// Activities finished in this module.
+  final int completed;
+
+  /// Activity the card opens: the first one not finished yet.
+  final String next;
+
+  bool get done => completed == module.activityIds.length;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final total = module.activityIds.length;
+    final locale = Localizations.localeOf(context);
+    // "2 / 5 done" once a module holds more than one activity. Kept in its own
+    // Text: mixed with the subtitle, an Urdu ۰ (a dot) runs into the separator.
+    final count = total > 1 ? l10n.doneCount(localizeDigits(completed, locale), localizeDigits(total, locale)) : null;
     final content = Row(
       children: [
         Container(
@@ -121,7 +143,22 @@ class _ModuleCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(module.title, style: context.text.titleLarge),
-              Text(module.subtitle, style: context.text.bodySmall!.copyWith(color: AppColors.ink3)),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      module.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.bodySmall!.copyWith(color: AppColors.ink3),
+                    ),
+                  ),
+                  if (count != null) ...[
+                    const SizedBox(width: AppSpacing.s2),
+                    Text(count, style: context.text.bodySmall!.copyWith(color: AppColors.primaryText)),
+                  ],
+                ],
+              ),
             ],
           ),
         ),
@@ -163,8 +200,8 @@ class _ModuleCard extends StatelessWidget {
       depth: AppClay.md,
       height: 80,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
-      onTap: () => context.push(Routes.activity(module.activityIds.first)),
-      semanticLabel: '${module.title}. ${module.subtitle}',
+      onTap: () => context.push(Routes.activity(next)),
+      semanticLabel: '${module.title}. ${module.subtitle}${count == null ? '' : '. $count'}',
       child: content,
     );
   }

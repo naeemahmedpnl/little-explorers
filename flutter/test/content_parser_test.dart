@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:little_explorers/features/learning/data/content_repository.dart';
@@ -50,7 +51,7 @@ void main() {
           CountVisual(:final count) => count,
           AddVisual(:final a, :final b) => a + b,
           SubtractVisual(:final total, :final takeAway) => total - takeAway,
-          NoVisual() || PhonicsVisual() || TraceVisual() => null,
+          NoVisual() || PhonicsVisual() || TraceVisual() || PicturesVisual() => null,
         };
         if (expected != null) expect(q.answer, '$expected', reason: q.prompt);
       }
@@ -70,5 +71,54 @@ void main() {
 {"locale":"en-US","worlds":[{"id":"w","published":true,"modules":[{"id":"m","title":"t","subtitle":"s","activities":["missing"]}]}],"activities":[]}''';
       expect(() => ContentParser.parse(raw), throwsFormatException);
     });
+
+    String pictureActivity(String question) =>
+        '{"locale":"en-US","worlds":[],"activities":[{"id":"x","world":"w","module":"m","skill":"s",'
+        '"type":"picture_choice","title":"t","questions":[$question]}]}';
+
+    test('reads a picture pattern with its "?" slot', () {
+      final content = ContentParser.parse(
+        pictureActivity('''
+{"prompt":"p","options":["red","blue"],"answer":"red","hint":"h","praise":"p","captions":false,
+ "show":["color:#E5484D","shape:star:#2F6FED","emoji:🐶"],"next":true,
+ "pictures":{"red":"color:#E5484D","blue":"color:#2F6FED"},"labels":{"red":"red","blue":"blue"}}'''),
+      );
+      final q = content.activities['x']!.questions.single;
+      expect(q.captions, isFalse);
+      expect(q.labelFor('blue'), 'blue');
+      final visual = q.visual as PicturesVisual;
+      expect(visual.items, [
+        const ColorPicture(Color(0xFFE5484D)),
+        const ShapePicture(ShapeKind.star, Color(0xFF2F6FED)),
+        const EmojiPicture('🐶'),
+      ]);
+      expect(visual.answer, const ColorPicture(Color(0xFFE5484D)));
+    });
+
+    test('rejects a picture option without art, a word or a known shape', () {
+      for (final question in [
+        '{"prompt":"p","options":["a"],"answer":"a","hint":"h","praise":"p","pictures":{},"labels":{"a":"a"}}',
+        '{"prompt":"p","options":["a"],"answer":"a","hint":"h","praise":"p","pictures":{"a":"emoji:🐶"},"labels":{}}',
+        '{"prompt":"p","options":["a"],"answer":"a","hint":"h","praise":"p","pictures":{"a":"shape:blob:#000000"},"labels":{"a":"a"}}',
+        '{"prompt":"p","options":["a"],"answer":"a","hint":"h","praise":"p","pictures":{"a":"color:red"},"labels":{"a":"a"}}',
+      ]) {
+        expect(() => ContentParser.parse(pictureActivity(question)), throwsFormatException, reason: question);
+      }
+    });
+  });
+
+  test('every world ships lessons, and its pictures show the answer in the "?" slot', () {
+    for (final language in AppLanguage.values) {
+      final content = ContentParser.parse(
+        File('assets/learning_content/${language.tag}/content.json').readAsStringSync(),
+      );
+      for (final world in content.worlds) {
+        expect(world.published, isTrue, reason: '${language.tag} ${world.id}');
+        expect(world.activityIds, isNotEmpty, reason: '${language.tag} ${world.id}');
+      }
+      for (final q in content.activities.values.expand((a) => a.questions)) {
+        if (q.visual case PicturesVisual(:final answer?)) expect(answer, q.pictures[q.answer], reason: q.prompt);
+      }
+    }
   });
 }
