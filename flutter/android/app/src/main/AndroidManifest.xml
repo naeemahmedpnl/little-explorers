@@ -3,7 +3,7 @@
          (debug builds get it from src/debug/AndroidManifest.xml). -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Little Explorers"
+        android:label="Pipland"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -25,6 +25,13 @@ class OverviewState extends Equatable {
     return previous.activityIds.any(progress.completedActivityIds.contains);
   }
 
+  /// The activity a module card opens: the first one not finished yet, or
+  /// the first one again once the whole module is done.
+  String nextIn(LearningModule module) => module.activityIds.firstWhere(
+    (id) => !progress.completedActivityIds.contains(id),
+    orElse: () => module.activityIds.first,
+  );
+
   /// First activity the child has not finished yet, for the "Up next" card.
   Activity? get upNext {
     final c = content;

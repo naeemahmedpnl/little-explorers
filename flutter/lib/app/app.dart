@@ -104,7 +104,10 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
           listener: (context, state) => _overview.load(state.profile!.language.tag),
           buildWhen: (a, b) => a.profile?.language != b.profile?.language || a.settings != b.settings,
           builder: (context, state) {
-            final locale = state.profile?.language.locale;
+            // Before setup the app speaks English; afterwards, the child's language.
+            final locale =
+                state.profile?.language.locale ??
+                AppLanguage.fromDevice(WidgetsBinding.instance.platformDispatcher.locale).locale;
             return MaterialApp.router(
               onGenerateTitle: (context) => context.l10n.appTitle,
               debugShowCheckedModeBanner: false,
@@ -118,7 +121,7 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
                 GlobalCupertinoLocalizations.delegate,
               ],
               theme: AppTheme.build(
-                locale ?? AppLanguage.fromDevice(WidgetsBinding.instance.platformDispatcher.locale).locale,
+                locale,
                 useGoogleFonts: deps.useGoogleFonts,
               ),
               builder: (context, child) {

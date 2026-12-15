@@ -148,14 +148,15 @@ class ParentDashboardPage extends StatelessWidget {
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push(Routes.parentSettings),
                     ),
-                    const Divider(height: 1),
-                    ListTile(
-                      leading: const Icon(Icons.download_for_offline_outlined),
-                      title: Text(l10n.offlineLibrary),
-                      subtitle: Text(l10n.offlineLibraryBody),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: () => context.push(Routes.parentOffline),
-                    ),
+                    // BACKEND OFF: content packs download from Supabase.
+                    // const Divider(height: 1),
+                    // ListTile(
+                    //   leading: const Icon(Icons.download_for_offline_outlined),
+                    //   title: Text(l10n.offlineLibrary),
+                    //   subtitle: Text(l10n.offlineLibraryBody),
+                    //   trailing: const Icon(Icons.chevron_right_rounded),
+                    //   onTap: () => context.push(Routes.parentOffline),
+                    // ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.shield_outlined),
@@ -173,10 +174,13 @@ class ParentDashboardPage extends StatelessWidget {
     );
   }
 
+  /// The module that teaches [skill] names it ("Letter Explorer"); activity
+  /// titles are too narrow ("Letters A–E").
   static String _skillTitle(OverviewState overview, String skill) {
-    final activities = overview.content?.activities.values ?? const [];
-    for (final a in activities) {
-      if (a.skill == skill) return a.title;
+    final content = overview.content;
+    if (content == null) return skill;
+    for (final module in content.worlds.expand((w) => w.modules)) {
+      if (module.activityIds.any((id) => content.activities[id]?.skill == skill)) return module.title;
     }
     return skill;
   }
@@ -259,7 +263,11 @@ class _SkillBar extends StatelessWidget {
 
 /// Profile, language and comfort settings (canvas 22).
 class ParentSettingsPage extends StatelessWidget {
-  const ParentSettingsPage({super.key});
+  const ParentSettingsPage({super.key, this.backToMap = false});
+
+  /// Opened from the map's name pill: Back locks the parent area again and
+  /// returns to the map instead of the dashboard.
+  final bool backToMap;
 
   @override
   Widget build(BuildContext context) {
@@ -270,8 +278,20 @@ class ParentSettingsPage extends StatelessWidget {
     final settings = session.state.settings;
     void save(AppSettings s) => session.updateSettings(s);
 
-    return _ParentScaffold(
+    void backToKidMode() {
+      session.lockParent();
+      context.go(Routes.map);
+    }
+
+    final page = _ParentScaffold(
       title: l10n.settings,
+      leading: backToMap
+          ? IconButton(
+              tooltip: l10n.kidMode,
+              icon: const Icon(Icons.arrow_back_rounded),
+              onPressed: backToKidMode,
+            )
+          : null,
       children: [
         if (profile != null)
           _Card(
@@ -340,6 +360,15 @@ class ParentSettingsPage extends StatelessWidget {
           ),
         ),
       ],
+    );
+    if (!backToMap) return page;
+    // Android Back must lock the parent area too, as on the dashboard.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) backToKidMode();
+      },
+      child: page,
     );
   }
 }
@@ -432,7 +461,8 @@ class PrivacyPage extends StatelessWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              _BackupSection(on: settings.cloudBackup),
+              // BACKEND OFF: cloud backup needs Supabase.
+              // _BackupSection(on: settings.cloudBackup),
               SwitchListTile(
                 title: Text(l10n.crashReports),
                 subtitle: Text(l10n.crashReportsBody),
@@ -458,6 +488,8 @@ class PrivacyPage extends StatelessWidget {
 }
 
 /// Cloud backup switch, plus the signed-in parent and a sign-out button.
+// Not shown while the backend is off (see PrivacyPage); kept for later.
+// ignore: unused_element
 class _BackupSection extends StatefulWidget {
   const _BackupSection({required this.on});
 

@@ -1,3 +1,5 @@
+import 'dart:ui' show Color;
+
 import 'package:equatable/equatable.dart';
 
 /// Activity kinds the engine can play. Matches the `activity_type` enum in Postgres.
@@ -7,7 +9,11 @@ enum ActivityType {
   addObjects('add_objects'),
   subtractObjects('subtract_objects'),
   phonicsPicture('phonics_picture'),
-  traceLetter('trace_letter');
+  traceLetter('trace_letter'),
+
+  /// Pick a picture: an emoji, a paint colour or a shape (colours, shapes,
+  /// patterns, animals, weather, body).
+  pictureChoice('picture_choice');
 
   const ActivityType(this.code);
 
@@ -22,7 +28,102 @@ enum CountableObject { apple, car, bird, star, ball }
 
 /// Pictures used as answers in phonics questions ("which one starts with /b/?").
 /// Words are localised in content; the picture is the same in every language.
-enum PictureWord { apple, ball, sun, moon, car, house, star, bird }
+enum PictureWord {
+  apple,
+  ball,
+  sun,
+  moon,
+  car,
+  house,
+  star,
+  bird,
+  cake,
+  door,
+  egg,
+  fire,
+  gift,
+  key,
+  leaf,
+  lock,
+  pizza,
+  rabbit,
+  rocket,
+  tree,
+  umbrella,
+  van,
+  watch,
+  book,
+  plane,
+  ear,
+  anchor,
+  cloud,
+  train,
+  tv,
+  phone,
+  scissors,
+  hand,
+  heart,
+  chair,
+}
+
+/// Shapes drawn by the app for shape and pattern questions.
+enum ShapeKind { circle, square, triangle, rectangle, star, heart, oval, diamond }
+
+/// Artwork for a picture-choice option or a picture in a question.
+///
+/// Content writes one as a short string: `emoji:🐄`, `color:#E5484D` or
+/// `shape:circle:#2F6FED`.
+sealed class Picture extends Equatable {
+  const Picture();
+
+  static Picture parse(String spec) {
+    final parts = spec.split(':');
+    Color color(String hex) {
+      final digits = hex.startsWith('#') ? hex.substring(1) : hex;
+      final value = digits.length == 6 ? int.tryParse(digits, radix: 16) : null;
+      return value == null ? throw FormatException('Bad colour "$hex" in "$spec"') : Color(0xFF000000 | value);
+    }
+
+    return switch (parts) {
+      ['emoji', final emoji] when emoji.isNotEmpty => EmojiPicture(emoji),
+      ['color', final hex] => ColorPicture(color(hex)),
+      ['shape', final name, final hex] => ShapePicture(
+        ShapeKind.values.asNameMap()[name] ?? (throw FormatException('Unknown shape "$name"')),
+        color(hex),
+      ),
+      _ => throw FormatException('Unknown picture "$spec"'),
+    };
+  }
+}
+
+class EmojiPicture extends Picture {
+  const EmojiPicture(this.emoji);
+
+  final String emoji;
+
+  @override
+  List<Object?> get props => [emoji];
+}
+
+/// A blob of paint.
+class ColorPicture extends Picture {
+  const ColorPicture(this.color);
+
+  final Color color;
+
+  @override
+  List<Object?> get props => [color];
+}
+
+class ShapePicture extends Picture {
+  const ShapePicture(this.shape, this.color);
+
+  final ShapeKind shape;
+  final Color color;
+
+  @override
+  List<Object?> get props => [shape, color];
+}
 
 /// A point on the 300 × 300 tracing grid.
 typedef TracePoint = ({double x, double y});
@@ -98,6 +199,23 @@ class TraceVisual extends QuestionVisual {
   List<Object?> get props => [letter, strokes];
 }
 
+/// Pictures shown above the answers: one big picture ("Who lives here?"), a
+/// sum of colours ("red + yellow = ?") or a pattern ending in a "?" slot.
+class PicturesVisual extends QuestionVisual {
+  const PicturesVisual(this.items, {this.join, this.answer});
+
+  final List<Picture> items;
+
+  /// Drawn between the items, e.g. "+".
+  final String? join;
+
+  /// When set, a "?" slot follows the items and shows this picture once solved.
+  final Picture? answer;
+
+  @override
+  List<Object?> get props => [items, join, answer];
+}
+
 class Question extends Equatable {
   const Question({
     required this.prompt,
@@ -108,6 +226,8 @@ class Question extends Equatable {
     this.visual = const NoVisual(),
     this.numeric = false,
     this.optionLabels = const {},
+    this.pictures = const {},
+    this.captions = true,
   });
 
   final String prompt;
@@ -123,12 +243,20 @@ class Question extends Equatable {
   /// Display words for picture options, e.g. {"ball": "Ball"}.
   final Map<String, String> optionLabels;
 
+  /// Picture-choice artwork for each option.
+  final Map<String, Picture> pictures;
+
+  /// Whether picture tiles show their word. Off when the word would give the
+  /// answer away ("Find red" with a tile reading "red"); screen readers still
+  /// hear it.
+  final bool captions;
+
   bool isCorrect(String option) => option == answer;
 
   String labelFor(String option) => optionLabels[option] ?? option;
 
   @override
-  List<Object?> get props => [prompt, options, answer, hint, praise, visual, numeric, optionLabels];
+  List<Object?> get props => [prompt, options, answer, hint, praise, visual, numeric, optionLabels, pictures, captions];
 }
 
 class Activity extends Equatable {

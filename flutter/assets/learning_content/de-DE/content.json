@@ -10,25 +10,19 @@
           "id": "letter_explorer",
           "title": "Buchstaben-Forscher",
           "subtitle": "Buchstaben finden",
-          "activities": [
-            "alphabet_letters_001"
-          ]
+          "activities": ["alphabet_letters_001", "alphabet_letters_002", "alphabet_letters_003", "alphabet_letters_004", "alphabet_letters_005"]
         },
         {
           "id": "phonics_garden",
           "title": "Laut-Garten",
           "subtitle": "Hör den Laut jedes Buchstabens",
-          "activities": [
-            "phonics_sounds_001"
-          ]
+          "activities": ["phonics_sounds_001", "phonics_sounds_002", "phonics_sounds_003", "phonics_sounds_004", "phonics_sounds_005"]
         },
         {
           "id": "trace_write",
           "title": "Nachspuren",
           "subtitle": "Buchstaben mit dem Finger schreiben",
-          "activities": [
-            "trace_letters_001"
-          ]
+          "activities": ["trace_letters_001", "trace_letters_002", "trace_letters_003", "trace_letters_004", "trace_letters_005"]
         }
       ]
     },
@@ -40,37 +34,75 @@
           "id": "counting_market",
           "title": "Zählmarkt",
           "subtitle": "Obst auf dem Markt zählen",
-          "activities": [
-            "number_counting_001"
-          ]
+          "activities": ["number_counting_001", "number_counting_002", "number_counting_003", "number_counting_004"]
+        },
+        {
+          "id": "number_hunt",
+          "title": "Zahlenjagd",
+          "subtitle": "Finde die Zahlen von 1 bis 20",
+          "activities": ["number_find_001", "number_find_002"]
         },
         {
           "id": "addition_adventure",
           "title": "Plus-Abenteuer",
           "subtitle": "Gruppen zusammenzählen",
-          "activities": [
-            "number_addition_001"
-          ]
+          "activities": ["number_addition_001", "number_addition_002", "number_addition_003"]
         },
         {
           "id": "subtraction_island",
           "title": "Minus-Insel",
           "subtitle": "Etwas wegnehmen",
-          "activities": [
-            "number_subtract_001"
-          ]
+          "activities": ["number_subtract_001", "number_subtract_002", "number_subtract_003"]
         }
       ]
     },
     {
       "id": "discovery_galaxy",
-      "published": false,
-      "modules": []
+      "published": true,
+      "modules": [
+        {
+          "id": "animal_friends",
+          "title": "Tierfreunde",
+          "subtitle": "Geräusche und Zuhause",
+          "activities": ["animals_001", "animals_002"]
+        },
+        {
+          "id": "weather_watch",
+          "title": "Wetterwache",
+          "subtitle": "Sonne, Regen und Schnee",
+          "activities": ["weather_001", "weather_002"]
+        },
+        {
+          "id": "my_body",
+          "title": "Mein Körper",
+          "subtitle": "Sinne und gesunde Gewohnheiten",
+          "activities": ["body_001", "body_002"]
+        }
+      ]
     },
     {
       "id": "creativity_island",
-      "published": false,
-      "modules": []
+      "published": true,
+      "modules": [
+        {
+          "id": "colour_splash",
+          "title": "Farbklecks",
+          "subtitle": "Farben finden und mischen",
+          "activities": ["colors_001", "colors_002", "colors_003"]
+        },
+        {
+          "id": "shape_factory",
+          "title": "Formenfabrik",
+          "subtitle": "Formen überall entdecken",
+          "activities": ["shapes_001", "shapes_002"]
+        },
+        {
+          "id": "pattern_path",
+          "title": "Musterweg",
+          "subtitle": "Was kommt als Nächstes?",
+          "activities": ["patterns_001", "patterns_002"]
+        }
+      ]
     }
   ],
   "activities": [
@@ -81,277 +113,261 @@
       "skill": "letter_recognition",
       "type": "choose_symbol",
       "difficulty": 1,
-      "title": "Buchstaben-Forscher",
+      "title": "Buchstaben A–F",
       "questions": [
         {
-          "prompt": "Finde das B",
-          "options": [
-            "D",
-            "B",
-            "P",
-            "R"
-          ],
-          "answer": "B",
-          "hint": "Das B hat einen langen Strich und zwei Bäuche.",
-          "praise": "B wie Ball!"
-        },
-        {
           "prompt": "Finde das A",
-          "options": [
-            "H",
-            "A",
-            "V",
-            "N"
-          ],
+          "options": ["A", "H", "V", "N"],
           "answer": "A",
           "hint": "Das A sieht aus wie ein spitzes Zelt.",
           "praise": "A wie Apfel!"
         },
         {
-          "prompt": "Finde das Ä",
-          "options": [
-            "A",
-            "Ä",
-            "O",
-            "Ö"
-          ],
-          "answer": "Ä",
-          "hint": "Das Ä ist ein A mit zwei Punkten oben.",
-          "praise": "Ä wie Äpfel!"
+          "prompt": "Finde das B",
+          "options": ["P", "D", "R", "B"],
+          "answer": "B",
+          "hint": "Das B hat einen langen Strich und zwei Bäuche.",
+          "praise": "B wie Ball!"
         },
         {
+          "prompt": "Finde das C",
+          "options": ["U", "O", "C", "G"],
+          "answer": "C",
+          "hint": "Das C ist rund und vorne offen.",
+          "praise": "C wie Clown!"
+        },
+        {
+          "prompt": "Finde das D",
+          "options": ["D", "B", "O", "P"],
+          "answer": "D",
+          "hint": "Das D hat einen geraden Rücken und einen dicken Bauch.",
+          "praise": "D wie Dino!"
+        },
+        {
+          "prompt": "Finde das E",
+          "options": ["F", "L", "E", "B"],
+          "answer": "E",
+          "hint": "Das E hat einen langen Strich und drei Arme.",
+          "praise": "E wie Esel!"
+        },
+        {
+          "prompt": "Finde das F",
+          "options": ["T", "E", "P", "F"],
+          "answer": "F",
+          "hint": "Das F hat einen langen Strich und oben zwei Arme.",
+          "praise": "F wie Fisch!"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_letters_002",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "Buchstaben G–L",
+      "questions": [
+        {
+          "prompt": "Finde das G",
+          "options": ["G", "O", "C", "Q"],
+          "answer": "G",
+          "hint": "Das G ist wie ein C mit einem kleinen Regal.",
+          "praise": "G wie Gans!"
+        },
+        {
+          "prompt": "Finde das H",
+          "options": ["K", "N", "A", "H"],
+          "answer": "H",
+          "hint": "Das H hat zwei lange Striche und in der Mitte eine Brücke.",
+          "praise": "H wie Haus!"
+        },
+        {
+          "prompt": "Finde das I",
+          "options": ["T", "I", "J", "L"],
+          "answer": "I",
+          "hint": "Das I ist ein einziger langer Strich.",
+          "praise": "I wie Igel!"
+        },
+        {
+          "prompt": "Finde das J",
+          "options": ["U", "L", "J", "I"],
+          "answer": "J",
+          "hint": "Das J hat unten einen Haken.",
+          "praise": "J wie Jacke!"
+        },
+        {
+          "prompt": "Finde das K",
+          "options": ["X", "K", "R", "H"],
+          "answer": "K",
+          "hint": "Das K hat einen langen Strich und zwei Arme, die nach vorne zeigen.",
+          "praise": "K wie Katze!"
+        },
+        {
+          "prompt": "Finde das L",
+          "options": ["J", "I", "T", "L"],
+          "answer": "L",
+          "hint": "Das L hat einen langen Strich und unten einen Fuß.",
+          "praise": "L wie Löwe!"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_letters_003",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 2,
+      "title": "Buchstaben M–R",
+      "questions": [
+        {
           "prompt": "Finde das M",
-          "options": [
-            "W",
-            "N",
-            "M",
-            "H"
-          ],
+          "options": ["M", "W", "N", "H"],
           "answer": "M",
-          "hint": "Das M hat oben zwei Berge.",
+          "hint": "Das M hat oben zwei spitze Berge.",
           "praise": "M wie Mond!"
         },
         {
+          "prompt": "Finde das N",
+          "options": ["N", "H", "M", "Z"],
+          "answer": "N",
+          "hint": "Das N hat zwei lange Striche und dazwischen eine Rutsche.",
+          "praise": "N wie Nase!"
+        },
+        {
+          "prompt": "Finde das O",
+          "options": ["C", "D", "O", "Q"],
+          "answer": "O",
+          "hint": "Das O ist ein großer runder Kreis.",
+          "praise": "O wie Ohr!"
+        },
+        {
+          "prompt": "Finde das P",
+          "options": ["B", "P", "R", "D"],
+          "answer": "P",
+          "hint": "Das P hat einen langen Strich und oben einen Bauch.",
+          "praise": "P wie Pinguin!"
+        },
+        {
+          "prompt": "Finde das Q",
+          "options": ["O", "Q", "C", "G"],
+          "answer": "Q",
+          "hint": "Das Q ist wie ein O mit einem kleinen Schwanz.",
+          "praise": "Q wie Qualle!"
+        },
+        {
+          "prompt": "Finde das R",
+          "options": ["B", "K", "R", "P"],
+          "answer": "R",
+          "hint": "Das R ist wie ein P mit einem Bein.",
+          "praise": "R wie Rakete!"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_letters_004",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 2,
+      "title": "Buchstaben S–X",
+      "questions": [
+        {
           "prompt": "Finde das S",
-          "options": [
-            "C",
-            "Z",
-            "G",
-            "S"
-          ],
+          "options": ["S", "Z", "G", "C"],
           "answer": "S",
           "hint": "Das S schlängelt sich wie eine Schlange.",
           "praise": "S wie Sonne!"
+        },
+        {
+          "prompt": "Finde das T",
+          "options": ["I", "T", "L", "F"],
+          "answer": "T",
+          "hint": "Das T hat einen langen Strich mit einem Dach.",
+          "praise": "T wie Tiger!"
+        },
+        {
+          "prompt": "Finde das U",
+          "options": ["J", "V", "O", "U"],
+          "answer": "U",
+          "hint": "Das U sieht aus wie ein Becher.",
+          "praise": "U wie Uhr!"
+        },
+        {
+          "prompt": "Finde das V",
+          "options": ["U", "W", "V", "Y"],
+          "answer": "V",
+          "hint": "Das V ist unten spitz wie eine Eistüte.",
+          "praise": "V wie Vogel!"
+        },
+        {
+          "prompt": "Finde das W",
+          "options": ["N", "V", "M", "W"],
+          "answer": "W",
+          "hint": "Das W hat unten zwei spitze Täler.",
+          "praise": "W wie Wal!"
+        },
+        {
+          "prompt": "Finde das X",
+          "options": ["Y", "Z", "K", "X"],
+          "answer": "X",
+          "hint": "Das X sind zwei Striche, die sich kreuzen.",
+          "praise": "X wie Xylofon!"
         }
       ]
     },
     {
-      "id": "number_counting_001",
-      "world": "number_city",
-      "module": "counting_market",
-      "skill": "counting",
-      "type": "count_objects",
-      "difficulty": 1,
-      "title": "Zählmarkt",
-      "questions": [
-        {
-          "prompt": "Wie viele Äpfel?",
-          "object": "apple",
-          "count": 5,
-          "options": [
-            4,
-            5,
-            6
-          ],
-          "answer": 5,
-          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
-          "praise": "Ja — 5! Super gezählt!"
-        },
-        {
-          "prompt": "Wie viele Autos?",
-          "object": "car",
-          "count": 3,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
-          "praise": "Ja — 3! Super gezählt!"
-        },
-        {
-          "prompt": "Wie viele Sterne?",
-          "object": "star",
-          "count": 6,
-          "options": [
-            5,
-            6,
-            7
-          ],
-          "answer": 6,
-          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
-          "praise": "Ja — 6! Super gezählt!"
-        },
-        {
-          "prompt": "Wie viele Bälle?",
-          "object": "ball",
-          "count": 4,
-          "options": [
-            3,
-            4,
-            5
-          ],
-          "answer": 4,
-          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
-          "praise": "Ja — 4! Super gezählt!"
-        },
-        {
-          "prompt": "Wie viele Vögel?",
-          "object": "bird",
-          "count": 2,
-          "options": [
-            1,
-            2,
-            3
-          ],
-          "answer": 2,
-          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
-          "praise": "Ja — 2! Super gezählt!"
-        }
-      ]
-    },
-    {
-      "id": "number_addition_001",
-      "world": "number_city",
-      "module": "addition_adventure",
-      "skill": "addition",
-      "type": "add_objects",
+      "id": "alphabet_letters_005",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
       "difficulty": 2,
-      "title": "Plus-Abenteuer",
+      "title": "Buchstaben Y–ß",
       "questions": [
         {
-          "prompt": "Wie viele Autos sind es zusammen?",
-          "object": "car",
-          "a": 2,
-          "b": 3,
-          "options": [
-            4,
-            5,
-            6
-          ],
-          "answer": 5,
-          "hint": "Zähle alle zusammen. Fang bei 2 an und zähl weiter.",
-          "praise": "2 + 3 = 5. Toll gerechnet!"
+          "prompt": "Finde das Y",
+          "options": ["V", "Y", "T", "X"],
+          "answer": "Y",
+          "hint": "Das Y hat oben zwei Arme und unten ein Bein.",
+          "praise": "Y wie Yeti!"
         },
         {
-          "prompt": "Wie viele Äpfel sind es zusammen?",
-          "object": "apple",
-          "a": 1,
-          "b": 2,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Zähle alle zusammen. Fang bei 1 an und zähl weiter.",
-          "praise": "1 + 2 = 3. Toll gerechnet!"
+          "prompt": "Finde das Z",
+          "options": ["X", "Z", "N", "S"],
+          "answer": "Z",
+          "hint": "Das Z macht einen Zickzack.",
+          "praise": "Z wie Zebra!"
         },
         {
-          "prompt": "Wie viele Sterne sind es zusammen?",
-          "object": "star",
-          "a": 3,
-          "b": 3,
-          "options": [
-            5,
-            6,
-            7
-          ],
-          "answer": 6,
-          "hint": "Zähle alle zusammen. Fang bei 3 an und zähl weiter.",
-          "praise": "3 + 3 = 6. Toll gerechnet!"
+          "prompt": "Finde das Ä",
+          "options": ["Ä", "Ö", "A", "Ü"],
+          "answer": "Ä",
+          "hint": "Das Ä ist ein A mit zwei Punkten.",
+          "praise": "Ä wie Ärmel!"
         },
         {
-          "prompt": "Wie viele Bälle sind es zusammen?",
-          "object": "ball",
-          "a": 4,
-          "b": 1,
-          "options": [
-            4,
-            5,
-            6
-          ],
-          "answer": 5,
-          "hint": "Zähle alle zusammen. Fang bei 4 an und zähl weiter.",
-          "praise": "4 + 1 = 5. Toll gerechnet!"
-        }
-      ]
-    },
-    {
-      "id": "number_subtract_001",
-      "world": "number_city",
-      "module": "subtraction_island",
-      "skill": "subtraction",
-      "type": "subtract_objects",
-      "difficulty": 2,
-      "title": "Minus-Insel",
-      "questions": [
-        {
-          "prompt": "Wie viele Vögel sind noch da?",
-          "object": "bird",
-          "a": 5,
-          "b": 2,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Zähle nur die, die noch da sind.",
-          "praise": "5 − 2 = 3. Gut gemacht!"
+          "prompt": "Finde das Ö",
+          "options": ["O", "Ä", "Ü", "Ö"],
+          "answer": "Ö",
+          "hint": "Das Ö ist ein O mit zwei Punkten.",
+          "praise": "Ö wie Öl!"
         },
         {
-          "prompt": "Wie viele Äpfel sind noch da?",
-          "object": "apple",
-          "a": 4,
-          "b": 1,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Zähle nur die, die noch da sind.",
-          "praise": "4 − 1 = 3. Gut gemacht!"
+          "prompt": "Finde das Ü",
+          "options": ["Ö", "Ü", "Ä", "U"],
+          "answer": "Ü",
+          "hint": "Das Ü ist ein U mit zwei Punkten.",
+          "praise": "Ü wie Überraschung!"
         },
         {
-          "prompt": "Wie viele Sterne sind noch da?",
-          "object": "star",
-          "a": 6,
-          "b": 2,
-          "options": [
-            3,
-            4,
-            5
-          ],
-          "answer": 4,
-          "hint": "Zähle nur die, die noch da sind.",
-          "praise": "6 − 2 = 4. Gut gemacht!"
-        },
-        {
-          "prompt": "Wie viele Bälle sind noch da?",
-          "object": "ball",
-          "a": 3,
-          "b": 1,
-          "options": [
-            1,
-            2,
-            3
-          ],
-          "answer": 2,
-          "hint": "Zähle nur die, die noch da sind.",
-          "praise": "3 − 1 = 2. Gut gemacht!"
+          "prompt": "Finde das ß",
+          "options": ["P", "ß", "S", "B"],
+          "answer": "ß",
+          "hint": "Das ß sieht aus wie ein B mit einem langen Bein nach unten.",
+          "praise": "ß wie in Fuß!"
         }
       ]
     },
@@ -362,92 +378,259 @@
       "skill": "phonics",
       "type": "phonics_picture",
       "difficulty": 1,
-      "title": "Laut-Garten",
+      "title": "Laute A, B, F",
       "questions": [
+        {
+          "prompt": "Was fängt mit „A“ an?",
+          "sound": "A",
+          "options": ["bird", "sun", "apple"],
+          "answer": "apple",
+          "labels": {
+            "bird": "Vogel",
+            "sun": "Sonne",
+            "apple": "Apfel"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „A“ am Anfang.",
+          "praise": "Apfel fängt mit „A“ an!"
+        },
         {
           "prompt": "Was fängt mit „B“ an?",
           "sound": "B",
-          "options": [
-            "sun",
-            "ball",
-            "apple"
-          ],
+          "options": ["cake", "watch", "ball"],
           "answer": "ball",
           "labels": {
-            "sun": "Sonne",
-            "ball": "Ball",
-            "apple": "Apfel"
+            "cake": "Kuchen",
+            "watch": "Uhr",
+            "ball": "Ball"
           },
           "hint": "Sag jedes Bild laut. Hör auf „B“ am Anfang.",
           "praise": "Ball fängt mit „B“ an!"
         },
         {
+          "prompt": "Was fängt mit „F“ an?",
+          "sound": "F",
+          "options": ["train", "hand", "fire"],
+          "answer": "fire",
+          "labels": {
+            "train": "Zug",
+            "hand": "Hand",
+            "fire": "Feuer"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „F“ am Anfang.",
+          "praise": "Feuer fängt mit „F“ an!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_002",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 1,
+      "title": "Laute G, H, K",
+      "questions": [
+        {
+          "prompt": "Was fängt mit „G“ an?",
+          "sound": "G",
+          "options": ["scissors", "watch", "gift"],
+          "answer": "gift",
+          "labels": {
+            "scissors": "Schere",
+            "watch": "Uhr",
+            "gift": "Geschenk"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „G“ am Anfang.",
+          "praise": "Geschenk fängt mit „G“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „H“ an?",
+          "sound": "H",
+          "options": ["house", "anchor", "van"],
+          "answer": "house",
+          "labels": {
+            "house": "Haus",
+            "anchor": "Anker",
+            "van": "Bus"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „H“ am Anfang.",
+          "praise": "Haus fängt mit „H“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „K“ an?",
+          "sound": "K",
+          "options": ["chair", "cake", "anchor"],
+          "answer": "cake",
+          "labels": {
+            "chair": "Stuhl",
+            "cake": "Kuchen",
+            "anchor": "Anker"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „K“ am Anfang.",
+          "praise": "Kuchen fängt mit „K“ an!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_003",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 2,
+      "title": "Laute M, O, P",
+      "questions": [
+        {
+          "prompt": "Was fängt mit „M“ an?",
+          "sound": "M",
+          "options": ["heart", "cloud", "moon"],
+          "answer": "moon",
+          "labels": {
+            "heart": "Herz",
+            "cloud": "Wolke",
+            "moon": "Mond"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „M“ am Anfang.",
+          "praise": "Mond fängt mit „M“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „O“ an?",
+          "sound": "O",
+          "options": ["ear", "anchor", "tree"],
+          "answer": "ear",
+          "labels": {
+            "ear": "Ohr",
+            "anchor": "Anker",
+            "tree": "Baum"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „O“ am Anfang.",
+          "praise": "Ohr fängt mit „O“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „P“ an?",
+          "sound": "P",
+          "options": ["ear", "pizza", "tv"],
+          "answer": "pizza",
+          "labels": {
+            "ear": "Ohr",
+            "pizza": "Pizza",
+            "tv": "Fernseher"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „P“ am Anfang.",
+          "praise": "Pizza fängt mit „P“ an!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_004",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 2,
+      "title": "Laute R, S, T",
+      "questions": [
+        {
+          "prompt": "Was fängt mit „R“ an?",
+          "sound": "R",
+          "options": ["door", "fire", "rocket"],
+          "answer": "rocket",
+          "labels": {
+            "door": "Tür",
+            "fire": "Feuer",
+            "rocket": "Rakete"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „R“ am Anfang.",
+          "praise": "Rakete fängt mit „R“ an!"
+        },
+        {
           "prompt": "Was fängt mit „S“ an?",
           "sound": "S",
-          "options": [
-            "moon",
-            "car",
-            "sun"
-          ],
+          "options": ["rocket", "door", "sun"],
           "answer": "sun",
           "labels": {
-            "moon": "Mond",
-            "car": "Auto",
+            "rocket": "Rakete",
+            "door": "Tür",
             "sun": "Sonne"
           },
           "hint": "Sag jedes Bild laut. Hör auf „S“ am Anfang.",
           "praise": "Sonne fängt mit „S“ an!"
         },
         {
-          "prompt": "Was fängt mit „M“ an?",
-          "sound": "M",
-          "options": [
-            "moon",
-            "house",
-            "ball"
-          ],
-          "answer": "moon",
+          "prompt": "Was fängt mit „T“ an?",
+          "sound": "T",
+          "options": ["door", "chair", "hand"],
+          "answer": "door",
           "labels": {
-            "moon": "Mond",
-            "house": "Haus",
-            "ball": "Ball"
+            "door": "Tür",
+            "chair": "Stuhl",
+            "hand": "Hand"
           },
-          "hint": "Sag jedes Bild laut. Hör auf „M“ am Anfang.",
-          "praise": "Mond fängt mit „M“ an!"
+          "hint": "Sag jedes Bild laut. Hör auf „T“ am Anfang.",
+          "praise": "Tür fängt mit „T“ an!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_005",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 2,
+      "title": "Laute U, V, W, Z",
+      "questions": [
+        {
+          "prompt": "Was fängt mit „U“ an?",
+          "sound": "U",
+          "options": ["star", "watch", "sun"],
+          "answer": "watch",
+          "labels": {
+            "star": "Stern",
+            "watch": "Uhr",
+            "sun": "Sonne"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „U“ am Anfang.",
+          "praise": "Uhr fängt mit „U“ an!"
         },
         {
-          "prompt": "Was fängt mit „H“ an?",
-          "sound": "H",
-          "options": [
-            "apple",
-            "house",
-            "star"
-          ],
-          "answer": "house",
+          "prompt": "Was fängt mit „V“ an?",
+          "sound": "V",
+          "options": ["leaf", "bird", "car"],
+          "answer": "bird",
           "labels": {
-            "apple": "Apfel",
-            "house": "Haus",
-            "star": "Stern"
-          },
-          "hint": "Sag jedes Bild laut. Hör auf „H“ am Anfang.",
-          "praise": "Haus fängt mit „H“ an!"
-        },
-        {
-          "prompt": "Was fängt mit „A“ an?",
-          "sound": "A",
-          "options": [
-            "bird",
-            "apple",
-            "car"
-          ],
-          "answer": "apple",
-          "labels": {
+            "leaf": "Blatt",
             "bird": "Vogel",
-            "apple": "Apfel",
             "car": "Auto"
           },
-          "hint": "Sag jedes Bild laut. Hör auf „A“ am Anfang.",
-          "praise": "Apfel fängt mit „A“ an!"
+          "hint": "Sag jedes Bild laut. Hör auf „V“ am Anfang.",
+          "praise": "Vogel fängt mit „V“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „W“ an?",
+          "sound": "W",
+          "options": ["van", "rabbit", "cloud"],
+          "answer": "cloud",
+          "labels": {
+            "van": "Bus",
+            "rabbit": "Hase",
+            "cloud": "Wolke"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „W“ am Anfang.",
+          "praise": "Wolke fängt mit „W“ an!"
+        },
+        {
+          "prompt": "Was fängt mit „Z“ an?",
+          "sound": "Z",
+          "options": ["train", "ball", "car"],
+          "answer": "train",
+          "labels": {
+            "train": "Zug",
+            "ball": "Ball",
+            "car": "Auto"
+          },
+          "hint": "Sag jedes Bild laut. Hör auf „Z“ am Anfang.",
+          "praise": "Zug fängt mit „Z“ an!"
         }
       ]
     },
@@ -458,101 +641,2615 @@
       "skill": "handwriting",
       "type": "trace_letter",
       "difficulty": 1,
-      "title": "Nachspuren",
+      "title": "Nachspuren A–F",
       "questions": [
         {
           "prompt": "Spur das A nach",
           "letter": "A",
           "strokes": [
-            [
-              [
-                150,
-                40
-              ],
-              [
-                70,
-                260
-              ]
-            ],
-            [
-              [
-                150,
-                40
-              ],
-              [
-                230,
-                260
-              ]
-            ],
-            [
-              [
-                100,
-                175
-              ],
-              [
-                200,
-                175
-              ]
-            ]
+            [[150, 40], [70, 260]],
+            [[150, 40], [230, 260]],
+            [[100, 175], [200, 175]]
           ],
           "hint": "Fang bei Punkt 1 an und folge dem Weg.",
           "praise": "Wunderschönes A! Du hast es geschrieben!"
         },
         {
+          "prompt": "Spur das B nach",
+          "letter": "B",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [160, 40], [174, 42], [188, 46], [200, 54], [209, 64], [216, 75], [220, 88], [220, 102], [216, 115], [209, 126], [200, 136], [188, 144], [174, 148], [160, 150], [90, 150]],
+            [[90, 150], [170, 150], [186, 152], [200, 156], [213, 164], [223, 174], [231, 185], [235, 198], [235, 212], [231, 225], [223, 236], [213, 246], [200, 254], [186, 258], [170, 260], [90, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes B! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das C nach",
+          "letter": "C",
+          "strokes": [
+            [[229, 79], [212, 60], [192, 47], [169, 41], [146, 41], [124, 49], [104, 64], [88, 84], [77, 109], [71, 136], [71, 164], [77, 191], [88, 216], [104, 236], [124, 251], [146, 259], [169, 259], [192, 253], [212, 240], [229, 221]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes C! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das D nach",
+          "letter": "D",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [130, 40], [154, 43], [176, 53], [196, 68], [212, 88], [224, 111], [229, 137], [229, 163], [224, 189], [212, 212], [196, 232], [176, 247], [154, 257], [130, 260], [90, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes D! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das E nach",
+          "letter": "E",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [210, 40]],
+            [[90, 150], [190, 150]],
+            [[90, 260], [210, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes E! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das F nach",
+          "letter": "F",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [210, 40]],
+            [[90, 150], [190, 150]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes F! Du hast es geschrieben!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_002",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 1,
+      "title": "Nachspuren G–L",
+      "questions": [
+        {
+          "prompt": "Spur das G nach",
+          "letter": "G",
+          "strokes": [
+            [[229, 79], [212, 60], [192, 47], [170, 41], [147, 41], [125, 49], [105, 62], [89, 82], [78, 106], [71, 133], [70, 160], [75, 188], [86, 212], [101, 233], [120, 249], [142, 258], [164, 260], [187, 255], [207, 243], [225, 226], [239, 203], [247, 178], [250, 150]],
+            [[250, 150], [175, 150]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes G! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das H nach",
+          "letter": "H",
+          "strokes": [
+            [[80, 40], [80, 260]],
+            [[220, 40], [220, 260]],
+            [[80, 150], [220, 150]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes H! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das I nach",
+          "letter": "I",
+          "strokes": [
+            [[150, 40], [150, 260]],
+            [[100, 40], [200, 40]],
+            [[100, 260], [200, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes I! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das J nach",
+          "letter": "J",
+          "strokes": [
+            [[200, 40], [200, 200], [198, 214], [194, 228], [186, 240], [176, 249], [165, 256], [152, 260], [138, 260], [125, 256], [114, 249], [104, 240], [96, 228], [92, 214], [90, 200]],
+            [[140, 40], [250, 40]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes J! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das K nach",
+          "letter": "K",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[220, 40], [90, 160]],
+            [[130, 125], [225, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes K! Du hast es geschrieben!"
+        },
+        {
           "prompt": "Spur das L nach",
           "letter": "L",
           "strokes": [
-            [
-              [
-                100,
-                40
-              ],
-              [
-                100,
-                260
-              ]
-            ],
-            [
-              [
-                100,
-                260
-              ],
-              [
-                220,
-                260
-              ]
-            ]
+            [[100, 40], [100, 260]],
+            [[100, 260], [220, 260]]
           ],
           "hint": "Fang bei Punkt 1 an und folge dem Weg.",
           "praise": "Wunderschönes L! Du hast es geschrieben!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_003",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 2,
+      "title": "Nachspuren M–R",
+      "questions": [
+        {
+          "prompt": "Spur das M nach",
+          "letter": "M",
+          "strokes": [
+            [[70, 40], [70, 260]],
+            [[70, 40], [150, 170], [230, 40], [230, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes M! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das N nach",
+          "letter": "N",
+          "strokes": [
+            [[80, 40], [80, 260]],
+            [[80, 40], [220, 260], [220, 40]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes N! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das O nach",
+          "letter": "O",
+          "strokes": [
+            [[150, 40], [126, 43], [104, 54], [85, 70], [70, 91], [60, 116], [55, 143], [57, 171], [64, 197], [77, 220], [94, 239], [115, 252], [138, 259], [162, 259], [185, 252], [206, 239], [223, 220], [236, 197], [243, 171], [245, 143], [240, 116], [230, 91], [215, 70], [196, 54], [174, 43], [150, 40]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes O! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das P nach",
+          "letter": "P",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [160, 40], [176, 42], [190, 47], [203, 55], [213, 66], [221, 79], [225, 93], [225, 107], [221, 121], [213, 134], [203, 145], [190, 153], [176, 158], [160, 160], [90, 160]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes P! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das Q nach",
+          "letter": "Q",
+          "strokes": [
+            [[150, 40], [126, 43], [104, 54], [85, 70], [70, 91], [60, 116], [55, 143], [57, 171], [64, 197], [77, 220], [94, 239], [115, 252], [138, 259], [162, 259], [185, 252], [206, 239], [223, 220], [236, 197], [243, 171], [245, 143], [240, 116], [230, 91], [215, 70], [196, 54], [174, 43], [150, 40]],
+            [[165, 200], [240, 270]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes Q! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das R nach",
+          "letter": "R",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [160, 40], [176, 42], [190, 47], [203, 55], [213, 66], [221, 79], [225, 93], [225, 107], [221, 121], [213, 134], [203, 145], [190, 153], [176, 158], [160, 160], [90, 160]],
+            [[140, 160], [225, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes R! Du hast es geschrieben!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_004",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 2,
+      "title": "Nachspuren S–X",
+      "questions": [
+        {
+          "prompt": "Spur das S nach",
+          "letter": "S",
+          "strokes": [
+            [[220, 76], [212, 64], [199, 53], [183, 46], [165, 41], [145, 40], [127, 43], [109, 49], [95, 58], [84, 69], [77, 83], [75, 97], [78, 111], [86, 123], [98, 134], [113, 143], [131, 148], [150, 150], [170, 152], [189, 157], [206, 166], [218, 177], [227, 189], [230, 203], [228, 217], [221, 231], [209, 242], [194, 251], [175, 257], [155, 260], [134, 259], [115, 254], [98, 247], [84, 236], [75, 224]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes S! Du hast es geschrieben!"
         },
         {
           "prompt": "Spur das T nach",
           "letter": "T",
           "strokes": [
-            [
-              [
-                60,
-                50
-              ],
-              [
-                240,
-                50
-              ]
-            ],
-            [
-              [
-                150,
-                50
-              ],
-              [
-                150,
-                260
-              ]
-            ]
+            [[60, 50], [240, 50]],
+            [[150, 50], [150, 260]]
           ],
           "hint": "Fang bei Punkt 1 an und folge dem Weg.",
           "praise": "Wunderschönes T! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das U nach",
+          "letter": "U",
+          "strokes": [
+            [[80, 40], [80, 180], [82, 199], [88, 217], [98, 233], [110, 246], [125, 255], [142, 259], [158, 259], [175, 255], [190, 246], [202, 233], [212, 217], [218, 199], [220, 180], [220, 40]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes U! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das V nach",
+          "letter": "V",
+          "strokes": [
+            [[70, 40], [150, 260], [230, 40]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes V! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das W nach",
+          "letter": "W",
+          "strokes": [
+            [[50, 40], [100, 260], [150, 90], [200, 260], [250, 40]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes W! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das X nach",
+          "letter": "X",
+          "strokes": [
+            [[80, 40], [220, 260]],
+            [[220, 40], [80, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes X! Du hast es geschrieben!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_005",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 2,
+      "title": "Nachspuren Y–Ü",
+      "questions": [
+        {
+          "prompt": "Spur das Y nach",
+          "letter": "Y",
+          "strokes": [
+            [[80, 40], [150, 150]],
+            [[220, 40], [150, 150], [150, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes Y! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das Z nach",
+          "letter": "Z",
+          "strokes": [
+            [[80, 40], [220, 40], [80, 260], [220, 260]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes Z! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das Ä nach",
+          "letter": "Ä",
+          "strokes": [
+            [[150, 85], [70, 260]],
+            [[150, 85], [230, 260]],
+            [[100, 192], [200, 192]],
+            [[108, 50], [122, 50]],
+            [[178, 50], [192, 50]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes Ä! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das Ö nach",
+          "letter": "Ö",
+          "strokes": [
+            [[150, 85], [126, 87], [104, 96], [85, 109], [70, 126], [60, 145], [55, 167], [57, 189], [64, 210], [77, 228], [94, 243], [115, 254], [138, 259], [162, 259], [185, 254], [206, 243], [223, 228], [236, 210], [243, 189], [245, 167], [240, 145], [230, 126], [215, 109], [196, 96], [174, 87], [150, 85]],
+            [[108, 50], [122, 50]],
+            [[178, 50], [192, 50]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes Ö! Du hast es geschrieben!"
+        },
+        {
+          "prompt": "Spur das Ü nach",
+          "letter": "Ü",
+          "strokes": [
+            [[80, 85], [80, 196], [82, 211], [88, 226], [98, 239], [110, 249], [125, 256], [142, 259], [158, 259], [175, 256], [190, 249], [202, 239], [212, 226], [218, 211], [220, 196], [220, 85]],
+            [[103, 50], [117, 50]],
+            [[183, 50], [197, 50]]
+          ],
+          "hint": "Fang bei Punkt 1 an und folge dem Weg.",
+          "praise": "Wunderschönes Ü! Du hast es geschrieben!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_001",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "Zählen bis 6",
+      "questions": [
+        {
+          "prompt": "Wie viele Äpfel?",
+          "object": "apple",
+          "count": 5,
+          "options": [5, 6, 7],
+          "answer": 5,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 5! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Autos?",
+          "object": "car",
+          "count": 3,
+          "options": [2, 3, 4],
+          "answer": 3,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 3! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Sterne?",
+          "object": "star",
+          "count": 6,
+          "options": [6, 7, 8],
+          "answer": 6,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 6! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Bälle?",
+          "object": "ball",
+          "count": 4,
+          "options": [4, 5, 6],
+          "answer": 4,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 4! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Vögel?",
+          "object": "bird",
+          "count": 2,
+          "options": [2, 3, 4],
+          "answer": 2,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 2! Super gezählt!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_002",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "Zählen bis 10",
+      "questions": [
+        {
+          "prompt": "Wie viele Äpfel?",
+          "object": "apple",
+          "count": 7,
+          "options": [5, 6, 7],
+          "answer": 7,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 7! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Autos?",
+          "object": "car",
+          "count": 10,
+          "options": [8, 9, 10],
+          "answer": 10,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 10! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Sterne?",
+          "object": "star",
+          "count": 8,
+          "options": [6, 7, 8],
+          "answer": 8,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 8! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Bälle?",
+          "object": "ball",
+          "count": 9,
+          "options": [7, 8, 9],
+          "answer": 9,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 9! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Vögel?",
+          "object": "bird",
+          "count": 6,
+          "options": [4, 5, 6],
+          "answer": 6,
+          "hint": "Tippe jedes beim Zählen an — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 6! Super gezählt!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_003",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 2,
+      "title": "Zählen von 11 bis 15",
+      "questions": [
+        {
+          "prompt": "Wie viele Äpfel?",
+          "object": "apple",
+          "count": 12,
+          "options": [11, 12, 13],
+          "answer": 12,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 12! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Autos?",
+          "object": "car",
+          "count": 11,
+          "options": [11, 12, 13],
+          "answer": 11,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 11! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Sterne?",
+          "object": "star",
+          "count": 14,
+          "options": [14, 15, 16],
+          "answer": 14,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 14! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Bälle?",
+          "object": "ball",
+          "count": 13,
+          "options": [11, 12, 13],
+          "answer": 13,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 13! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Vögel?",
+          "object": "bird",
+          "count": 15,
+          "options": [14, 15, 16],
+          "answer": 15,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 15! Super gezählt!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_004",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 2,
+      "title": "Zählen von 16 bis 20",
+      "questions": [
+        {
+          "prompt": "Wie viele Äpfel?",
+          "object": "apple",
+          "count": 17,
+          "options": [15, 16, 17],
+          "answer": 17,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 17! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Autos?",
+          "object": "car",
+          "count": 16,
+          "options": [15, 16, 17],
+          "answer": 16,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 16! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Sterne?",
+          "object": "star",
+          "count": 19,
+          "options": [18, 19, 20],
+          "answer": 19,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 19! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Bälle?",
+          "object": "ball",
+          "count": 18,
+          "options": [18, 19, 20],
+          "answer": 18,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 18! Super gezählt!"
+        },
+        {
+          "prompt": "Wie viele Vögel?",
+          "object": "bird",
+          "count": 20,
+          "options": [19, 20, 21],
+          "answer": 20,
+          "hint": "Zähl langsam, Reihe für Reihe — die letzte Zahl ist die Antwort.",
+          "praise": "Ja — 20! Super gezählt!"
+        }
+      ]
+    },
+    {
+      "id": "number_find_001",
+      "world": "number_city",
+      "module": "number_hunt",
+      "skill": "number_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "Finde 1 bis 10",
+      "questions": [
+        {
+          "prompt": "Finde die 6",
+          "options": ["5", "6", "9", "8"],
+          "answer": "6",
+          "hint": "Die 6 hat unten einen runden Bauch.",
+          "praise": "Ja — 6! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 3",
+          "options": ["2", "8", "5", "3"],
+          "answer": "3",
+          "hint": "Die 3 hat zwei Bögen, wie ein fliegender Vogel.",
+          "praise": "Ja — 3! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 7",
+          "options": ["7", "1", "9", "4"],
+          "answer": "7",
+          "hint": "Die 7 hat oben einen Strich und eine Rutsche nach unten.",
+          "praise": "Ja — 7! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 9",
+          "options": ["8", "6", "9", "4"],
+          "answer": "9",
+          "hint": "Die 9 hat oben einen runden Kopf.",
+          "praise": "Ja — 9! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 10",
+          "options": ["1", "10", "11", "6"],
+          "answer": "10",
+          "hint": "Die 10 ist eine 1 und eine runde 0.",
+          "praise": "Ja — 10! Gefunden!"
+        }
+      ]
+    },
+    {
+      "id": "number_find_002",
+      "world": "number_city",
+      "module": "number_hunt",
+      "skill": "number_recognition",
+      "type": "choose_symbol",
+      "difficulty": 2,
+      "title": "Finde 11 bis 20",
+      "questions": [
+        {
+          "prompt": "Finde die 12",
+          "options": ["21", "2", "13", "12"],
+          "answer": "12",
+          "hint": "Die 12 schreibt man mit einer 1 und einer 2.",
+          "praise": "Ja — 12! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 14",
+          "options": ["14", "16", "41", "4"],
+          "answer": "14",
+          "hint": "Die 14 schreibt man mit einer 1 und einer 4.",
+          "praise": "Ja — 14! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 17",
+          "options": ["71", "7", "17", "11"],
+          "answer": "17",
+          "hint": "Die 17 schreibt man mit einer 1 und einer 7.",
+          "praise": "Ja — 17! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 19",
+          "options": ["9", "19", "91", "16"],
+          "answer": "19",
+          "hint": "Die 19 schreibt man mit einer 1 und einer 9.",
+          "praise": "Ja — 19! Gefunden!"
+        },
+        {
+          "prompt": "Finde die 20",
+          "options": ["10", "12", "2", "20"],
+          "answer": "20",
+          "hint": "Die 20 schreibt man mit einer 2 und einer 0.",
+          "praise": "Ja — 20! Gefunden!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_001",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "Plus bis 6",
+      "questions": [
+        {
+          "prompt": "Wie viele Autos sind es zusammen?",
+          "object": "car",
+          "a": 2,
+          "b": 3,
+          "options": [5, 6, 7],
+          "answer": 5,
+          "hint": "Zähle alle zusammen. Fang bei 2 an und zähl weiter.",
+          "praise": "2 + 3 = 5. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind es zusammen?",
+          "object": "apple",
+          "a": 1,
+          "b": 2,
+          "options": [1, 2, 3],
+          "answer": 3,
+          "hint": "Zähle alle zusammen. Fang bei 1 an und zähl weiter.",
+          "praise": "1 + 2 = 3. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind es zusammen?",
+          "object": "star",
+          "a": 3,
+          "b": 3,
+          "options": [6, 7, 8],
+          "answer": 6,
+          "hint": "Zähle alle zusammen. Fang bei 3 an und zähl weiter.",
+          "praise": "3 + 3 = 6. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind es zusammen?",
+          "object": "ball",
+          "a": 4,
+          "b": 1,
+          "options": [4, 5, 6],
+          "answer": 5,
+          "hint": "Zähle alle zusammen. Fang bei 4 an und zähl weiter.",
+          "praise": "4 + 1 = 5. Toll gerechnet!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_002",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "Plus bis 10",
+      "questions": [
+        {
+          "prompt": "Wie viele Vögel sind es zusammen?",
+          "object": "bird",
+          "a": 4,
+          "b": 3,
+          "options": [7, 8, 9],
+          "answer": 7,
+          "hint": "Zähle alle zusammen. Fang bei 4 an und zähl weiter.",
+          "praise": "4 + 3 = 7. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind es zusammen?",
+          "object": "apple",
+          "a": 6,
+          "b": 2,
+          "options": [6, 7, 8],
+          "answer": 8,
+          "hint": "Zähle alle zusammen. Fang bei 6 an und zähl weiter.",
+          "praise": "6 + 2 = 8. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Autos sind es zusammen?",
+          "object": "car",
+          "a": 5,
+          "b": 4,
+          "options": [8, 9, 10],
+          "answer": 9,
+          "hint": "Zähle alle zusammen. Fang bei 5 an und zähl weiter.",
+          "praise": "5 + 4 = 9. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind es zusammen?",
+          "object": "star",
+          "a": 5,
+          "b": 5,
+          "options": [8, 9, 10],
+          "answer": 10,
+          "hint": "Zähle alle zusammen. Fang bei 5 an und zähl weiter.",
+          "praise": "5 + 5 = 10. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind es zusammen?",
+          "object": "ball",
+          "a": 2,
+          "b": 7,
+          "options": [9, 10, 11],
+          "answer": 9,
+          "hint": "Zähle alle zusammen. Fang bei 2 an und zähl weiter.",
+          "praise": "2 + 7 = 9. Toll gerechnet!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_003",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 3,
+      "title": "Plus bis 20",
+      "questions": [
+        {
+          "prompt": "Wie viele Sterne sind es zusammen?",
+          "object": "star",
+          "a": 8,
+          "b": 3,
+          "options": [10, 11, 12],
+          "answer": 11,
+          "hint": "Zähle alle zusammen. Fang bei 8 an und zähl weiter.",
+          "praise": "8 + 3 = 11. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind es zusammen?",
+          "object": "apple",
+          "a": 6,
+          "b": 6,
+          "options": [10, 11, 12],
+          "answer": 12,
+          "hint": "Zähle alle zusammen. Fang bei 6 an und zähl weiter.",
+          "praise": "6 + 6 = 12. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind es zusammen?",
+          "object": "ball",
+          "a": 9,
+          "b": 5,
+          "options": [14, 15, 16],
+          "answer": 14,
+          "hint": "Zähle alle zusammen. Fang bei 9 an und zähl weiter.",
+          "praise": "9 + 5 = 14. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Autos sind es zusammen?",
+          "object": "car",
+          "a": 10,
+          "b": 6,
+          "options": [14, 15, 16],
+          "answer": 16,
+          "hint": "Zähle alle zusammen. Fang bei 10 an und zähl weiter.",
+          "praise": "10 + 6 = 16. Toll gerechnet!"
+        },
+        {
+          "prompt": "Wie viele Vögel sind es zusammen?",
+          "object": "bird",
+          "a": 9,
+          "b": 9,
+          "options": [18, 19, 20],
+          "answer": 18,
+          "hint": "Zähle alle zusammen. Fang bei 9 an und zähl weiter.",
+          "praise": "9 + 9 = 18. Toll gerechnet!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_001",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "Minus bis 6",
+      "questions": [
+        {
+          "prompt": "Wie viele Vögel sind noch da?",
+          "object": "bird",
+          "a": 5,
+          "b": 2,
+          "options": [2, 3, 4],
+          "answer": 3,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "5 − 2 = 3. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind noch da?",
+          "object": "apple",
+          "a": 4,
+          "b": 1,
+          "options": [1, 2, 3],
+          "answer": 3,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "4 − 1 = 3. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind noch da?",
+          "object": "star",
+          "a": 6,
+          "b": 2,
+          "options": [4, 5, 6],
+          "answer": 4,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "6 − 2 = 4. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind noch da?",
+          "object": "ball",
+          "a": 3,
+          "b": 1,
+          "options": [1, 2, 3],
+          "answer": 2,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "3 − 1 = 2. Gut gemacht!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_002",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "Minus bis 10",
+      "questions": [
+        {
+          "prompt": "Wie viele Autos sind noch da?",
+          "object": "car",
+          "a": 7,
+          "b": 2,
+          "options": [4, 5, 6],
+          "answer": 5,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "7 − 2 = 5. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Äpfel sind noch da?",
+          "object": "apple",
+          "a": 8,
+          "b": 4,
+          "options": [4, 5, 6],
+          "answer": 4,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "8 − 4 = 4. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind noch da?",
+          "object": "ball",
+          "a": 9,
+          "b": 3,
+          "options": [4, 5, 6],
+          "answer": 6,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "9 − 3 = 6. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind noch da?",
+          "object": "star",
+          "a": 10,
+          "b": 5,
+          "options": [3, 4, 5],
+          "answer": 5,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "10 − 5 = 5. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Vögel sind noch da?",
+          "object": "bird",
+          "a": 6,
+          "b": 4,
+          "options": [2, 3, 4],
+          "answer": 2,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "6 − 4 = 2. Gut gemacht!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_003",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 3,
+      "title": "Minus bis 20",
+      "questions": [
+        {
+          "prompt": "Wie viele Äpfel sind noch da?",
+          "object": "apple",
+          "a": 12,
+          "b": 2,
+          "options": [9, 10, 11],
+          "answer": 10,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "12 − 2 = 10. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Sterne sind noch da?",
+          "object": "star",
+          "a": 13,
+          "b": 4,
+          "options": [7, 8, 9],
+          "answer": 9,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "13 − 4 = 9. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Autos sind noch da?",
+          "object": "car",
+          "a": 15,
+          "b": 3,
+          "options": [12, 13, 14],
+          "answer": 12,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "15 − 3 = 12. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Bälle sind noch da?",
+          "object": "ball",
+          "a": 16,
+          "b": 6,
+          "options": [10, 11, 12],
+          "answer": 10,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "16 − 6 = 10. Gut gemacht!"
+        },
+        {
+          "prompt": "Wie viele Vögel sind noch da?",
+          "object": "bird",
+          "a": 19,
+          "b": 5,
+          "options": [13, 14, 15],
+          "answer": 14,
+          "hint": "Zähle nur die, die noch da sind.",
+          "praise": "19 − 5 = 14. Gut gemacht!"
+        }
+      ]
+    },
+    {
+      "id": "animals_001",
+      "world": "discovery_galaxy",
+      "module": "animal_friends",
+      "skill": "animals",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Tiergeräusche",
+      "questions": [
+        {
+          "prompt": "Wer macht „wau wau“?",
+          "options": ["duck", "dog", "cat"],
+          "answer": "dog",
+          "pictures": {
+            "dog": "emoji:🐶",
+            "cat": "emoji:🐱",
+            "duck": "emoji:🦆"
+          },
+          "labels": {
+            "dog": "Hund",
+            "cat": "Katze",
+            "duck": "Ente"
+          },
+          "hint": "Mach das Geräusch selbst nach. Welches Tier ist das?",
+          "praise": "Ja! Der Hund macht wau wau."
+        },
+        {
+          "prompt": "Wer macht „miau“?",
+          "options": ["dog", "sheep", "cat"],
+          "answer": "cat",
+          "pictures": {
+            "cat": "emoji:🐱",
+            "dog": "emoji:🐶",
+            "sheep": "emoji:🐑"
+          },
+          "labels": {
+            "cat": "Katze",
+            "dog": "Hund",
+            "sheep": "Schaf"
+          },
+          "hint": "Mach das Geräusch selbst nach. Welches Tier ist das?",
+          "praise": "Ja! Die Katze macht miau."
+        },
+        {
+          "prompt": "Wer macht „kikeriki“?",
+          "options": ["cat", "rooster", "duck"],
+          "answer": "rooster",
+          "pictures": {
+            "rooster": "emoji:🐓",
+            "duck": "emoji:🦆",
+            "cat": "emoji:🐱"
+          },
+          "labels": {
+            "rooster": "Hahn",
+            "duck": "Ente",
+            "cat": "Katze"
+          },
+          "hint": "Mach das Geräusch selbst nach. Welches Tier ist das?",
+          "praise": "Ja! Der Hahn macht kikeriki."
+        },
+        {
+          "prompt": "Wer macht „quak quak“?",
+          "options": ["rooster", "duck", "dog"],
+          "answer": "duck",
+          "pictures": {
+            "duck": "emoji:🦆",
+            "rooster": "emoji:🐓",
+            "dog": "emoji:🐶"
+          },
+          "labels": {
+            "duck": "Ente",
+            "rooster": "Hahn",
+            "dog": "Hund"
+          },
+          "hint": "Mach das Geräusch selbst nach. Welches Tier ist das?",
+          "praise": "Ja! Die Ente macht quak quak."
+        },
+        {
+          "prompt": "Wer macht „mäh“?",
+          "options": ["sheep", "cat", "cow"],
+          "answer": "sheep",
+          "pictures": {
+            "sheep": "emoji:🐑",
+            "cow": "emoji:🐄",
+            "cat": "emoji:🐱"
+          },
+          "labels": {
+            "sheep": "Schaf",
+            "cow": "Kuh",
+            "cat": "Katze"
+          },
+          "hint": "Mach das Geräusch selbst nach. Welches Tier ist das?",
+          "praise": "Ja! Das Schaf macht mäh."
+        },
+        {
+          "prompt": "Wer macht „summ“?",
+          "options": ["bee", "bird", "butterfly"],
+          "answer": "bee",
+          "pictures": {
+            "bee": "emoji:🐝",
+            "butterfly": "emoji:🦋",
+            "bird": "emoji:🐦"
+          },
+          "labels": {
+            "bee": "Biene",
+            "butterfly": "Schmetterling",
+            "bird": "Vogel"
+          },
+          "hint": "Mach das Geräusch selbst nach. Welches Tier ist das?",
+          "praise": "Ja! Die Biene macht summ."
+        },
+        {
+          "prompt": "Wer brüllt laut?",
+          "options": ["lion", "duck", "sheep"],
+          "answer": "lion",
+          "pictures": {
+            "lion": "emoji:🦁",
+            "sheep": "emoji:🐑",
+            "duck": "emoji:🦆"
+          },
+          "labels": {
+            "lion": "Löwe",
+            "sheep": "Schaf",
+            "duck": "Ente"
+          },
+          "hint": "Dieses Tier ist der König der Tiere.",
+          "praise": "Ja! Der Löwe brüllt."
+        }
+      ]
+    },
+    {
+      "id": "animals_002",
+      "world": "discovery_galaxy",
+      "module": "animal_friends",
+      "skill": "animals",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Wo Tiere wohnen",
+      "questions": [
+        {
+          "prompt": "Wer lebt im Meer?",
+          "options": ["whale", "cow", "monkey"],
+          "answer": "whale",
+          "show": ["emoji:🌊"],
+          "pictures": {
+            "whale": "emoji:🐳",
+            "cow": "emoji:🐄",
+            "monkey": "emoji:🐒"
+          },
+          "labels": {
+            "whale": "Wal",
+            "cow": "Kuh",
+            "monkey": "Affe"
+          },
+          "hint": "Dieses Tier ist sehr groß und schwimmt.",
+          "praise": "Ja! Der Wal lebt im Meer."
+        },
+        {
+          "prompt": "Wer klettert in den Bäumen?",
+          "options": ["sheep", "whale", "monkey"],
+          "answer": "monkey",
+          "show": ["emoji:🌳"],
+          "pictures": {
+            "monkey": "emoji:🐒",
+            "whale": "emoji:🐳",
+            "sheep": "emoji:🐑"
+          },
+          "labels": {
+            "monkey": "Affe",
+            "whale": "Wal",
+            "sheep": "Schaf"
+          },
+          "hint": "Dieses Tier liebt Bananen.",
+          "praise": "Ja! Der Affe lebt in den Bäumen."
+        },
+        {
+          "prompt": "Wer lebt im Eis und Schnee?",
+          "options": ["penguin", "monkey", "camel"],
+          "answer": "penguin",
+          "show": ["emoji:❄️"],
+          "pictures": {
+            "penguin": "emoji:🐧",
+            "camel": "emoji:🐪",
+            "monkey": "emoji:🐒"
+          },
+          "labels": {
+            "penguin": "Pinguin",
+            "camel": "Kamel",
+            "monkey": "Affe"
+          },
+          "hint": "Dieser Vogel kann nicht fliegen, aber im eiskalten Wasser schwimmen.",
+          "praise": "Ja! Der Pinguin lebt im Schnee."
+        },
+        {
+          "prompt": "Wer lebt in der heißen Wüste?",
+          "options": ["camel", "penguin", "whale"],
+          "answer": "camel",
+          "show": ["emoji:🏜️"],
+          "pictures": {
+            "camel": "emoji:🐪",
+            "penguin": "emoji:🐧",
+            "whale": "emoji:🐳"
+          },
+          "labels": {
+            "camel": "Kamel",
+            "penguin": "Pinguin",
+            "whale": "Wal"
+          },
+          "hint": "Dieses Tier kommt lange ohne Wasser aus.",
+          "praise": "Ja! Das Kamel lebt in der Wüste."
+        },
+        {
+          "prompt": "Wer macht Honig?",
+          "options": ["butterfly", "duck", "bee"],
+          "answer": "bee",
+          "show": ["emoji:🍯"],
+          "pictures": {
+            "bee": "emoji:🐝",
+            "butterfly": "emoji:🦋",
+            "duck": "emoji:🦆"
+          },
+          "labels": {
+            "bee": "Biene",
+            "butterfly": "Schmetterling",
+            "duck": "Ente"
+          },
+          "hint": "Es summt von Blüte zu Blüte.",
+          "praise": "Ja! Bienen machen Honig."
+        },
+        {
+          "prompt": "Wer lebt auf dem Bauernhof?",
+          "options": ["penguin", "lion", "cow"],
+          "answer": "cow",
+          "show": ["emoji:🚜"],
+          "pictures": {
+            "cow": "emoji:🐄",
+            "lion": "emoji:🦁",
+            "penguin": "emoji:🐧"
+          },
+          "labels": {
+            "cow": "Kuh",
+            "lion": "Löwe",
+            "penguin": "Pinguin"
+          },
+          "hint": "Dieses Tier gibt uns Milch.",
+          "praise": "Ja! Die Kuh lebt auf dem Bauernhof."
+        }
+      ]
+    },
+    {
+      "id": "weather_001",
+      "world": "discovery_galaxy",
+      "module": "weather_watch",
+      "skill": "weather",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Was brauche ich?",
+      "questions": [
+        {
+          "prompt": "Es regnet! Was brauchst du?",
+          "options": ["sunglasses", "gloves", "umbrella"],
+          "answer": "umbrella",
+          "show": ["emoji:🌧️"],
+          "pictures": {
+            "umbrella": "emoji:☂️",
+            "sunglasses": "emoji:🕶️",
+            "gloves": "emoji:🧤"
+          },
+          "labels": {
+            "umbrella": "Schirm",
+            "sunglasses": "Sonnenbrille",
+            "gloves": "Handschuhe"
+          },
+          "hint": "Was hält den Regen von deinem Kopf fern?",
+          "praise": "Ja! Ein Schirm hält dich trocken."
+        },
+        {
+          "prompt": "Die Sonne scheint! Was brauchst du?",
+          "options": ["sunglasses", "scarf", "gloves"],
+          "answer": "sunglasses",
+          "show": ["emoji:☀️"],
+          "pictures": {
+            "sunglasses": "emoji:🕶️",
+            "gloves": "emoji:🧤",
+            "scarf": "emoji:🧣"
+          },
+          "labels": {
+            "sunglasses": "Sonnenbrille",
+            "gloves": "Handschuhe",
+            "scarf": "Schal"
+          },
+          "hint": "Was schützt deine Augen vor der Sonne?",
+          "praise": "Ja! Eine Sonnenbrille schützt deine Augen."
+        },
+        {
+          "prompt": "Es schneit! Was wärmt die Hände?",
+          "options": ["gloves", "umbrella", "sunglasses"],
+          "answer": "gloves",
+          "show": ["emoji:❄️"],
+          "pictures": {
+            "gloves": "emoji:🧤",
+            "sunglasses": "emoji:🕶️",
+            "umbrella": "emoji:☂️"
+          },
+          "labels": {
+            "gloves": "Handschuhe",
+            "sunglasses": "Sonnenbrille",
+            "umbrella": "Schirm"
+          },
+          "hint": "Du trägst sie an den Händen.",
+          "praise": "Ja! Handschuhe halten die Hände warm."
+        },
+        {
+          "prompt": "Was kannst du im Schnee bauen?",
+          "options": ["umbrella", "snowman", "sunglasses"],
+          "answer": "snowman",
+          "show": ["emoji:❄️"],
+          "pictures": {
+            "snowman": "emoji:⛄",
+            "umbrella": "emoji:☂️",
+            "sunglasses": "emoji:🕶️"
+          },
+          "labels": {
+            "snowman": "Schneemann",
+            "umbrella": "Schirm",
+            "sunglasses": "Sonnenbrille"
+          },
+          "hint": "Roll große Schneekugeln und staple sie.",
+          "praise": "Ja! Einen Schneemann!"
+        },
+        {
+          "prompt": "Es ist heiß! Was schmeckt jetzt gut?",
+          "options": ["scarf", "icecream", "gloves"],
+          "answer": "icecream",
+          "show": ["emoji:🌞"],
+          "pictures": {
+            "icecream": "emoji:🍦",
+            "scarf": "emoji:🧣",
+            "gloves": "emoji:🧤"
+          },
+          "labels": {
+            "icecream": "Eis",
+            "scarf": "Schal",
+            "gloves": "Handschuhe"
+          },
+          "hint": "Etwas Kaltes und Süßes!",
+          "praise": "Ja! Eis kühlt dich ab."
+        }
+      ]
+    },
+    {
+      "id": "weather_002",
+      "world": "discovery_galaxy",
+      "module": "weather_watch",
+      "skill": "weather",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Blick in den Himmel",
+      "questions": [
+        {
+          "prompt": "Welches Bild zeigt Regen?",
+          "options": ["sun", "rain", "snow"],
+          "answer": "rain",
+          "captions": false,
+          "pictures": {
+            "rain": "emoji:🌧️",
+            "sun": "emoji:☀️",
+            "snow": "emoji:❄️"
+          },
+          "labels": {
+            "rain": "Regen",
+            "sun": "Sonne",
+            "snow": "Schnee"
+          },
+          "hint": "Such Tropfen, die aus einer Wolke fallen.",
+          "praise": "Ja! Regen fällt aus den Wolken."
+        },
+        {
+          "prompt": "Was sehen wir nachts?",
+          "options": ["rainbow", "sun", "moon"],
+          "answer": "moon",
+          "pictures": {
+            "moon": "emoji:🌙",
+            "sun": "emoji:☀️",
+            "rainbow": "emoji:🌈"
+          },
+          "labels": {
+            "moon": "Mond",
+            "sun": "Sonne",
+            "rainbow": "Regenbogen"
+          },
+          "hint": "Er leuchtet, wenn es dunkel ist.",
+          "praise": "Ja! Nachts sehen wir den Mond."
+        },
+        {
+          "prompt": "Was kommt nach Regen und Sonne?",
+          "options": ["rainbow", "snow", "moon"],
+          "answer": "rainbow",
+          "pictures": {
+            "rainbow": "emoji:🌈",
+            "snow": "emoji:❄️",
+            "moon": "emoji:🌙"
+          },
+          "labels": {
+            "rainbow": "Regenbogen",
+            "snow": "Schnee",
+            "moon": "Mond"
+          },
+          "hint": "Er hat viele Farben in einem großen Bogen.",
+          "praise": "Ja! Ein Regenbogen!"
+        },
+        {
+          "prompt": "Welches Bild zeigt Schnee?",
+          "options": ["rain", "sun", "snow"],
+          "answer": "snow",
+          "captions": false,
+          "pictures": {
+            "snow": "emoji:❄️",
+            "rain": "emoji:🌧️",
+            "sun": "emoji:☀️"
+          },
+          "labels": {
+            "snow": "Schnee",
+            "rain": "Regen",
+            "sun": "Sonne"
+          },
+          "hint": "Schnee ist weiß und sehr kalt.",
+          "praise": "Ja! Das ist eine Schneeflocke."
+        },
+        {
+          "prompt": "Was blitzt bei Gewitter?",
+          "options": ["lightning", "rainbow", "moon"],
+          "answer": "lightning",
+          "pictures": {
+            "lightning": "emoji:⚡",
+            "rainbow": "emoji:🌈",
+            "moon": "emoji:🌙"
+          },
+          "labels": {
+            "lightning": "Blitz",
+            "rainbow": "Regenbogen",
+            "moon": "Mond"
+          },
+          "hint": "Danach kommt lauter Donner.",
+          "praise": "Ja! Bei Gewitter blitzt es."
+        }
+      ]
+    },
+    {
+      "id": "body_001",
+      "world": "discovery_galaxy",
+      "module": "my_body",
+      "skill": "body",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Meine fünf Sinne",
+      "questions": [
+        {
+          "prompt": "Womit siehst du?",
+          "options": ["nose", "ear", "eyes"],
+          "answer": "eyes",
+          "pictures": {
+            "eyes": "emoji:👀",
+            "ear": "emoji:👂",
+            "nose": "emoji:👃"
+          },
+          "labels": {
+            "eyes": "Augen",
+            "ear": "Ohr",
+            "nose": "Nase"
+          },
+          "hint": "Mach sie zu, dann wird alles dunkel.",
+          "praise": "Ja! Wir sehen mit den Augen."
+        },
+        {
+          "prompt": "Womit hörst du?",
+          "options": ["ear", "eyes", "hand"],
+          "answer": "ear",
+          "pictures": {
+            "ear": "emoji:👂",
+            "hand": "emoji:✋",
+            "eyes": "emoji:👀"
+          },
+          "labels": {
+            "ear": "Ohr",
+            "hand": "Hand",
+            "eyes": "Augen"
+          },
+          "hint": "Halt sie zu, dann wird es leise.",
+          "praise": "Ja! Wir hören mit den Ohren."
+        },
+        {
+          "prompt": "Womit riechst du?",
+          "options": ["tongue", "ear", "nose"],
+          "answer": "nose",
+          "pictures": {
+            "nose": "emoji:👃",
+            "ear": "emoji:👂",
+            "tongue": "emoji:👅"
+          },
+          "labels": {
+            "nose": "Nase",
+            "ear": "Ohr",
+            "tongue": "Zunge"
+          },
+          "hint": "Sie ist mitten im Gesicht.",
+          "praise": "Ja! Wir riechen mit der Nase."
+        },
+        {
+          "prompt": "Womit schmeckst du?",
+          "options": ["eyes", "hand", "tongue"],
+          "answer": "tongue",
+          "pictures": {
+            "tongue": "emoji:👅",
+            "eyes": "emoji:👀",
+            "hand": "emoji:✋"
+          },
+          "labels": {
+            "tongue": "Zunge",
+            "eyes": "Augen",
+            "hand": "Hand"
+          },
+          "hint": "Sie ist in deinem Mund.",
+          "praise": "Ja! Wir schmecken mit der Zunge."
+        },
+        {
+          "prompt": "Womit fühlst du?",
+          "options": ["ear", "hand", "nose"],
+          "answer": "hand",
+          "pictures": {
+            "hand": "emoji:✋",
+            "nose": "emoji:👃",
+            "ear": "emoji:👂"
+          },
+          "labels": {
+            "hand": "Hand",
+            "nose": "Nase",
+            "ear": "Ohr"
+          },
+          "hint": "Du kannst damit winken und klatschen.",
+          "praise": "Ja! Wir fühlen mit den Händen."
+        }
+      ]
+    },
+    {
+      "id": "body_002",
+      "world": "discovery_galaxy",
+      "module": "my_body",
+      "skill": "body",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Gesund bleiben",
+      "questions": [
+        {
+          "prompt": "Was macht dich stark?",
+          "options": ["lollipop", "doughnut", "apple"],
+          "answer": "apple",
+          "pictures": {
+            "apple": "emoji:🍎",
+            "lollipop": "emoji:🍭",
+            "doughnut": "emoji:🍩"
+          },
+          "labels": {
+            "apple": "Apfel",
+            "lollipop": "Lutscher",
+            "doughnut": "Donut"
+          },
+          "hint": "Obst ist gut für deinen Körper.",
+          "praise": "Ja! Ein Apfel ist gesund."
+        },
+        {
+          "prompt": "Was trinkst du am besten?",
+          "options": ["icecream", "water", "chocolate"],
+          "answer": "water",
+          "pictures": {
+            "water": "emoji:💧",
+            "icecream": "emoji:🍦",
+            "chocolate": "emoji:🍫"
+          },
+          "labels": {
+            "water": "Wasser",
+            "icecream": "Eis",
+            "chocolate": "Schokolade"
+          },
+          "hint": "Es ist klar und hat keinen Zucker.",
+          "praise": "Ja! Wasser ist das beste Getränk."
+        },
+        {
+          "prompt": "Wo schläfst du nachts?",
+          "options": ["bath", "car", "bed"],
+          "answer": "bed",
+          "pictures": {
+            "bed": "emoji:🛏️",
+            "car": "emoji:🚗",
+            "bath": "emoji:🛁"
+          },
+          "labels": {
+            "bed": "Bett",
+            "car": "Auto",
+            "bath": "Badewanne"
+          },
+          "hint": "Es hat ein Kissen und eine Decke.",
+          "praise": "Ja! Gut schlafen im Bett hilft dir beim Wachsen."
+        },
+        {
+          "prompt": "Wo wäschst du deinen Körper?",
+          "options": ["car", "bath", "bed"],
+          "answer": "bath",
+          "pictures": {
+            "bath": "emoji:🛁",
+            "bed": "emoji:🛏️",
+            "car": "emoji:🚗"
+          },
+          "labels": {
+            "bath": "Badewanne",
+            "bed": "Bett",
+            "car": "Auto"
+          },
+          "hint": "Sie ist voll Wasser und Schaum.",
+          "praise": "Ja! Baden hält dich sauber."
+        },
+        {
+          "prompt": "Was ist ein gesunder Snack?",
+          "options": ["lollipop", "doughnut", "banana"],
+          "answer": "banana",
+          "pictures": {
+            "banana": "emoji:🍌",
+            "lollipop": "emoji:🍭",
+            "doughnut": "emoji:🍩"
+          },
+          "labels": {
+            "banana": "Banane",
+            "lollipop": "Lutscher",
+            "doughnut": "Donut"
+          },
+          "hint": "Wähle das Obst.",
+          "praise": "Ja! Eine Banane ist ein gesunder Snack."
+        }
+      ]
+    },
+    {
+      "id": "colors_001",
+      "world": "creativity_island",
+      "module": "colour_splash",
+      "skill": "colors",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Rot, Blau, Gelb, Grün",
+      "questions": [
+        {
+          "prompt": "Finde Rot!",
+          "options": ["blue", "yellow", "red"],
+          "answer": "red",
+          "captions": false,
+          "pictures": {
+            "red": "color:#E5484D",
+            "blue": "color:#2F6FED",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "red": "Rot",
+            "blue": "Blau",
+            "yellow": "Gelb"
+          },
+          "hint": "Rot wie eine Erdbeere.",
+          "praise": "Ja, das ist Rot!"
+        },
+        {
+          "prompt": "Finde Blau!",
+          "options": ["green", "red", "blue"],
+          "answer": "blue",
+          "captions": false,
+          "pictures": {
+            "blue": "color:#2F6FED",
+            "green": "color:#30A46C",
+            "red": "color:#E5484D"
+          },
+          "labels": {
+            "blue": "Blau",
+            "green": "Grün",
+            "red": "Rot"
+          },
+          "hint": "Blau wie der Himmel.",
+          "praise": "Ja, das ist Blau!"
+        },
+        {
+          "prompt": "Finde Gelb!",
+          "options": ["green", "blue", "yellow"],
+          "answer": "yellow",
+          "captions": false,
+          "pictures": {
+            "yellow": "color:#FFC53D",
+            "green": "color:#30A46C",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "yellow": "Gelb",
+            "green": "Grün",
+            "blue": "Blau"
+          },
+          "hint": "Gelb wie die Sonne.",
+          "praise": "Ja, das ist Gelb!"
+        },
+        {
+          "prompt": "Finde Grün!",
+          "options": ["yellow", "red", "green"],
+          "answer": "green",
+          "captions": false,
+          "pictures": {
+            "green": "color:#30A46C",
+            "red": "color:#E5484D",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "green": "Grün",
+            "red": "Rot",
+            "yellow": "Gelb"
+          },
+          "hint": "Grün wie das Gras.",
+          "praise": "Ja, das ist Grün!"
+        },
+        {
+          "prompt": "Welche Farbe hat die Banane?",
+          "options": ["yellow", "red", "blue"],
+          "answer": "yellow",
+          "show": ["emoji:🍌"],
+          "captions": false,
+          "pictures": {
+            "yellow": "color:#FFC53D",
+            "red": "color:#E5484D",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "yellow": "Gelb",
+            "red": "Rot",
+            "blue": "Blau"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Banane ist gelb."
+        },
+        {
+          "prompt": "Welche Farbe hat der Frosch?",
+          "options": ["yellow", "green", "blue"],
+          "answer": "green",
+          "show": ["emoji:🐸"],
+          "captions": false,
+          "pictures": {
+            "green": "color:#30A46C",
+            "yellow": "color:#FFC53D",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "green": "Grün",
+            "yellow": "Gelb",
+            "blue": "Blau"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Der Frosch ist grün."
+        },
+        {
+          "prompt": "Welche Farbe hat die Erdbeere?",
+          "options": ["yellow", "red", "green"],
+          "answer": "red",
+          "show": ["emoji:🍓"],
+          "captions": false,
+          "pictures": {
+            "red": "color:#E5484D",
+            "green": "color:#30A46C",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "red": "Rot",
+            "green": "Grün",
+            "yellow": "Gelb"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Erdbeere ist rot."
+        }
+      ]
+    },
+    {
+      "id": "colors_002",
+      "world": "creativity_island",
+      "module": "colour_splash",
+      "skill": "colors",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Orange, Lila, Rosa, Braun",
+      "questions": [
+        {
+          "prompt": "Finde Orange!",
+          "options": ["orange", "pink", "purple"],
+          "answer": "orange",
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6",
+            "pink": "color:#F27BB0"
+          },
+          "labels": {
+            "orange": "Orange",
+            "purple": "Lila",
+            "pink": "Rosa"
+          },
+          "hint": "Orange wie eine Karotte.",
+          "praise": "Ja, das ist Orange!"
+        },
+        {
+          "prompt": "Finde Lila!",
+          "options": ["purple", "brown", "pink"],
+          "answer": "purple",
+          "captions": false,
+          "pictures": {
+            "purple": "color:#8E4EC6",
+            "pink": "color:#F27BB0",
+            "brown": "color:#8D5B3A"
+          },
+          "labels": {
+            "purple": "Lila",
+            "pink": "Rosa",
+            "brown": "Braun"
+          },
+          "hint": "Lila wie Trauben.",
+          "praise": "Ja, das ist Lila!"
+        },
+        {
+          "prompt": "Finde Rosa!",
+          "options": ["pink", "purple", "orange"],
+          "answer": "pink",
+          "captions": false,
+          "pictures": {
+            "pink": "color:#F27BB0",
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6"
+          },
+          "labels": {
+            "pink": "Rosa",
+            "orange": "Orange",
+            "purple": "Lila"
+          },
+          "hint": "Rosa wie eine Blüte.",
+          "praise": "Ja, das ist Rosa!"
+        },
+        {
+          "prompt": "Finde Braun!",
+          "options": ["orange", "pink", "brown"],
+          "answer": "brown",
+          "captions": false,
+          "pictures": {
+            "brown": "color:#8D5B3A",
+            "orange": "color:#F76B15",
+            "pink": "color:#F27BB0"
+          },
+          "labels": {
+            "brown": "Braun",
+            "orange": "Orange",
+            "pink": "Rosa"
+          },
+          "hint": "Braun wie Schokolade.",
+          "praise": "Ja, das ist Braun!"
+        },
+        {
+          "prompt": "Welche Farbe hat die Karotte?",
+          "options": ["purple", "green", "orange"],
+          "answer": "orange",
+          "show": ["emoji:🥕"],
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "orange": "Orange",
+            "purple": "Lila",
+            "green": "Grün"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Karotte ist orange."
+        },
+        {
+          "prompt": "Welche Farbe haben die Trauben?",
+          "options": ["purple", "yellow", "orange"],
+          "answer": "purple",
+          "show": ["emoji:🍇"],
+          "captions": false,
+          "pictures": {
+            "purple": "color:#8E4EC6",
+            "orange": "color:#F76B15",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "purple": "Lila",
+            "orange": "Orange",
+            "yellow": "Gelb"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Trauben sind lila."
+        },
+        {
+          "prompt": "Welche Farbe hat die Blüte?",
+          "options": ["pink", "brown", "blue"],
+          "answer": "pink",
+          "show": ["emoji:🌸"],
+          "captions": false,
+          "pictures": {
+            "pink": "color:#F27BB0",
+            "brown": "color:#8D5B3A",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "pink": "Rosa",
+            "brown": "Braun",
+            "blue": "Blau"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Blüte ist rosa."
+        },
+        {
+          "prompt": "Welche Farbe hat die Schokolade?",
+          "options": ["pink", "green", "brown"],
+          "answer": "brown",
+          "show": ["emoji:🍫"],
+          "captions": false,
+          "pictures": {
+            "brown": "color:#8D5B3A",
+            "pink": "color:#F27BB0",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "brown": "Braun",
+            "pink": "Rosa",
+            "green": "Grün"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Schokolade ist braun."
+        }
+      ]
+    },
+    {
+      "id": "colors_003",
+      "world": "creativity_island",
+      "module": "colour_splash",
+      "skill": "colors",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Schwarz, Weiß und Mischen",
+      "questions": [
+        {
+          "prompt": "Finde Schwarz!",
+          "options": ["blue", "brown", "black"],
+          "answer": "black",
+          "captions": false,
+          "pictures": {
+            "black": "color:#2B2E33",
+            "brown": "color:#8D5B3A",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "black": "Schwarz",
+            "brown": "Braun",
+            "blue": "Blau"
+          },
+          "hint": "Schwarz wie der Nachthimmel.",
+          "praise": "Ja, das ist Schwarz!"
+        },
+        {
+          "prompt": "Finde Weiß!",
+          "options": ["yellow", "pink", "white"],
+          "answer": "white",
+          "captions": false,
+          "pictures": {
+            "white": "color:#FFFFFF",
+            "yellow": "color:#FFC53D",
+            "pink": "color:#F27BB0"
+          },
+          "labels": {
+            "white": "Weiß",
+            "yellow": "Gelb",
+            "pink": "Rosa"
+          },
+          "hint": "Weiß wie Milch.",
+          "praise": "Ja, das ist Weiß!"
+        },
+        {
+          "prompt": "Welche Farbe hat die Milch?",
+          "options": ["brown", "white", "black"],
+          "answer": "white",
+          "show": ["emoji:🥛"],
+          "captions": false,
+          "pictures": {
+            "white": "color:#FFFFFF",
+            "black": "color:#2B2E33",
+            "brown": "color:#8D5B3A"
+          },
+          "labels": {
+            "white": "Weiß",
+            "black": "Schwarz",
+            "brown": "Braun"
+          },
+          "hint": "Stell es dir vor. Welche Farbe siehst du?",
+          "praise": "Ja! Die Milch ist weiß."
+        },
+        {
+          "prompt": "Rot und Gelb ergeben …?",
+          "options": ["orange", "green", "purple"],
+          "answer": "orange",
+          "show": ["color:#E5484D", "color:#FFC53D"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "green": "color:#30A46C",
+            "purple": "color:#8E4EC6"
+          },
+          "labels": {
+            "orange": "Orange",
+            "green": "Grün",
+            "purple": "Lila"
+          },
+          "hint": "Es ist die Farbe einer Karotte.",
+          "praise": "Rot und Gelb ergeben Orange!"
+        },
+        {
+          "prompt": "Blau und Gelb ergeben …?",
+          "options": ["purple", "green", "orange"],
+          "answer": "green",
+          "show": ["color:#2F6FED", "color:#FFC53D"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "green": "color:#30A46C",
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6"
+          },
+          "labels": {
+            "green": "Grün",
+            "orange": "Orange",
+            "purple": "Lila"
+          },
+          "hint": "Es ist die Farbe von Gras.",
+          "praise": "Blau und Gelb ergeben Grün!"
+        },
+        {
+          "prompt": "Rot und Blau ergeben …?",
+          "options": ["green", "purple", "orange"],
+          "answer": "purple",
+          "show": ["color:#E5484D", "color:#2F6FED"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "purple": "color:#8E4EC6",
+            "green": "color:#30A46C",
+            "orange": "color:#F76B15"
+          },
+          "labels": {
+            "purple": "Lila",
+            "green": "Grün",
+            "orange": "Orange"
+          },
+          "hint": "Es ist die Farbe von Trauben.",
+          "praise": "Rot und Blau ergeben Lila!"
+        },
+        {
+          "prompt": "Rot und Weiß ergeben …?",
+          "options": ["pink", "brown", "orange"],
+          "answer": "pink",
+          "show": ["color:#E5484D", "color:#FFFFFF"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "pink": "color:#F27BB0",
+            "brown": "color:#8D5B3A",
+            "orange": "color:#F76B15"
+          },
+          "labels": {
+            "pink": "Rosa",
+            "brown": "Braun",
+            "orange": "Orange"
+          },
+          "hint": "Es ist die Farbe einer Blüte.",
+          "praise": "Rot und Weiß ergeben Rosa!"
+        }
+      ]
+    },
+    {
+      "id": "shapes_001",
+      "world": "creativity_island",
+      "module": "shape_factory",
+      "skill": "shapes",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Kreis, Quadrat, Dreieck",
+      "questions": [
+        {
+          "prompt": "Finde den Kreis.",
+          "options": ["triangle", "square", "circle"],
+          "answer": "circle",
+          "captions": false,
+          "pictures": {
+            "circle": "shape:circle:#2F6FED",
+            "square": "shape:square:#2F6FED",
+            "triangle": "shape:triangle:#2F6FED"
+          },
+          "labels": {
+            "circle": "Kreis",
+            "square": "Quadrat",
+            "triangle": "Dreieck"
+          },
+          "hint": "Ein Kreis ist rund wie ein Ball.",
+          "praise": "Ja, das ist der Kreis!"
+        },
+        {
+          "prompt": "Finde das Quadrat.",
+          "options": ["triangle", "circle", "square"],
+          "answer": "square",
+          "captions": false,
+          "pictures": {
+            "square": "shape:square:#30A46C",
+            "triangle": "shape:triangle:#30A46C",
+            "circle": "shape:circle:#30A46C"
+          },
+          "labels": {
+            "square": "Quadrat",
+            "triangle": "Dreieck",
+            "circle": "Kreis"
+          },
+          "hint": "Ein Quadrat hat vier gleich lange Seiten.",
+          "praise": "Ja, das ist das Quadrat!"
+        },
+        {
+          "prompt": "Finde das Dreieck.",
+          "options": ["circle", "triangle", "square"],
+          "answer": "triangle",
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#F76B15",
+            "circle": "shape:circle:#F76B15",
+            "square": "shape:square:#F76B15"
+          },
+          "labels": {
+            "triangle": "Dreieck",
+            "circle": "Kreis",
+            "square": "Quadrat"
+          },
+          "hint": "Ein Dreieck hat drei Seiten und drei Ecken.",
+          "praise": "Ja, das ist das Dreieck!"
+        },
+        {
+          "prompt": "Welche Form hat der Keks?",
+          "options": ["circle", "triangle", "square"],
+          "answer": "circle",
+          "show": ["emoji:🍪"],
+          "captions": false,
+          "pictures": {
+            "circle": "shape:circle:#8E4EC6",
+            "triangle": "shape:triangle:#8E4EC6",
+            "square": "shape:square:#8E4EC6"
+          },
+          "labels": {
+            "circle": "Kreis",
+            "triangle": "Dreieck",
+            "square": "Quadrat"
+          },
+          "hint": "Schau dir die Ränder und Ecken an.",
+          "praise": "Ja! Der Keks ist ein Kreis."
+        },
+        {
+          "prompt": "Welche Form hat das Pizzastück?",
+          "options": ["triangle", "square", "circle"],
+          "answer": "triangle",
+          "show": ["emoji:🍕"],
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#8E4EC6",
+            "square": "shape:square:#8E4EC6",
+            "circle": "shape:circle:#8E4EC6"
+          },
+          "labels": {
+            "triangle": "Dreieck",
+            "square": "Quadrat",
+            "circle": "Kreis"
+          },
+          "hint": "Schau dir die Ränder und Ecken an.",
+          "praise": "Ja! Das Pizzastück ist ein Dreieck."
+        },
+        {
+          "prompt": "Welche Form hat das Geschenk?",
+          "options": ["triangle", "square", "circle"],
+          "answer": "square",
+          "show": ["emoji:🎁"],
+          "captions": false,
+          "pictures": {
+            "square": "shape:square:#8E4EC6",
+            "circle": "shape:circle:#8E4EC6",
+            "triangle": "shape:triangle:#8E4EC6"
+          },
+          "labels": {
+            "square": "Quadrat",
+            "circle": "Kreis",
+            "triangle": "Dreieck"
+          },
+          "hint": "Schau dir die Ränder und Ecken an.",
+          "praise": "Ja! Das Geschenk ist ein Quadrat."
+        }
+      ]
+    },
+    {
+      "id": "shapes_002",
+      "world": "creativity_island",
+      "module": "shape_factory",
+      "skill": "shapes",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Noch mehr Formen",
+      "questions": [
+        {
+          "prompt": "Finde das Rechteck.",
+          "options": ["rectangle", "circle", "square"],
+          "answer": "rectangle",
+          "captions": false,
+          "pictures": {
+            "rectangle": "shape:rectangle:#2F6FED",
+            "square": "shape:square:#2F6FED",
+            "circle": "shape:circle:#2F6FED"
+          },
+          "labels": {
+            "rectangle": "Rechteck",
+            "square": "Quadrat",
+            "circle": "Kreis"
+          },
+          "hint": "Ein Rechteck ist lang wie eine Tür.",
+          "praise": "Ja, das ist das Rechteck!"
+        },
+        {
+          "prompt": "Finde den Stern.",
+          "options": ["heart", "star", "triangle"],
+          "answer": "star",
+          "captions": false,
+          "pictures": {
+            "star": "shape:star:#FFC53D",
+            "heart": "shape:heart:#FFC53D",
+            "triangle": "shape:triangle:#FFC53D"
+          },
+          "labels": {
+            "star": "Stern",
+            "heart": "Herz",
+            "triangle": "Dreieck"
+          },
+          "hint": "Ein Stern hat fünf Zacken.",
+          "praise": "Ja, das ist der Stern!"
+        },
+        {
+          "prompt": "Finde das Herz.",
+          "options": ["oval", "star", "heart"],
+          "answer": "heart",
+          "captions": false,
+          "pictures": {
+            "heart": "shape:heart:#E5484D",
+            "star": "shape:star:#E5484D",
+            "oval": "shape:oval:#E5484D"
+          },
+          "labels": {
+            "heart": "Herz",
+            "star": "Stern",
+            "oval": "Oval"
+          },
+          "hint": "Ein Herz malen wir für Liebe.",
+          "praise": "Ja, das ist das Herz!"
+        },
+        {
+          "prompt": "Finde das Oval.",
+          "options": ["rectangle", "oval", "circle"],
+          "answer": "oval",
+          "captions": false,
+          "pictures": {
+            "oval": "shape:oval:#30A46C",
+            "circle": "shape:circle:#30A46C",
+            "rectangle": "shape:rectangle:#30A46C"
+          },
+          "labels": {
+            "oval": "Oval",
+            "circle": "Kreis",
+            "rectangle": "Rechteck"
+          },
+          "hint": "Ein Oval ist rund, aber länglich wie ein Ei.",
+          "praise": "Ja, das ist das Oval!"
+        },
+        {
+          "prompt": "Finde die Raute.",
+          "options": ["diamond", "triangle", "square"],
+          "answer": "diamond",
+          "captions": false,
+          "pictures": {
+            "diamond": "shape:diamond:#8E4EC6",
+            "square": "shape:square:#8E4EC6",
+            "triangle": "shape:triangle:#8E4EC6"
+          },
+          "labels": {
+            "diamond": "Raute",
+            "square": "Quadrat",
+            "triangle": "Dreieck"
+          },
+          "hint": "Eine Raute steht auf einer Spitze wie ein Drachen.",
+          "praise": "Ja, das ist die Raute!"
+        },
+        {
+          "prompt": "Welche Form hat drei Seiten?",
+          "options": ["circle", "square", "triangle"],
+          "answer": "triangle",
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#F76B15",
+            "square": "shape:square:#F76B15",
+            "circle": "shape:circle:#F76B15"
+          },
+          "labels": {
+            "triangle": "Dreieck",
+            "square": "Quadrat",
+            "circle": "Kreis"
+          },
+          "hint": "Zähle die Seiten mit dem Finger.",
+          "praise": "Ja! Ein Dreieck hat drei Seiten."
+        },
+        {
+          "prompt": "Welche Form hat das Ei?",
+          "options": ["rectangle", "oval", "circle"],
+          "answer": "oval",
+          "show": ["emoji:🥚"],
+          "captions": false,
+          "pictures": {
+            "oval": "shape:oval:#F27BB0",
+            "circle": "shape:circle:#F27BB0",
+            "rectangle": "shape:rectangle:#F27BB0"
+          },
+          "labels": {
+            "oval": "Oval",
+            "circle": "Kreis",
+            "rectangle": "Rechteck"
+          },
+          "hint": "Schau dir die Ränder und Ecken an.",
+          "praise": "Ja! Das Ei ist ein Oval."
+        },
+        {
+          "prompt": "Welche Form hat die Tür?",
+          "options": ["rectangle", "triangle", "oval"],
+          "answer": "rectangle",
+          "show": ["emoji:🚪"],
+          "captions": false,
+          "pictures": {
+            "rectangle": "shape:rectangle:#F27BB0",
+            "triangle": "shape:triangle:#F27BB0",
+            "oval": "shape:oval:#F27BB0"
+          },
+          "labels": {
+            "rectangle": "Rechteck",
+            "triangle": "Dreieck",
+            "oval": "Oval"
+          },
+          "hint": "Schau dir die Ränder und Ecken an.",
+          "praise": "Ja! Die Tür ist ein Rechteck."
+        }
+      ]
+    },
+    {
+      "id": "patterns_001",
+      "world": "creativity_island",
+      "module": "pattern_path",
+      "skill": "patterns",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Farbmuster",
+      "questions": [
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["blue", "green", "red"],
+          "answer": "red",
+          "show": ["color:#E5484D", "color:#2F6FED", "color:#E5484D", "color:#2F6FED"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "red": "color:#E5484D",
+            "blue": "color:#2F6FED",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "red": "Rot",
+            "blue": "Blau",
+            "green": "Grün"
+          },
+          "hint": "Sag es laut: Rot, Blau, Rot, Blau …",
+          "praise": "Ja! Jetzt kommt: Rot."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["red", "yellow", "green"],
+          "answer": "yellow",
+          "show": ["color:#30A46C", "color:#FFC53D", "color:#30A46C", "color:#FFC53D", "color:#30A46C"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "yellow": "color:#FFC53D",
+            "green": "color:#30A46C",
+            "red": "color:#E5484D"
+          },
+          "labels": {
+            "yellow": "Gelb",
+            "green": "Grün",
+            "red": "Rot"
+          },
+          "hint": "Sag es laut: Grün, Gelb, Grün, Gelb, Grün …",
+          "praise": "Ja! Jetzt kommt: Gelb."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["red", "blue", "yellow"],
+          "answer": "blue",
+          "show": ["color:#E5484D", "color:#E5484D", "color:#2F6FED", "color:#E5484D", "color:#E5484D"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "blue": "color:#2F6FED",
+            "red": "color:#E5484D",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "blue": "Blau",
+            "red": "Rot",
+            "yellow": "Gelb"
+          },
+          "hint": "Sag es laut: Rot, Rot, Blau, Rot, Rot …",
+          "praise": "Ja! Jetzt kommt: Blau."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["green", "purple", "orange"],
+          "answer": "orange",
+          "show": ["color:#8E4EC6", "color:#F76B15", "color:#F76B15", "color:#8E4EC6", "color:#F76B15"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "orange": "Orange",
+            "purple": "Lila",
+            "green": "Grün"
+          },
+          "hint": "Sag es laut: Lila, Orange, Orange, Lila, Orange …",
+          "praise": "Ja! Jetzt kommt: Orange."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["red", "yellow", "blue"],
+          "answer": "blue",
+          "show": ["color:#E5484D", "color:#FFC53D", "color:#2F6FED", "color:#E5484D", "color:#FFC53D"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "blue": "color:#2F6FED",
+            "red": "color:#E5484D",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "blue": "Blau",
+            "red": "Rot",
+            "yellow": "Gelb"
+          },
+          "hint": "Sag es laut: Rot, Gelb, Blau, Rot, Gelb …",
+          "praise": "Ja! Jetzt kommt: Blau."
+        }
+      ]
+    },
+    {
+      "id": "patterns_002",
+      "world": "creativity_island",
+      "module": "pattern_path",
+      "skill": "patterns",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Bildermuster",
+      "questions": [
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["grapes", "apple", "banana"],
+          "answer": "apple",
+          "show": ["emoji:🍎", "emoji:🍌", "emoji:🍎", "emoji:🍌"],
+          "next": true,
+          "pictures": {
+            "apple": "emoji:🍎",
+            "banana": "emoji:🍌",
+            "grapes": "emoji:🍇"
+          },
+          "labels": {
+            "apple": "Apfel",
+            "banana": "Banane",
+            "grapes": "Trauben"
+          },
+          "hint": "Sag es laut: Apfel, Banane, Apfel, Banane …",
+          "praise": "Ja! Jetzt kommt: Apfel."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["dog", "cat", "fish"],
+          "answer": "cat",
+          "show": ["emoji:🐶", "emoji:🐱", "emoji:🐶", "emoji:🐱", "emoji:🐶"],
+          "next": true,
+          "pictures": {
+            "cat": "emoji:🐱",
+            "dog": "emoji:🐶",
+            "fish": "emoji:🐟"
+          },
+          "labels": {
+            "cat": "Katze",
+            "dog": "Hund",
+            "fish": "Fisch"
+          },
+          "hint": "Sag es laut: Hund, Katze, Hund, Katze, Hund …",
+          "praise": "Ja! Jetzt kommt: Katze."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["moon", "star", "sun"],
+          "answer": "moon",
+          "show": ["emoji:☀️", "emoji:🌙", "emoji:🌙", "emoji:☀️", "emoji:🌙"],
+          "next": true,
+          "pictures": {
+            "moon": "emoji:🌙",
+            "sun": "emoji:☀️",
+            "star": "emoji:⭐"
+          },
+          "labels": {
+            "moon": "Mond",
+            "sun": "Sonne",
+            "star": "Stern"
+          },
+          "hint": "Sag es laut: Sonne, Mond, Mond, Sonne, Mond …",
+          "praise": "Ja! Jetzt kommt: Mond."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["bike", "bus", "car"],
+          "answer": "bus",
+          "show": ["emoji:🚗", "emoji:🚗", "emoji:🚌", "emoji:🚗", "emoji:🚗"],
+          "next": true,
+          "pictures": {
+            "bus": "emoji:🚌",
+            "car": "emoji:🚗",
+            "bike": "emoji:🚲"
+          },
+          "labels": {
+            "bus": "Bus",
+            "car": "Auto",
+            "bike": "Fahrrad"
+          },
+          "hint": "Sag es laut: Auto, Auto, Bus, Auto, Auto …",
+          "praise": "Ja! Jetzt kommt: Bus."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["butterfly", "fish", "frog"],
+          "answer": "butterfly",
+          "show": ["emoji:🐸", "emoji:🐟", "emoji:🦋", "emoji:🐸", "emoji:🐟"],
+          "next": true,
+          "pictures": {
+            "butterfly": "emoji:🦋",
+            "frog": "emoji:🐸",
+            "fish": "emoji:🐟"
+          },
+          "labels": {
+            "butterfly": "Schmetterling",
+            "frog": "Frosch",
+            "fish": "Fisch"
+          },
+          "hint": "Sag es laut: Frosch, Fisch, Schmetterling, Frosch, Fisch …",
+          "praise": "Ja! Jetzt kommt: Schmetterling."
+        },
+        {
+          "prompt": "Was kommt als Nächstes?",
+          "options": ["square", "circle", "triangle"],
+          "answer": "triangle",
+          "show": ["shape:circle:#E5484D", "shape:square:#2F6FED", "shape:triangle:#FFC53D", "shape:circle:#E5484D", "shape:square:#2F6FED"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#FFC53D",
+            "circle": "shape:circle:#E5484D",
+            "square": "shape:square:#2F6FED"
+          },
+          "labels": {
+            "triangle": "Dreieck",
+            "circle": "Kreis",
+            "square": "Quadrat"
+          },
+          "hint": "Sag es laut: Kreis, Quadrat, Dreieck, Kreis, Quadrat …",
+          "praise": "Ja! Jetzt kommt: Dreieck."
         }
       ]
     }

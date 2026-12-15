@@ -38,18 +38,10 @@ enum AppLanguage {
 
   static AppLanguage fromTag(String tag) => values.firstWhere((l) => l.tag == tag, orElse: () => enUS);
 
-  /// Best match for the device locale on first launch.
-  static AppLanguage fromDevice(Locale device) {
-    for (final l in values) {
-      if (l.locale.languageCode == device.languageCode && l.locale.countryCode == device.countryCode) return l;
-    }
-    return switch (device.languageCode) {
-      'de' => deDE,
-      'ur' => urPK,
-      'en' when device.countryCode == 'GB' => enGB,
-      _ => enUS,
-    };
-  }
+  /// The language a new install starts in. English comes first on every
+  /// device (British English on a UK device); a grown-up picks German or Urdu
+  /// during setup, or later in Parent settings.
+  static AppLanguage fromDevice(Locale device) => device.countryCode == 'GB' ? enGB : enUS;
 }
 
 class ChildProfile extends Equatable {
@@ -71,15 +63,14 @@ class ChildProfile extends Equatable {
   final AppLanguage language;
   final DateTime createdAt;
 
-  ChildProfile copyWith({String? nickname, AgeBand? ageBand, AppLanguage? language, String? remoteId}) =>
-      ChildProfile(
-        id: id,
-        nickname: nickname ?? this.nickname,
-        ageBand: ageBand ?? this.ageBand,
-        language: language ?? this.language,
-        createdAt: createdAt,
-        remoteId: remoteId ?? this.remoteId,
-      );
+  ChildProfile copyWith({String? nickname, AgeBand? ageBand, AppLanguage? language, String? remoteId}) => ChildProfile(
+    id: id,
+    nickname: nickname ?? this.nickname,
+    ageBand: ageBand ?? this.ageBand,
+    language: language ?? this.language,
+    createdAt: createdAt,
+    remoteId: remoteId ?? this.remoteId,
+  );
 
   @override
   List<Object?> get props => [id, nickname, ageBand, language, createdAt, remoteId];

@@ -67,7 +67,10 @@ GoRouter buildRouter(AppSessionCubit session) {
         path: Routes.parent,
         builder: (_, _) => const ParentDashboardPage(),
         routes: [
-          GoRoute(path: 'settings', builder: (_, _) => const ParentSettingsPage()),
+          GoRoute(
+            path: 'settings',
+            builder: (_, state) => ParentSettingsPage(backToMap: state.uri.queryParameters['back'] == 'map'),
+          ),
           GoRoute(path: 'privacy', builder: (_, _) => const PrivacyPage()),
           GoRoute(path: 'sign-in', builder: (_, _) => const ParentSignInPage()),
           GoRoute(
