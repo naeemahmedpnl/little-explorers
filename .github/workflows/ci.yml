@@ -62,9 +62,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pinned: "latest" asks the GitHub API and fails when it is rate limited.
+      # Raise it on purpose when a newer CLI is needed.
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.6.0
 
       # Runs the real Supabase stack so migrations are applied against the
       # actual `auth` schema that the RLS policies and triggers depend on.
