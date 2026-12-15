@@ -30,6 +30,16 @@ class WordTrainPage extends StatefulWidget {
   /// Pass a seeded one in tests so a round repeats.
   final math.Random? random;
 
+  /// Every line the game can say, for recorded audio (see `tool/voice`).
+  static List<String> spokenLines(AppLocalizations l10n, Locale locale) {
+    final words = WordDeck.wordsFor(locale.languageCode);
+    return [
+      for (final w in words) ...[l10n.wordTrainPrompt(w.spoken), l10n.wordTrainCheer(w.spoken), w.spoken],
+      ...{for (final w in words) ...w.letters},
+      l10n.wordTrainWrong,
+    ];
+  }
+
   static const activityId = 'game.word_train';
   static const worldId = 'games';
   static const skill = 'spelling';

@@ -31,6 +31,18 @@ class SwipeSortPage extends StatefulWidget {
   /// Pass a seeded one in tests so a round repeats.
   final math.Random? random;
 
+  /// Every line the game can say, for recorded audio (see `tool/voice`).
+  static List<String> spokenLines(AppLocalizations l10n, Locale locale) => [
+    for (final q in SwipeQuestion.values) ...[
+      _SwipeSortPageState._question(l10n, PictureCard(q, '', yes: true)),
+      _SwipeSortPageState._fact(l10n, locale, PictureCard(q, '', yes: true)),
+      _SwipeSortPageState._fact(l10n, locale, PictureCard(q, '', yes: false)),
+    ],
+    _SwipeSortPageState._question(l10n, const SumCard(1, 1, 2)),
+    for (var a = 0; a <= 5; a++)
+      for (var b = 1; b <= 5; b++) _SwipeSortPageState._fact(l10n, locale, SumCard(a, b, a + b)),
+  ];
+
   static const activityId = 'game.swipe_sort';
   static const worldId = 'games';
   static const skill = 'categories';
@@ -94,7 +106,7 @@ class _SwipeSortPageState extends State<SwipeSortPage> with SingleTickerProvider
 
   // ── Words ─────────────────────────────────────────────────────────────
 
-  String _question(AppLocalizations l10n, SwipeCard card) => switch (card) {
+  static String _question(AppLocalizations l10n, SwipeCard card) => switch (card) {
     SumCard() => l10n.swipeQSum,
     PictureCard(question: SwipeQuestion.fruit) => l10n.swipeQFruit,
     PictureCard(question: SwipeQuestion.animal) => l10n.swipeQAnimal,
@@ -103,7 +115,7 @@ class _SwipeSortPageState extends State<SwipeSortPage> with SingleTickerProvider
   };
 
   /// What is true about the card, said after every answer.
-  String _fact(AppLocalizations l10n, Locale locale, SwipeCard card) => switch (card) {
+  static String _fact(AppLocalizations l10n, Locale locale, SwipeCard card) => switch (card) {
     SumCard(:final a, :final b, :final sum) => _sumText(locale, a, b, sum),
     PictureCard(question: SwipeQuestion.fruit, :final yes) => yes ? l10n.swipeFactFruit : l10n.swipeFactNotFruit,
     PictureCard(question: SwipeQuestion.animal, :final yes) => yes ? l10n.swipeFactAnimal : l10n.swipeFactNotAnimal,
