@@ -189,5 +189,14 @@
   "feedPipHint": "کھانا پپ تک لے جاؤ یا اس پر ٹیپ کرو",
   "feedPipProgress": "{total} میں سے {done} کھائے",
   "feedPipPlate": "پلیٹ میں {count} میں سے {fed}",
-  "feedPipDoneBody": "پپ نے {count} چیزیں کھائیں"
+  "feedPipDoneBody": "پپ نے {count} چیزیں کھائیں",
+  "gameWordTrain": "لفظوں کی ریل",
+  "wordTrainPrompt": "{word} بناؤ!",
+  "wordTrainHint": "حرف ریل تک لے جاؤ یا اس پر ٹیپ کرو",
+  "wordTrainWrong": "کوئی اور حرف آزماؤ!",
+  "wordTrainCheer": "{word}! چھک چھک!",
+  "wordTrainLetter": "حرف {letter}",
+  "wordTrainLoaded": "ریل میں {total} میں سے {done} حرف",
+  "wordTrainProgress": "{total} میں سے {done} لفظ",
+  "wordTrainDoneBody": "تم نے {count} لفظ بنائے"
 }
