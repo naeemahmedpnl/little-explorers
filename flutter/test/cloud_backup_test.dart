@@ -209,8 +209,10 @@ void main() {
       DatabaseConnection(
         NativeDatabase.memory(
           setup: (raw) {
-            raw.execute('CREATE TABLE child_profiles (id TEXT NOT NULL PRIMARY KEY, nickname TEXT, '
-                'age_band TEXT NOT NULL, locale_tag TEXT NOT NULL, created_at TEXT NOT NULL)');
+            raw.execute(
+              'CREATE TABLE child_profiles (id TEXT NOT NULL PRIMARY KEY, nickname TEXT, '
+              'age_band TEXT NOT NULL, locale_tag TEXT NOT NULL, created_at TEXT NOT NULL)',
+            );
             raw.execute("INSERT INTO child_profiles VALUES ('p1', 'Nova', '6-7', 'de-DE', '2026-01-01T00:00:00.000Z')");
             raw.execute('PRAGMA user_version = 1');
           },
