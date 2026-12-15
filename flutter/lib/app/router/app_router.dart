@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/games/bubble_pop/bubble_pop_page.dart';
 import '../../features/learning/data/content_repository.dart';
 import '../../features/learning/domain/learning_rules.dart';
 import '../../features/learning/presentation/activity_page.dart';
@@ -63,6 +64,7 @@ GoRouter buildRouter(AppSessionCubit session) {
         builder: (_, state) => CompletionPage(result: state.extra! as ActivityResult),
       ),
       GoRoute(path: Routes.rewards, builder: (_, _) => const RewardsPage()),
+      GoRoute(path: Routes.bubblePop, builder: (_, _) => const BubblePopPage()),
       GoRoute(
         path: Routes.parent,
         builder: (_, _) => const ParentDashboardPage(),

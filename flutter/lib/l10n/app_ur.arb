@@ -146,5 +146,12 @@
   "backupUnavailable": "اس ورژن میں کلاؤڈ بیک اپ ابھی دستیاب نہیں۔",
   "cloudNetworkError": "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ دیکھیں اور دوبارہ کوشش کریں۔",
   "cloudRejectedError": "سرور پر کوئی مسئلہ ہوا۔ دوبارہ کوشش کریں۔",
-  "deleteCloudNote": "آپ کا کلاؤڈ بیک اپ بھی حذف ہو جائے گا۔"
+  "deleteCloudNote": "آپ کا کلاؤڈ بیک اپ بھی حذف ہو جائے گا۔",
+  "gameBubblePop": "بلبلے پھوڑو",
+  "bubblePopPrompt": "{letter} والے بلبلے پھوڑو!",
+  "bubbleLabel": "بلبلہ {letter}",
+  "bubblePopProgress": "{total} میں سے {found} مل گئے",
+  "bubblePopNextLetter": "شاباش! اگلا حرف",
+  "bubblePopDoneTitle": "شاباش، ختم!",
+  "bubblePopDoneBody": "تم نے {count} بلبلے پھوڑے"
 }
