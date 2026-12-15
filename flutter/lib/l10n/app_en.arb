@@ -484,5 +484,77 @@
         "type": "String"
       }
     }
+  },
+  "gameWordTrain": "Word Train",
+  "@gameWordTrain": {
+    "description": "Name of the spelling game on the map."
+  },
+  "wordTrainPrompt": "Spell {word}!",
+  "@wordTrainPrompt": {
+    "description": "The ask: load the letters of this word onto the train.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordTrainHint": "Drag a letter to the train, or tap it",
+  "@wordTrainHint": {
+    "description": "Help under the letter tray."
+  },
+  "wordTrainWrong": "Try another letter!",
+  "@wordTrainWrong": {
+    "description": "Said when a wrong letter is chosen."
+  },
+  "wordTrainCheer": "{word}! Choo choo!",
+  "@wordTrainCheer": {
+    "description": "Said when a word is finished and the train leaves.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordTrainLetter": "Letter {letter}",
+  "@wordTrainLetter": {
+    "description": "Screen reader label of a letter tile or wagon.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "wordTrainLoaded": "{done} of {total} letters on the train",
+  "@wordTrainLoaded": {
+    "description": "Screen reader label of the train.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wordTrainProgress": "{done} of {total} words",
+  "@wordTrainProgress": {
+    "description": "Screen reader label of the progress bar.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "wordTrainDoneBody": "You spelled {count} words",
+  "@wordTrainDoneBody": {
+    "description": "Line under the title on the done screen.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }

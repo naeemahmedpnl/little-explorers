@@ -19,6 +19,7 @@ abstract final class Routes {
   static const bubblePop = '/games/bubble-pop';
   static const swipeSort = '/games/swipe-sort';
   static const feedPip = '/games/feed-pip';
+  static const wordTrain = '/games/word-train';
 
   static String world(String id) => '/world/$id'; // 08 · 17
   static String activity(String id) => '/activity/$id'; // 05 · 09–12
