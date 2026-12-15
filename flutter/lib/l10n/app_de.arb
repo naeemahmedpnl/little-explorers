@@ -175,5 +175,19 @@
   "swipeOops": "Hoppla!",
   "swipeCardLabel": "Karte: {picture}",
   "swipeProgress": "{done} von {total} Karten",
-  "swipeDoneBody": "{right} von {total} richtig"
+  "swipeDoneBody": "{right} von {total} richtig",
+  "gameFeedPip": "Füttere Pip",
+  "feedPipPrompt": "Gib Pip {count} {food}!",
+  "feedApple": "{count, plural, =1{Apfel} other{Äpfel}}",
+  "feedBanana": "{count, plural, =1{Banane} other{Bananen}}",
+  "feedStrawberry": "{count, plural, =1{Erdbeere} other{Erdbeeren}}",
+  "feedCarrot": "{count, plural, =1{Karotte} other{Karotten}}",
+  "feedCookie": "{count, plural, =1{Keks} other{Kekse}}",
+  "feedPipHungry": "Ich habe Hunger!",
+  "feedPipYum": "Lecker!",
+  "feedPipWrong": "Das nicht!",
+  "feedPipHint": "Zieh das Essen zu Pip oder tippe es an",
+  "feedPipProgress": "{done} von {total} gegessen",
+  "feedPipPlate": "{fed} von {count} auf dem Teller",
+  "feedPipDoneBody": "Pip hat {count} Happen gegessen"
 }

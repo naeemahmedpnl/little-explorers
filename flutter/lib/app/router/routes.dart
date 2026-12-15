@@ -18,6 +18,7 @@ abstract final class Routes {
   /// Mini-games, outside the worlds.
   static const bubblePop = '/games/bubble-pop';
   static const swipeSort = '/games/swipe-sort';
+  static const feedPip = '/games/feed-pip';
 
   static String world(String id) => '/world/$id'; // 08 · 17
   static String activity(String id) => '/activity/$id'; // 05 · 09–12
