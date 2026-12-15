@@ -19,12 +19,24 @@ sql_paths = ["./seed.sql"]
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-# Parents sign in with email magic links; children never have accounts.
+# Parents sign in with a one-time email code; children never have accounts.
 enable_signup = true
 
 [auth.email]
 enable_signup = true
 enable_confirmations = true
+otp_length = 6
+otp_expiry = 3600
+
+# The app asks for the code, so the emails show {{ .Token }} instead of a link.
+# New parents get the "confirmation" email, returning parents the "magic_link" one.
+[auth.email.template.confirmation]
+subject = "Your Little Explorers sign-in code"
+content_path = "./supabase/templates/sign_in_code.html"
+
+[auth.email.template.magic_link]
+subject = "Your Little Explorers sign-in code"
+content_path = "./supabase/templates/sign_in_code.html"
 
 [functions.process-deletions]
 verify_jwt = false  # protected by the x-cron-secret header instead

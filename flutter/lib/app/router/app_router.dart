@@ -16,6 +16,7 @@ import '../../features/offline/offline_cubit.dart';
 import '../../features/offline/offline_page.dart';
 import '../../features/onboarding/onboarding_pages.dart';
 import '../../features/parent_area/parent_pages.dart';
+import '../../features/parent_area/sign_in_page.dart';
 import '../../features/parent_gate/parent_gate_page.dart';
 import '../session/app_session_cubit.dart';
 import 'routes.dart';
@@ -66,8 +67,12 @@ GoRouter buildRouter(AppSessionCubit session) {
         path: Routes.parent,
         builder: (_, _) => const ParentDashboardPage(),
         routes: [
-          GoRoute(path: 'settings', builder: (_, _) => const ParentSettingsPage()),
+          GoRoute(
+            path: 'settings',
+            builder: (_, state) => ParentSettingsPage(backToMap: state.uri.queryParameters['back'] == 'map'),
+          ),
           GoRoute(path: 'privacy', builder: (_, _) => const PrivacyPage()),
+          GoRoute(path: 'sign-in', builder: (_, _) => const ParentSignInPage()),
           GoRoute(
             path: 'offline',
             builder: (context, _) => BlocProvider(

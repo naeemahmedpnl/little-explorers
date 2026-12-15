@@ -11,6 +11,8 @@ import '../features/learning/data/progress_repository.dart';
 import '../features/offline/content_packs.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/domain/profile.dart';
+import '../features/sync/cloud_backup.dart';
+import '../features/sync/parent_account.dart';
 import '../features/sync/sync_repository.dart';
 import '../l10n/l10n.dart';
 import 'router/app_router.dart';
@@ -27,6 +29,7 @@ class AppDependencies {
     this.packCatalog = const EmptyPackCatalog(),
     this.packDownloader,
     this.audio = const SilentAudioService(),
+    this.account = const DisabledParentAccount(),
     this.useGoogleFonts = true,
   });
 
@@ -38,6 +41,7 @@ class AppDependencies {
   final PackCatalog packCatalog;
   final PackDownloader? packDownloader;
   final AudioService audio;
+  final ParentAccount account;
   final bool useGoogleFonts;
 }
 
@@ -54,6 +58,18 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
   late final AppSessionCubit _session = AppSessionCubit(widget.deps.profiles)..start();
   late final OverviewCubit _overview = OverviewCubit(content: widget.deps.content, progress: widget.deps.progress);
   late final GoRouter _router = buildRouter(_session);
+  late final CloudBackupService _backup = CloudBackupService(
+    account: widget.deps.account,
+    sync: widget.deps.sync,
+    profiles: widget.deps.profiles,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // Catch up on anything finished while offline. Never blocks or throws.
+    _backup.syncNow();
+  }
 
   @override
   void dispose() {
@@ -72,6 +88,7 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
         RepositoryProvider.value(value: deps.progress),
         RepositoryProvider.value(value: deps.sync),
         RepositoryProvider.value(value: deps.audio),
+        RepositoryProvider.value(value: _backup),
         RepositoryProvider.value(value: deps.packStore),
         RepositoryProvider.value(value: deps.packCatalog),
         RepositoryProvider(create: (_) => deps.packDownloader ?? PackDownloader()),
@@ -87,7 +104,10 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
           listener: (context, state) => _overview.load(state.profile!.language.tag),
           buildWhen: (a, b) => a.profile?.language != b.profile?.language || a.settings != b.settings,
           builder: (context, state) {
-            final locale = state.profile?.language.locale;
+            // Before setup the app speaks English; afterwards, the child's language.
+            final locale =
+                state.profile?.language.locale ??
+                AppLanguage.fromDevice(WidgetsBinding.instance.platformDispatcher.locale).locale;
             return MaterialApp.router(
               onGenerateTitle: (context) => context.l10n.appTitle,
               debugShowCheckedModeBanner: false,
@@ -101,7 +121,7 @@ class _LittleExplorersAppState extends State<LittleExplorersApp> {
                 GlobalCupertinoLocalizations.delegate,
               ],
               theme: AppTheme.build(
-                locale ?? AppLanguage.fromDevice(WidgetsBinding.instance.platformDispatcher.locale).locale,
+                locale,
                 useGoogleFonts: deps.useGoogleFonts,
               ),
               builder: (context, child) {

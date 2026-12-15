@@ -12,6 +12,9 @@ class ChildProfiles extends Table {
   TextColumn get localeTag => text()();
   DateTimeColumn get createdAt => dateTime()();
 
+  /// The profile's id on the backend, set once a parent turns on cloud backup.
+  TextColumn get remoteId => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -58,13 +61,16 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
       await into(parentSettings).insert(ParentSettingsCompanion.insert());
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.addColumn(childProfiles, childProfiles.remoteId);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

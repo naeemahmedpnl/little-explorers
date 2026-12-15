@@ -10,25 +10,19 @@
           "id": "letter_explorer",
           "title": "Letter Explorer",
           "subtitle": "Find and match letters",
-          "activities": [
-            "alphabet_letters_001"
-          ]
+          "activities": ["alphabet_letters_001", "alphabet_letters_002", "alphabet_letters_003", "alphabet_letters_004", "alphabet_letters_005"]
         },
         {
           "id": "phonics_garden",
           "title": "Phonics Garden",
           "subtitle": "Hear the sound each letter makes",
-          "activities": [
-            "phonics_sounds_001"
-          ]
+          "activities": ["phonics_sounds_001", "phonics_sounds_002", "phonics_sounds_003", "phonics_sounds_004", "phonics_sounds_005"]
         },
         {
           "id": "trace_write",
           "title": "Trace & Write",
           "subtitle": "Draw letters with your finger",
-          "activities": [
-            "trace_letters_001"
-          ]
+          "activities": ["trace_letters_001", "trace_letters_002", "trace_letters_003", "trace_letters_004", "trace_letters_005"]
         }
       ]
     },
@@ -40,37 +34,75 @@
           "id": "counting_market",
           "title": "Counting Market",
           "subtitle": "Count fruit at the market",
-          "activities": [
-            "number_counting_001"
-          ]
+          "activities": ["number_counting_001", "number_counting_002", "number_counting_003", "number_counting_004"]
+        },
+        {
+          "id": "number_hunt",
+          "title": "Number Hunt",
+          "subtitle": "Find the numbers 1 to 20",
+          "activities": ["number_find_001", "number_find_002"]
         },
         {
           "id": "addition_adventure",
           "title": "Addition Adventure",
           "subtitle": "Join groups together",
-          "activities": [
-            "number_addition_001"
-          ]
+          "activities": ["number_addition_001", "number_addition_002", "number_addition_003"]
         },
         {
           "id": "subtraction_island",
           "title": "Subtraction Island",
           "subtitle": "Take some away",
-          "activities": [
-            "number_subtract_001"
-          ]
+          "activities": ["number_subtract_001", "number_subtract_002", "number_subtract_003"]
         }
       ]
     },
     {
       "id": "discovery_galaxy",
-      "published": false,
-      "modules": []
+      "published": true,
+      "modules": [
+        {
+          "id": "animal_friends",
+          "title": "Animal Friends",
+          "subtitle": "Sounds and homes",
+          "activities": ["animals_001", "animals_002"]
+        },
+        {
+          "id": "weather_watch",
+          "title": "Weather Watch",
+          "subtitle": "Sun, rain and snow",
+          "activities": ["weather_001", "weather_002"]
+        },
+        {
+          "id": "my_body",
+          "title": "My Body",
+          "subtitle": "Senses and healthy habits",
+          "activities": ["body_001", "body_002"]
+        }
+      ]
     },
     {
       "id": "creativity_island",
-      "published": false,
-      "modules": []
+      "published": true,
+      "modules": [
+        {
+          "id": "colour_splash",
+          "title": "Color Splash",
+          "subtitle": "Find and mix colors",
+          "activities": ["colors_001", "colors_002", "colors_003"]
+        },
+        {
+          "id": "shape_factory",
+          "title": "Shape Factory",
+          "subtitle": "Find shapes all around",
+          "activities": ["shapes_001", "shapes_002"]
+        },
+        {
+          "id": "pattern_path",
+          "title": "Pattern Path",
+          "subtitle": "What comes next?",
+          "activities": ["patterns_001", "patterns_002"]
+        }
+      ]
     }
   ],
   "activities": [
@@ -81,277 +113,233 @@
       "skill": "letter_recognition",
       "type": "choose_symbol",
       "difficulty": 1,
-      "title": "Letter Explorer",
+      "title": "Letters A–E",
       "questions": [
         {
-          "prompt": "Find the letter B",
-          "options": [
-            "D",
-            "B",
-            "P",
-            "R"
-          ],
-          "answer": "B",
-          "hint": "B has a tall line and two round bumps.",
-          "praise": "B says “buh” — like ball!"
-        },
-        {
           "prompt": "Find the letter A",
-          "options": [
-            "H",
-            "A",
-            "V",
-            "N"
-          ],
+          "options": ["V", "A", "N", "H"],
           "answer": "A",
           "hint": "A looks like a pointy tent.",
           "praise": "A says “a” — like apple!"
         },
         {
+          "prompt": "Find the letter B",
+          "options": ["P", "R", "B", "D"],
+          "answer": "B",
+          "hint": "B has a tall line and two round bumps.",
+          "praise": "B says “buh” — like ball!"
+        },
+        {
+          "prompt": "Find the letter C",
+          "options": ["C", "O", "U", "G"],
+          "answer": "C",
+          "hint": "C is round, with an open mouth.",
+          "praise": "C says “kuh” — like cake!"
+        },
+        {
+          "prompt": "Find the letter D",
+          "options": ["B", "D", "O", "P"],
+          "answer": "D",
+          "hint": "D has a straight back and one big round tummy.",
+          "praise": "D says “duh” — like dog!"
+        },
+        {
+          "prompt": "Find the letter E",
+          "options": ["E", "F", "L", "B"],
+          "answer": "E",
+          "hint": "E has a tall line and three arms.",
+          "praise": "E says “eh” — like egg!"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_letters_002",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "Letters F–J",
+      "questions": [
+        {
+          "prompt": "Find the letter F",
+          "options": ["E", "T", "F", "P"],
+          "answer": "F",
+          "hint": "F has a tall line and two arms at the top.",
+          "praise": "F says “fff” — like fish!"
+        },
+        {
+          "prompt": "Find the letter G",
+          "options": ["O", "Q", "C", "G"],
+          "answer": "G",
+          "hint": "G is like a C with a little shelf.",
+          "praise": "G says “guh” — like goat!"
+        },
+        {
+          "prompt": "Find the letter H",
+          "options": ["A", "N", "K", "H"],
+          "answer": "H",
+          "hint": "H has two tall lines and a bridge in the middle.",
+          "praise": "H says “hhh” — like hat!"
+        },
+        {
+          "prompt": "Find the letter I",
+          "options": ["T", "J", "L", "I"],
+          "answer": "I",
+          "hint": "I is one tall line with a hat and shoes.",
+          "praise": "I says “ih” — like igloo!"
+        },
+        {
+          "prompt": "Find the letter J",
+          "options": ["J", "I", "L", "U"],
+          "answer": "J",
+          "hint": "J has a hook at the bottom.",
+          "praise": "J says “juh” — like jam!"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_letters_003",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 2,
+      "title": "Letters K–O",
+      "questions": [
+        {
+          "prompt": "Find the letter K",
+          "options": ["R", "K", "X", "H"],
+          "answer": "K",
+          "hint": "K has a tall line and two arms kicking out.",
+          "praise": "K says “kuh” — like kite!"
+        },
+        {
+          "prompt": "Find the letter L",
+          "options": ["L", "J", "T", "I"],
+          "answer": "L",
+          "hint": "L has a tall line and a foot at the bottom.",
+          "praise": "L says “lll” — like lion!"
+        },
+        {
           "prompt": "Find the letter M",
-          "options": [
-            "W",
-            "N",
-            "M",
-            "H"
-          ],
+          "options": ["H", "N", "M", "W"],
           "answer": "M",
           "hint": "M has two pointy hills on top.",
           "praise": "M says “mmm” — like moon!"
         },
         {
+          "prompt": "Find the letter N",
+          "options": ["Z", "N", "M", "H"],
+          "answer": "N",
+          "hint": "N has two tall lines and a slide between them.",
+          "praise": "N says “nnn” — like nest!"
+        },
+        {
+          "prompt": "Find the letter O",
+          "options": ["C", "D", "Q", "O"],
+          "answer": "O",
+          "hint": "O is a big round circle.",
+          "praise": "O says “o” — like octopus!"
+        }
+      ]
+    },
+    {
+      "id": "alphabet_letters_004",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
+      "difficulty": 2,
+      "title": "Letters P–T",
+      "questions": [
+        {
+          "prompt": "Find the letter P",
+          "options": ["D", "B", "P", "R"],
+          "answer": "P",
+          "hint": "P has a tall line and one bump at the top.",
+          "praise": "P says “puh” — like pig!"
+        },
+        {
+          "prompt": "Find the letter Q",
+          "options": ["G", "C", "O", "Q"],
+          "answer": "Q",
+          "hint": "Q is like an O with a little tail.",
+          "praise": "Q says “kwuh” — like queen!"
+        },
+        {
+          "prompt": "Find the letter R",
+          "options": ["P", "K", "B", "R"],
+          "answer": "R",
+          "hint": "R is like a P with a leg kicking out.",
+          "praise": "R says “rrr” — like rabbit!"
+        },
+        {
           "prompt": "Find the letter S",
-          "options": [
-            "C",
-            "Z",
-            "G",
-            "S"
-          ],
+          "options": ["S", "C", "G", "Z"],
           "answer": "S",
           "hint": "S curves like a snake.",
           "praise": "S says “sss” — like sun!"
         },
         {
-          "prompt": "Find the letter D",
-          "options": [
-            "B",
-            "P",
-            "O",
-            "D"
-          ],
-          "answer": "D",
-          "hint": "D has a straight back and one big round tummy.",
-          "praise": "D says “duh” — like dog!"
+          "prompt": "Find the letter T",
+          "options": ["L", "I", "T", "F"],
+          "answer": "T",
+          "hint": "T has a tall line with a long hat on top.",
+          "praise": "T says “tuh” — like tiger!"
         }
       ]
     },
     {
-      "id": "number_counting_001",
-      "world": "number_city",
-      "module": "counting_market",
-      "skill": "counting",
-      "type": "count_objects",
-      "difficulty": 1,
-      "title": "Counting Market",
-      "questions": [
-        {
-          "prompt": "How many apples?",
-          "object": "apple",
-          "count": 5,
-          "options": [
-            4,
-            5,
-            6
-          ],
-          "answer": 5,
-          "hint": "Tap each one as you count — the last number is your answer.",
-          "praise": "Yes — 5! Super counting!"
-        },
-        {
-          "prompt": "How many cars?",
-          "object": "car",
-          "count": 3,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Tap each one as you count — the last number is your answer.",
-          "praise": "Yes — 3! Super counting!"
-        },
-        {
-          "prompt": "How many stars?",
-          "object": "star",
-          "count": 6,
-          "options": [
-            5,
-            6,
-            7
-          ],
-          "answer": 6,
-          "hint": "Tap each one as you count — the last number is your answer.",
-          "praise": "Yes — 6! Super counting!"
-        },
-        {
-          "prompt": "How many balls?",
-          "object": "ball",
-          "count": 4,
-          "options": [
-            3,
-            4,
-            5
-          ],
-          "answer": 4,
-          "hint": "Tap each one as you count — the last number is your answer.",
-          "praise": "Yes — 4! Super counting!"
-        },
-        {
-          "prompt": "How many birds?",
-          "object": "bird",
-          "count": 2,
-          "options": [
-            1,
-            2,
-            3
-          ],
-          "answer": 2,
-          "hint": "Tap each one as you count — the last number is your answer.",
-          "praise": "Yes — 2! Super counting!"
-        }
-      ]
-    },
-    {
-      "id": "number_addition_001",
-      "world": "number_city",
-      "module": "addition_adventure",
-      "skill": "addition",
-      "type": "add_objects",
+      "id": "alphabet_letters_005",
+      "world": "alphabet_forest",
+      "module": "letter_explorer",
+      "skill": "letter_recognition",
+      "type": "choose_symbol",
       "difficulty": 2,
-      "title": "Addition Adventure",
+      "title": "Letters U–Z",
       "questions": [
         {
-          "prompt": "How many cars in all?",
-          "object": "car",
-          "a": 2,
-          "b": 3,
-          "options": [
-            4,
-            5,
-            6
-          ],
-          "answer": 5,
-          "hint": "Count all of them together. Start at 2, then count on.",
-          "praise": "2 + 3 = 5. Great adding!"
+          "prompt": "Find the letter U",
+          "options": ["U", "V", "J", "O"],
+          "answer": "U",
+          "hint": "U is shaped like a cup.",
+          "praise": "U says “uh” — like umbrella!"
         },
         {
-          "prompt": "How many apples in all?",
-          "object": "apple",
-          "a": 1,
-          "b": 2,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Count all of them together. Start at 1, then count on.",
-          "praise": "1 + 2 = 3. Great adding!"
+          "prompt": "Find the letter V",
+          "options": ["W", "V", "Y", "U"],
+          "answer": "V",
+          "hint": "V is pointy at the bottom, like an ice-cream cone.",
+          "praise": "V says “vvv” — like van!"
         },
         {
-          "prompt": "How many stars in all?",
-          "object": "star",
-          "a": 3,
-          "b": 3,
-          "options": [
-            5,
-            6,
-            7
-          ],
-          "answer": 6,
-          "hint": "Count all of them together. Start at 3, then count on.",
-          "praise": "3 + 3 = 6. Great adding!"
+          "prompt": "Find the letter W",
+          "options": ["M", "V", "N", "W"],
+          "answer": "W",
+          "hint": "W has two pointy valleys at the bottom.",
+          "praise": "W says “wuh” — like whale!"
         },
         {
-          "prompt": "How many balls in all?",
-          "object": "ball",
-          "a": 4,
-          "b": 1,
-          "options": [
-            4,
-            5,
-            6
-          ],
-          "answer": 5,
-          "hint": "Count all of them together. Start at 4, then count on.",
-          "praise": "4 + 1 = 5. Great adding!"
-        }
-      ]
-    },
-    {
-      "id": "number_subtract_001",
-      "world": "number_city",
-      "module": "subtraction_island",
-      "skill": "subtraction",
-      "type": "subtract_objects",
-      "difficulty": 2,
-      "title": "Subtraction Island",
-      "questions": [
-        {
-          "prompt": "How many birds are left?",
-          "object": "bird",
-          "a": 5,
-          "b": 2,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Count only the ones that stayed.",
-          "praise": "5 − 2 = 3. Well done!"
+          "prompt": "Find the letter X",
+          "options": ["Z", "K", "Y", "X"],
+          "answer": "X",
+          "hint": "X is two lines that cross.",
+          "praise": "X says “ks” — like fox!"
         },
         {
-          "prompt": "How many apples are left?",
-          "object": "apple",
-          "a": 4,
-          "b": 1,
-          "options": [
-            2,
-            3,
-            4
-          ],
-          "answer": 3,
-          "hint": "Count only the ones that stayed.",
-          "praise": "4 − 1 = 3. Well done!"
+          "prompt": "Find the letter Y",
+          "options": ["X", "V", "T", "Y"],
+          "answer": "Y",
+          "hint": "Y has two arms up high and one leg.",
+          "praise": "Y says “yuh” — like yo-yo!"
         },
         {
-          "prompt": "How many stars are left?",
-          "object": "star",
-          "a": 6,
-          "b": 2,
-          "options": [
-            3,
-            4,
-            5
-          ],
-          "answer": 4,
-          "hint": "Count only the ones that stayed.",
-          "praise": "6 − 2 = 4. Well done!"
-        },
-        {
-          "prompt": "How many balls are left?",
-          "object": "ball",
-          "a": 3,
-          "b": 1,
-          "options": [
-            1,
-            2,
-            3
-          ],
-          "answer": 2,
-          "hint": "Count only the ones that stayed.",
-          "praise": "3 − 1 = 2. Well done!"
+          "prompt": "Find the letter Z",
+          "options": ["S", "N", "Z", "X"],
+          "answer": "Z",
+          "hint": "Z zigs and zags.",
+          "praise": "Z says “zzz” — like zebra!"
         }
       ]
     },
@@ -362,92 +350,285 @@
       "skill": "phonics",
       "type": "phonics_picture",
       "difficulty": 1,
-      "title": "Phonics Garden",
+      "title": "Sounds a, b, c, d",
       "questions": [
+        {
+          "prompt": "Which one starts with “a”?",
+          "sound": "a",
+          "options": ["plane", "chair", "apple"],
+          "answer": "apple",
+          "labels": {
+            "plane": "plane",
+            "chair": "chair",
+            "apple": "apple"
+          },
+          "hint": "Say each picture out loud. Listen for “a” at the start.",
+          "praise": "apple starts with “a”!"
+        },
         {
           "prompt": "Which one starts with “b”?",
           "sound": "b",
-          "options": [
-            "sun",
-            "ball",
-            "apple"
-          ],
+          "options": ["ball", "cloud", "pizza"],
           "answer": "ball",
           "labels": {
-            "sun": "sun",
             "ball": "ball",
-            "apple": "apple"
+            "cloud": "cloud",
+            "pizza": "pizza"
           },
           "hint": "Say each picture out loud. Listen for “b” at the start.",
           "praise": "ball starts with “b”!"
         },
         {
+          "prompt": "Which one starts with “c”?",
+          "sound": "c",
+          "options": ["cake", "heart", "ball"],
+          "answer": "cake",
+          "labels": {
+            "cake": "cake",
+            "heart": "heart",
+            "ball": "ball"
+          },
+          "hint": "Say each picture out loud. Listen for “c” at the start.",
+          "praise": "cake starts with “c”!"
+        },
+        {
+          "prompt": "Which one starts with “d”?",
+          "sound": "d",
+          "options": ["book", "door", "tv"],
+          "answer": "door",
+          "labels": {
+            "book": "book",
+            "door": "door",
+            "tv": "TV"
+          },
+          "hint": "Say each picture out loud. Listen for “d” at the start.",
+          "praise": "door starts with “d”!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_002",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 1,
+      "title": "Sounds e, f, g, h",
+      "questions": [
+        {
+          "prompt": "Which one starts with “e”?",
+          "sound": "e",
+          "options": ["star", "egg", "tv"],
+          "answer": "egg",
+          "labels": {
+            "star": "star",
+            "egg": "egg",
+            "tv": "TV"
+          },
+          "hint": "Say each picture out loud. Listen for “e” at the start.",
+          "praise": "egg starts with “e”!"
+        },
+        {
+          "prompt": "Which one starts with “f”?",
+          "sound": "f",
+          "options": ["fire", "watch", "lock"],
+          "answer": "fire",
+          "labels": {
+            "fire": "fire",
+            "watch": "watch",
+            "lock": "lock"
+          },
+          "hint": "Say each picture out loud. Listen for “f” at the start.",
+          "praise": "fire starts with “f”!"
+        },
+        {
+          "prompt": "Which one starts with “g”?",
+          "sound": "g",
+          "options": ["gift", "star", "egg"],
+          "answer": "gift",
+          "labels": {
+            "gift": "gift",
+            "star": "star",
+            "egg": "egg"
+          },
+          "hint": "Say each picture out loud. Listen for “g” at the start.",
+          "praise": "gift starts with “g”!"
+        },
+        {
+          "prompt": "Which one starts with “h”?",
+          "sound": "h",
+          "options": ["house", "cake", "umbrella"],
+          "answer": "house",
+          "labels": {
+            "house": "house",
+            "cake": "cake",
+            "umbrella": "umbrella"
+          },
+          "hint": "Say each picture out loud. Listen for “h” at the start.",
+          "praise": "house starts with “h”!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_003",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 2,
+      "title": "Sounds k, l, m, p",
+      "questions": [
+        {
+          "prompt": "Which one starts with “k”?",
+          "sound": "k",
+          "options": ["key", "rocket", "sun"],
+          "answer": "key",
+          "labels": {
+            "key": "key",
+            "rocket": "rocket",
+            "sun": "sun"
+          },
+          "hint": "Say each picture out loud. Listen for “k” at the start.",
+          "praise": "key starts with “k”!"
+        },
+        {
+          "prompt": "Which one starts with “l”?",
+          "sound": "l",
+          "options": ["chair", "leaf", "egg"],
+          "answer": "leaf",
+          "labels": {
+            "chair": "chair",
+            "leaf": "leaf",
+            "egg": "egg"
+          },
+          "hint": "Say each picture out loud. Listen for “l” at the start.",
+          "praise": "leaf starts with “l”!"
+        },
+        {
+          "prompt": "Which one starts with “m”?",
+          "sound": "m",
+          "options": ["van", "moon", "lock"],
+          "answer": "moon",
+          "labels": {
+            "van": "van",
+            "moon": "moon",
+            "lock": "lock"
+          },
+          "hint": "Say each picture out loud. Listen for “m” at the start.",
+          "praise": "moon starts with “m”!"
+        },
+        {
+          "prompt": "Which one starts with “p”?",
+          "sound": "p",
+          "options": ["pizza", "tree", "hand"],
+          "answer": "pizza",
+          "labels": {
+            "pizza": "pizza",
+            "tree": "tree",
+            "hand": "hand"
+          },
+          "hint": "Say each picture out loud. Listen for “p” at the start.",
+          "praise": "pizza starts with “p”!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_004",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 2,
+      "title": "Sounds r, s, t",
+      "questions": [
+        {
+          "prompt": "Which one starts with “r”?",
+          "sound": "r",
+          "options": ["sun", "ear", "rabbit"],
+          "answer": "rabbit",
+          "labels": {
+            "sun": "sun",
+            "ear": "ear",
+            "rabbit": "rabbit"
+          },
+          "hint": "Say each picture out loud. Listen for “r” at the start.",
+          "praise": "rabbit starts with “r”!"
+        },
+        {
           "prompt": "Which one starts with “s”?",
           "sound": "s",
-          "options": [
-            "moon",
-            "car",
-            "sun"
-          ],
+          "options": ["heart", "plane", "sun"],
           "answer": "sun",
           "labels": {
-            "moon": "moon",
-            "car": "car",
+            "heart": "heart",
+            "plane": "plane",
             "sun": "sun"
           },
           "hint": "Say each picture out loud. Listen for “s” at the start.",
           "praise": "sun starts with “s”!"
         },
         {
-          "prompt": "Which one starts with “m”?",
-          "sound": "m",
-          "options": [
-            "moon",
-            "house",
-            "ball"
-          ],
-          "answer": "moon",
+          "prompt": "Which one starts with “t”?",
+          "sound": "t",
+          "options": ["fire", "rocket", "tree"],
+          "answer": "tree",
           "labels": {
-            "moon": "moon",
-            "house": "house",
-            "ball": "ball"
+            "fire": "fire",
+            "rocket": "rocket",
+            "tree": "tree"
           },
-          "hint": "Say each picture out loud. Listen for “m” at the start.",
-          "praise": "moon starts with “m”!"
+          "hint": "Say each picture out loud. Listen for “t” at the start.",
+          "praise": "tree starts with “t”!"
+        }
+      ]
+    },
+    {
+      "id": "phonics_sounds_005",
+      "world": "alphabet_forest",
+      "module": "phonics_garden",
+      "skill": "phonics",
+      "type": "phonics_picture",
+      "difficulty": 2,
+      "title": "Sounds u, v, w",
+      "questions": [
+        {
+          "prompt": "Which one starts with “u”?",
+          "sound": "u",
+          "options": ["egg", "umbrella", "door"],
+          "answer": "umbrella",
+          "labels": {
+            "egg": "egg",
+            "umbrella": "umbrella",
+            "door": "door"
+          },
+          "hint": "Say each picture out loud. Listen for “u” at the start.",
+          "praise": "umbrella starts with “u”!"
         },
         {
-          "prompt": "Which one starts with “h”?",
-          "sound": "h",
-          "options": [
-            "apple",
-            "house",
-            "star"
-          ],
-          "answer": "house",
+          "prompt": "Which one starts with “v”?",
+          "sound": "v",
+          "options": ["van", "star", "rabbit"],
+          "answer": "van",
           "labels": {
-            "apple": "apple",
-            "house": "house",
-            "star": "star"
+            "van": "van",
+            "star": "star",
+            "rabbit": "rabbit"
           },
-          "hint": "Say each picture out loud. Listen for “h” at the start.",
-          "praise": "house starts with “h”!"
+          "hint": "Say each picture out loud. Listen for “v” at the start.",
+          "praise": "van starts with “v”!"
         },
         {
-          "prompt": "Which one starts with “k”?",
-          "sound": "k",
-          "options": [
-            "bird",
-            "sun",
-            "car"
-          ],
-          "answer": "car",
+          "prompt": "Which one starts with “w”?",
+          "sound": "w",
+          "options": ["train", "bird", "watch"],
+          "answer": "watch",
           "labels": {
+            "train": "train",
             "bird": "bird",
-            "sun": "sun",
-            "car": "car"
+            "watch": "watch"
           },
-          "hint": "Say each picture out loud. Listen for “k” at the start.",
-          "praise": "car starts with “k”!"
+          "hint": "Say each picture out loud. Listen for “w” at the start.",
+          "praise": "watch starts with “w”!"
         }
       ]
     },
@@ -458,101 +639,2580 @@
       "skill": "handwriting",
       "type": "trace_letter",
       "difficulty": 1,
-      "title": "Trace & Write",
+      "title": "Trace A–E",
       "questions": [
         {
           "prompt": "Trace the letter A",
           "letter": "A",
           "strokes": [
-            [
-              [
-                150,
-                40
-              ],
-              [
-                70,
-                260
-              ]
-            ],
-            [
-              [
-                150,
-                40
-              ],
-              [
-                230,
-                260
-              ]
-            ],
-            [
-              [
-                100,
-                175
-              ],
-              [
-                200,
-                175
-              ]
-            ]
+            [[150, 40], [70, 260]],
+            [[150, 40], [230, 260]],
+            [[100, 175], [200, 175]]
           ],
           "hint": "Start at dot 1 and follow the path.",
           "praise": "Beautiful A! You wrote it!"
         },
         {
+          "prompt": "Trace the letter B",
+          "letter": "B",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [160, 40], [174, 42], [188, 46], [200, 54], [209, 64], [216, 75], [220, 88], [220, 102], [216, 115], [209, 126], [200, 136], [188, 144], [174, 148], [160, 150], [90, 150]],
+            [[90, 150], [170, 150], [186, 152], [200, 156], [213, 164], [223, 174], [231, 185], [235, 198], [235, 212], [231, 225], [223, 236], [213, 246], [200, 254], [186, 258], [170, 260], [90, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful B! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter C",
+          "letter": "C",
+          "strokes": [
+            [[229, 79], [212, 60], [192, 47], [169, 41], [146, 41], [124, 49], [104, 64], [88, 84], [77, 109], [71, 136], [71, 164], [77, 191], [88, 216], [104, 236], [124, 251], [146, 259], [169, 259], [192, 253], [212, 240], [229, 221]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful C! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter D",
+          "letter": "D",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [130, 40], [154, 43], [176, 53], [196, 68], [212, 88], [224, 111], [229, 137], [229, 163], [224, 189], [212, 212], [196, 232], [176, 247], [154, 257], [130, 260], [90, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful D! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter E",
+          "letter": "E",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [210, 40]],
+            [[90, 150], [190, 150]],
+            [[90, 260], [210, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful E! You wrote it!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_002",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 1,
+      "title": "Trace F–J",
+      "questions": [
+        {
+          "prompt": "Trace the letter F",
+          "letter": "F",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [210, 40]],
+            [[90, 150], [190, 150]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful F! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter G",
+          "letter": "G",
+          "strokes": [
+            [[229, 79], [212, 60], [192, 47], [170, 41], [147, 41], [125, 49], [105, 62], [89, 82], [78, 106], [71, 133], [70, 160], [75, 188], [86, 212], [101, 233], [120, 249], [142, 258], [164, 260], [187, 255], [207, 243], [225, 226], [239, 203], [247, 178], [250, 150]],
+            [[250, 150], [175, 150]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful G! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter H",
+          "letter": "H",
+          "strokes": [
+            [[80, 40], [80, 260]],
+            [[220, 40], [220, 260]],
+            [[80, 150], [220, 150]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful H! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter I",
+          "letter": "I",
+          "strokes": [
+            [[150, 40], [150, 260]],
+            [[100, 40], [200, 40]],
+            [[100, 260], [200, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful I! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter J",
+          "letter": "J",
+          "strokes": [
+            [[200, 40], [200, 200], [198, 214], [194, 228], [186, 240], [176, 249], [165, 256], [152, 260], [138, 260], [125, 256], [114, 249], [104, 240], [96, 228], [92, 214], [90, 200]],
+            [[140, 40], [250, 40]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful J! You wrote it!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_003",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 2,
+      "title": "Trace K–O",
+      "questions": [
+        {
+          "prompt": "Trace the letter K",
+          "letter": "K",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[220, 40], [90, 160]],
+            [[130, 125], [225, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful K! You wrote it!"
+        },
+        {
           "prompt": "Trace the letter L",
           "letter": "L",
           "strokes": [
-            [
-              [
-                100,
-                40
-              ],
-              [
-                100,
-                260
-              ]
-            ],
-            [
-              [
-                100,
-                260
-              ],
-              [
-                220,
-                260
-              ]
-            ]
+            [[100, 40], [100, 260]],
+            [[100, 260], [220, 260]]
           ],
           "hint": "Start at dot 1 and follow the path.",
           "praise": "Beautiful L! You wrote it!"
         },
         {
+          "prompt": "Trace the letter M",
+          "letter": "M",
+          "strokes": [
+            [[70, 40], [70, 260]],
+            [[70, 40], [150, 170], [230, 40], [230, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful M! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter N",
+          "letter": "N",
+          "strokes": [
+            [[80, 40], [80, 260]],
+            [[80, 40], [220, 260], [220, 40]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful N! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter O",
+          "letter": "O",
+          "strokes": [
+            [[150, 40], [126, 43], [104, 54], [85, 70], [70, 91], [60, 116], [55, 143], [57, 171], [64, 197], [77, 220], [94, 239], [115, 252], [138, 259], [162, 259], [185, 252], [206, 239], [223, 220], [236, 197], [243, 171], [245, 143], [240, 116], [230, 91], [215, 70], [196, 54], [174, 43], [150, 40]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful O! You wrote it!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_004",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 2,
+      "title": "Trace P–T",
+      "questions": [
+        {
+          "prompt": "Trace the letter P",
+          "letter": "P",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [160, 40], [176, 42], [190, 47], [203, 55], [213, 66], [221, 79], [225, 93], [225, 107], [221, 121], [213, 134], [203, 145], [190, 153], [176, 158], [160, 160], [90, 160]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful P! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter Q",
+          "letter": "Q",
+          "strokes": [
+            [[150, 40], [126, 43], [104, 54], [85, 70], [70, 91], [60, 116], [55, 143], [57, 171], [64, 197], [77, 220], [94, 239], [115, 252], [138, 259], [162, 259], [185, 252], [206, 239], [223, 220], [236, 197], [243, 171], [245, 143], [240, 116], [230, 91], [215, 70], [196, 54], [174, 43], [150, 40]],
+            [[165, 200], [240, 270]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful Q! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter R",
+          "letter": "R",
+          "strokes": [
+            [[90, 40], [90, 260]],
+            [[90, 40], [160, 40], [176, 42], [190, 47], [203, 55], [213, 66], [221, 79], [225, 93], [225, 107], [221, 121], [213, 134], [203, 145], [190, 153], [176, 158], [160, 160], [90, 160]],
+            [[140, 160], [225, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful R! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter S",
+          "letter": "S",
+          "strokes": [
+            [[220, 76], [212, 64], [199, 53], [183, 46], [165, 41], [145, 40], [127, 43], [109, 49], [95, 58], [84, 69], [77, 83], [75, 97], [78, 111], [86, 123], [98, 134], [113, 143], [131, 148], [150, 150], [170, 152], [189, 157], [206, 166], [218, 177], [227, 189], [230, 203], [228, 217], [221, 231], [209, 242], [194, 251], [175, 257], [155, 260], [134, 259], [115, 254], [98, 247], [84, 236], [75, 224]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful S! You wrote it!"
+        },
+        {
           "prompt": "Trace the letter T",
           "letter": "T",
           "strokes": [
-            [
-              [
-                60,
-                50
-              ],
-              [
-                240,
-                50
-              ]
-            ],
-            [
-              [
-                150,
-                50
-              ],
-              [
-                150,
-                260
-              ]
-            ]
+            [[60, 50], [240, 50]],
+            [[150, 50], [150, 260]]
           ],
           "hint": "Start at dot 1 and follow the path.",
           "praise": "Beautiful T! You wrote it!"
+        }
+      ]
+    },
+    {
+      "id": "trace_letters_005",
+      "world": "alphabet_forest",
+      "module": "trace_write",
+      "skill": "handwriting",
+      "type": "trace_letter",
+      "difficulty": 2,
+      "title": "Trace U–Z",
+      "questions": [
+        {
+          "prompt": "Trace the letter U",
+          "letter": "U",
+          "strokes": [
+            [[80, 40], [80, 180], [82, 199], [88, 217], [98, 233], [110, 246], [125, 255], [142, 259], [158, 259], [175, 255], [190, 246], [202, 233], [212, 217], [218, 199], [220, 180], [220, 40]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful U! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter V",
+          "letter": "V",
+          "strokes": [
+            [[70, 40], [150, 260], [230, 40]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful V! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter W",
+          "letter": "W",
+          "strokes": [
+            [[50, 40], [100, 260], [150, 90], [200, 260], [250, 40]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful W! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter X",
+          "letter": "X",
+          "strokes": [
+            [[80, 40], [220, 260]],
+            [[220, 40], [80, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful X! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter Y",
+          "letter": "Y",
+          "strokes": [
+            [[80, 40], [150, 150]],
+            [[220, 40], [150, 150], [150, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful Y! You wrote it!"
+        },
+        {
+          "prompt": "Trace the letter Z",
+          "letter": "Z",
+          "strokes": [
+            [[80, 40], [220, 40], [80, 260], [220, 260]]
+          ],
+          "hint": "Start at dot 1 and follow the path.",
+          "praise": "Beautiful Z! You wrote it!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_001",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "Count to 6",
+      "questions": [
+        {
+          "prompt": "How many apples?",
+          "object": "apple",
+          "count": 5,
+          "options": [5, 6, 7],
+          "answer": 5,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 5! Super counting!"
+        },
+        {
+          "prompt": "How many cars?",
+          "object": "car",
+          "count": 3,
+          "options": [2, 3, 4],
+          "answer": 3,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 3! Super counting!"
+        },
+        {
+          "prompt": "How many stars?",
+          "object": "star",
+          "count": 6,
+          "options": [6, 7, 8],
+          "answer": 6,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 6! Super counting!"
+        },
+        {
+          "prompt": "How many balls?",
+          "object": "ball",
+          "count": 4,
+          "options": [4, 5, 6],
+          "answer": 4,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 4! Super counting!"
+        },
+        {
+          "prompt": "How many birds?",
+          "object": "bird",
+          "count": 2,
+          "options": [2, 3, 4],
+          "answer": 2,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 2! Super counting!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_002",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 1,
+      "title": "Count to 10",
+      "questions": [
+        {
+          "prompt": "How many apples?",
+          "object": "apple",
+          "count": 7,
+          "options": [5, 6, 7],
+          "answer": 7,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 7! Super counting!"
+        },
+        {
+          "prompt": "How many cars?",
+          "object": "car",
+          "count": 10,
+          "options": [8, 9, 10],
+          "answer": 10,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 10! Super counting!"
+        },
+        {
+          "prompt": "How many stars?",
+          "object": "star",
+          "count": 8,
+          "options": [6, 7, 8],
+          "answer": 8,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 8! Super counting!"
+        },
+        {
+          "prompt": "How many balls?",
+          "object": "ball",
+          "count": 9,
+          "options": [7, 8, 9],
+          "answer": 9,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 9! Super counting!"
+        },
+        {
+          "prompt": "How many birds?",
+          "object": "bird",
+          "count": 6,
+          "options": [4, 5, 6],
+          "answer": 6,
+          "hint": "Tap each one as you count — the last number is your answer.",
+          "praise": "Yes — 6! Super counting!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_003",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 2,
+      "title": "Count 11 to 15",
+      "questions": [
+        {
+          "prompt": "How many apples?",
+          "object": "apple",
+          "count": 12,
+          "options": [11, 12, 13],
+          "answer": 12,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 12! Super counting!"
+        },
+        {
+          "prompt": "How many cars?",
+          "object": "car",
+          "count": 11,
+          "options": [11, 12, 13],
+          "answer": 11,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 11! Super counting!"
+        },
+        {
+          "prompt": "How many stars?",
+          "object": "star",
+          "count": 14,
+          "options": [14, 15, 16],
+          "answer": 14,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 14! Super counting!"
+        },
+        {
+          "prompt": "How many balls?",
+          "object": "ball",
+          "count": 13,
+          "options": [11, 12, 13],
+          "answer": 13,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 13! Super counting!"
+        },
+        {
+          "prompt": "How many birds?",
+          "object": "bird",
+          "count": 15,
+          "options": [14, 15, 16],
+          "answer": 15,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 15! Super counting!"
+        }
+      ]
+    },
+    {
+      "id": "number_counting_004",
+      "world": "number_city",
+      "module": "counting_market",
+      "skill": "counting",
+      "type": "count_objects",
+      "difficulty": 2,
+      "title": "Count 16 to 20",
+      "questions": [
+        {
+          "prompt": "How many apples?",
+          "object": "apple",
+          "count": 17,
+          "options": [15, 16, 17],
+          "answer": 17,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 17! Super counting!"
+        },
+        {
+          "prompt": "How many cars?",
+          "object": "car",
+          "count": 16,
+          "options": [15, 16, 17],
+          "answer": 16,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 16! Super counting!"
+        },
+        {
+          "prompt": "How many stars?",
+          "object": "star",
+          "count": 19,
+          "options": [18, 19, 20],
+          "answer": 19,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 19! Super counting!"
+        },
+        {
+          "prompt": "How many balls?",
+          "object": "ball",
+          "count": 18,
+          "options": [18, 19, 20],
+          "answer": 18,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 18! Super counting!"
+        },
+        {
+          "prompt": "How many birds?",
+          "object": "bird",
+          "count": 20,
+          "options": [19, 20, 21],
+          "answer": 20,
+          "hint": "Count slowly, one row at a time — the last number is your answer.",
+          "praise": "Yes — 20! Super counting!"
+        }
+      ]
+    },
+    {
+      "id": "number_find_001",
+      "world": "number_city",
+      "module": "number_hunt",
+      "skill": "number_recognition",
+      "type": "choose_symbol",
+      "difficulty": 1,
+      "title": "Find 1 to 10",
+      "questions": [
+        {
+          "prompt": "Find the number 6",
+          "options": ["5", "9", "6", "8"],
+          "answer": "6",
+          "hint": "6 has a round tummy at the bottom.",
+          "praise": "Yes — 6! You found it!"
+        },
+        {
+          "prompt": "Find the number 3",
+          "options": ["3", "2", "5", "8"],
+          "answer": "3",
+          "hint": "3 has two bumps, like a bird flying.",
+          "praise": "Yes — 3! You found it!"
+        },
+        {
+          "prompt": "Find the number 7",
+          "options": ["9", "7", "1", "4"],
+          "answer": "7",
+          "hint": "7 has a line on top and a slide going down.",
+          "praise": "Yes — 7! You found it!"
+        },
+        {
+          "prompt": "Find the number 9",
+          "options": ["9", "4", "8", "6"],
+          "answer": "9",
+          "hint": "9 has a round head at the top.",
+          "praise": "Yes — 9! You found it!"
+        },
+        {
+          "prompt": "Find the number 10",
+          "options": ["1", "10", "11", "6"],
+          "answer": "10",
+          "hint": "10 is a 1 and a round 0.",
+          "praise": "Yes — 10! You found it!"
+        }
+      ]
+    },
+    {
+      "id": "number_find_002",
+      "world": "number_city",
+      "module": "number_hunt",
+      "skill": "number_recognition",
+      "type": "choose_symbol",
+      "difficulty": 2,
+      "title": "Find 11 to 20",
+      "questions": [
+        {
+          "prompt": "Find the number 12",
+          "options": ["21", "12", "2", "13"],
+          "answer": "12",
+          "hint": "12 starts with 1, then 2.",
+          "praise": "Yes — 12! You found it!"
+        },
+        {
+          "prompt": "Find the number 14",
+          "options": ["41", "4", "16", "14"],
+          "answer": "14",
+          "hint": "14 starts with 1, then 4.",
+          "praise": "Yes — 14! You found it!"
+        },
+        {
+          "prompt": "Find the number 17",
+          "options": ["11", "71", "17", "7"],
+          "answer": "17",
+          "hint": "17 starts with 1, then 7.",
+          "praise": "Yes — 17! You found it!"
+        },
+        {
+          "prompt": "Find the number 19",
+          "options": ["19", "16", "91", "9"],
+          "answer": "19",
+          "hint": "19 starts with 1, then 9.",
+          "praise": "Yes — 19! You found it!"
+        },
+        {
+          "prompt": "Find the number 20",
+          "options": ["12", "20", "2", "10"],
+          "answer": "20",
+          "hint": "20 starts with 2, then 0.",
+          "praise": "Yes — 20! You found it!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_001",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "Add up to 6",
+      "questions": [
+        {
+          "prompt": "How many cars in all?",
+          "object": "car",
+          "a": 2,
+          "b": 3,
+          "options": [5, 6, 7],
+          "answer": 5,
+          "hint": "Count all of them together. Start at 2, then count on.",
+          "praise": "2 + 3 = 5. Great adding!"
+        },
+        {
+          "prompt": "How many apples in all?",
+          "object": "apple",
+          "a": 1,
+          "b": 2,
+          "options": [1, 2, 3],
+          "answer": 3,
+          "hint": "Count all of them together. Start at 1, then count on.",
+          "praise": "1 + 2 = 3. Great adding!"
+        },
+        {
+          "prompt": "How many stars in all?",
+          "object": "star",
+          "a": 3,
+          "b": 3,
+          "options": [6, 7, 8],
+          "answer": 6,
+          "hint": "Count all of them together. Start at 3, then count on.",
+          "praise": "3 + 3 = 6. Great adding!"
+        },
+        {
+          "prompt": "How many balls in all?",
+          "object": "ball",
+          "a": 4,
+          "b": 1,
+          "options": [4, 5, 6],
+          "answer": 5,
+          "hint": "Count all of them together. Start at 4, then count on.",
+          "praise": "4 + 1 = 5. Great adding!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_002",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 2,
+      "title": "Add up to 10",
+      "questions": [
+        {
+          "prompt": "How many birds in all?",
+          "object": "bird",
+          "a": 4,
+          "b": 3,
+          "options": [7, 8, 9],
+          "answer": 7,
+          "hint": "Count all of them together. Start at 4, then count on.",
+          "praise": "4 + 3 = 7. Great adding!"
+        },
+        {
+          "prompt": "How many apples in all?",
+          "object": "apple",
+          "a": 6,
+          "b": 2,
+          "options": [6, 7, 8],
+          "answer": 8,
+          "hint": "Count all of them together. Start at 6, then count on.",
+          "praise": "6 + 2 = 8. Great adding!"
+        },
+        {
+          "prompt": "How many cars in all?",
+          "object": "car",
+          "a": 5,
+          "b": 4,
+          "options": [8, 9, 10],
+          "answer": 9,
+          "hint": "Count all of them together. Start at 5, then count on.",
+          "praise": "5 + 4 = 9. Great adding!"
+        },
+        {
+          "prompt": "How many stars in all?",
+          "object": "star",
+          "a": 5,
+          "b": 5,
+          "options": [8, 9, 10],
+          "answer": 10,
+          "hint": "Count all of them together. Start at 5, then count on.",
+          "praise": "5 + 5 = 10. Great adding!"
+        },
+        {
+          "prompt": "How many balls in all?",
+          "object": "ball",
+          "a": 2,
+          "b": 7,
+          "options": [9, 10, 11],
+          "answer": 9,
+          "hint": "Count all of them together. Start at 2, then count on.",
+          "praise": "2 + 7 = 9. Great adding!"
+        }
+      ]
+    },
+    {
+      "id": "number_addition_003",
+      "world": "number_city",
+      "module": "addition_adventure",
+      "skill": "addition",
+      "type": "add_objects",
+      "difficulty": 3,
+      "title": "Add up to 20",
+      "questions": [
+        {
+          "prompt": "How many stars in all?",
+          "object": "star",
+          "a": 8,
+          "b": 3,
+          "options": [10, 11, 12],
+          "answer": 11,
+          "hint": "Count all of them together. Start at 8, then count on.",
+          "praise": "8 + 3 = 11. Great adding!"
+        },
+        {
+          "prompt": "How many apples in all?",
+          "object": "apple",
+          "a": 6,
+          "b": 6,
+          "options": [10, 11, 12],
+          "answer": 12,
+          "hint": "Count all of them together. Start at 6, then count on.",
+          "praise": "6 + 6 = 12. Great adding!"
+        },
+        {
+          "prompt": "How many balls in all?",
+          "object": "ball",
+          "a": 9,
+          "b": 5,
+          "options": [14, 15, 16],
+          "answer": 14,
+          "hint": "Count all of them together. Start at 9, then count on.",
+          "praise": "9 + 5 = 14. Great adding!"
+        },
+        {
+          "prompt": "How many cars in all?",
+          "object": "car",
+          "a": 10,
+          "b": 6,
+          "options": [14, 15, 16],
+          "answer": 16,
+          "hint": "Count all of them together. Start at 10, then count on.",
+          "praise": "10 + 6 = 16. Great adding!"
+        },
+        {
+          "prompt": "How many birds in all?",
+          "object": "bird",
+          "a": 9,
+          "b": 9,
+          "options": [18, 19, 20],
+          "answer": 18,
+          "hint": "Count all of them together. Start at 9, then count on.",
+          "praise": "9 + 9 = 18. Great adding!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_001",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "Take away from 6",
+      "questions": [
+        {
+          "prompt": "How many birds are left?",
+          "object": "bird",
+          "a": 5,
+          "b": 2,
+          "options": [2, 3, 4],
+          "answer": 3,
+          "hint": "Count only the ones that stayed.",
+          "praise": "5 − 2 = 3. Well done!"
+        },
+        {
+          "prompt": "How many apples are left?",
+          "object": "apple",
+          "a": 4,
+          "b": 1,
+          "options": [1, 2, 3],
+          "answer": 3,
+          "hint": "Count only the ones that stayed.",
+          "praise": "4 − 1 = 3. Well done!"
+        },
+        {
+          "prompt": "How many stars are left?",
+          "object": "star",
+          "a": 6,
+          "b": 2,
+          "options": [4, 5, 6],
+          "answer": 4,
+          "hint": "Count only the ones that stayed.",
+          "praise": "6 − 2 = 4. Well done!"
+        },
+        {
+          "prompt": "How many balls are left?",
+          "object": "ball",
+          "a": 3,
+          "b": 1,
+          "options": [1, 2, 3],
+          "answer": 2,
+          "hint": "Count only the ones that stayed.",
+          "praise": "3 − 1 = 2. Well done!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_002",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 2,
+      "title": "Take away from 10",
+      "questions": [
+        {
+          "prompt": "How many cars are left?",
+          "object": "car",
+          "a": 7,
+          "b": 2,
+          "options": [4, 5, 6],
+          "answer": 5,
+          "hint": "Count only the ones that stayed.",
+          "praise": "7 − 2 = 5. Well done!"
+        },
+        {
+          "prompt": "How many apples are left?",
+          "object": "apple",
+          "a": 8,
+          "b": 4,
+          "options": [4, 5, 6],
+          "answer": 4,
+          "hint": "Count only the ones that stayed.",
+          "praise": "8 − 4 = 4. Well done!"
+        },
+        {
+          "prompt": "How many balls are left?",
+          "object": "ball",
+          "a": 9,
+          "b": 3,
+          "options": [4, 5, 6],
+          "answer": 6,
+          "hint": "Count only the ones that stayed.",
+          "praise": "9 − 3 = 6. Well done!"
+        },
+        {
+          "prompt": "How many stars are left?",
+          "object": "star",
+          "a": 10,
+          "b": 5,
+          "options": [3, 4, 5],
+          "answer": 5,
+          "hint": "Count only the ones that stayed.",
+          "praise": "10 − 5 = 5. Well done!"
+        },
+        {
+          "prompt": "How many birds are left?",
+          "object": "bird",
+          "a": 6,
+          "b": 4,
+          "options": [2, 3, 4],
+          "answer": 2,
+          "hint": "Count only the ones that stayed.",
+          "praise": "6 − 4 = 2. Well done!"
+        }
+      ]
+    },
+    {
+      "id": "number_subtract_003",
+      "world": "number_city",
+      "module": "subtraction_island",
+      "skill": "subtraction",
+      "type": "subtract_objects",
+      "difficulty": 3,
+      "title": "Take away from 20",
+      "questions": [
+        {
+          "prompt": "How many apples are left?",
+          "object": "apple",
+          "a": 12,
+          "b": 2,
+          "options": [9, 10, 11],
+          "answer": 10,
+          "hint": "Count only the ones that stayed.",
+          "praise": "12 − 2 = 10. Well done!"
+        },
+        {
+          "prompt": "How many stars are left?",
+          "object": "star",
+          "a": 13,
+          "b": 4,
+          "options": [7, 8, 9],
+          "answer": 9,
+          "hint": "Count only the ones that stayed.",
+          "praise": "13 − 4 = 9. Well done!"
+        },
+        {
+          "prompt": "How many cars are left?",
+          "object": "car",
+          "a": 15,
+          "b": 3,
+          "options": [12, 13, 14],
+          "answer": 12,
+          "hint": "Count only the ones that stayed.",
+          "praise": "15 − 3 = 12. Well done!"
+        },
+        {
+          "prompt": "How many balls are left?",
+          "object": "ball",
+          "a": 16,
+          "b": 6,
+          "options": [10, 11, 12],
+          "answer": 10,
+          "hint": "Count only the ones that stayed.",
+          "praise": "16 − 6 = 10. Well done!"
+        },
+        {
+          "prompt": "How many birds are left?",
+          "object": "bird",
+          "a": 19,
+          "b": 5,
+          "options": [13, 14, 15],
+          "answer": 14,
+          "hint": "Count only the ones that stayed.",
+          "praise": "19 − 5 = 14. Well done!"
+        }
+      ]
+    },
+    {
+      "id": "animals_001",
+      "world": "discovery_galaxy",
+      "module": "animal_friends",
+      "skill": "animals",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Animal sounds",
+      "questions": [
+        {
+          "prompt": "Who says “woof woof”?",
+          "options": ["duck", "dog", "cat"],
+          "answer": "dog",
+          "pictures": {
+            "dog": "emoji:🐶",
+            "cat": "emoji:🐱",
+            "duck": "emoji:🦆"
+          },
+          "labels": {
+            "dog": "dog",
+            "cat": "cat",
+            "duck": "duck"
+          },
+          "hint": "Make the sound yourself. Which animal is it?",
+          "praise": "Yes! The dog says woof woof."
+        },
+        {
+          "prompt": "Who says “meow”?",
+          "options": ["dog", "sheep", "cat"],
+          "answer": "cat",
+          "pictures": {
+            "cat": "emoji:🐱",
+            "dog": "emoji:🐶",
+            "sheep": "emoji:🐑"
+          },
+          "labels": {
+            "cat": "cat",
+            "dog": "dog",
+            "sheep": "sheep"
+          },
+          "hint": "Make the sound yourself. Which animal is it?",
+          "praise": "Yes! The cat says meow."
+        },
+        {
+          "prompt": "Who says “cock-a-doodle-doo”?",
+          "options": ["cat", "rooster", "duck"],
+          "answer": "rooster",
+          "pictures": {
+            "rooster": "emoji:🐓",
+            "duck": "emoji:🦆",
+            "cat": "emoji:🐱"
+          },
+          "labels": {
+            "rooster": "rooster",
+            "duck": "duck",
+            "cat": "cat"
+          },
+          "hint": "Make the sound yourself. Which animal is it?",
+          "praise": "Yes! The rooster says cock-a-doodle-doo."
+        },
+        {
+          "prompt": "Who says “quack quack”?",
+          "options": ["rooster", "duck", "dog"],
+          "answer": "duck",
+          "pictures": {
+            "duck": "emoji:🦆",
+            "rooster": "emoji:🐓",
+            "dog": "emoji:🐶"
+          },
+          "labels": {
+            "duck": "duck",
+            "rooster": "rooster",
+            "dog": "dog"
+          },
+          "hint": "Make the sound yourself. Which animal is it?",
+          "praise": "Yes! The duck says quack quack."
+        },
+        {
+          "prompt": "Who says “baa”?",
+          "options": ["sheep", "cat", "cow"],
+          "answer": "sheep",
+          "pictures": {
+            "sheep": "emoji:🐑",
+            "cow": "emoji:🐄",
+            "cat": "emoji:🐱"
+          },
+          "labels": {
+            "sheep": "sheep",
+            "cow": "cow",
+            "cat": "cat"
+          },
+          "hint": "Make the sound yourself. Which animal is it?",
+          "praise": "Yes! The sheep says baa."
+        },
+        {
+          "prompt": "Who says “buzz”?",
+          "options": ["bee", "bird", "butterfly"],
+          "answer": "bee",
+          "pictures": {
+            "bee": "emoji:🐝",
+            "butterfly": "emoji:🦋",
+            "bird": "emoji:🐦"
+          },
+          "labels": {
+            "bee": "bee",
+            "butterfly": "butterfly",
+            "bird": "bird"
+          },
+          "hint": "Make the sound yourself. Which animal is it?",
+          "praise": "Yes! The bee says buzz."
+        },
+        {
+          "prompt": "Who roars loudly?",
+          "options": ["lion", "duck", "sheep"],
+          "answer": "lion",
+          "pictures": {
+            "lion": "emoji:🦁",
+            "sheep": "emoji:🐑",
+            "duck": "emoji:🦆"
+          },
+          "labels": {
+            "lion": "lion",
+            "sheep": "sheep",
+            "duck": "duck"
+          },
+          "hint": "This animal is the king of the jungle.",
+          "praise": "Yes! The lion roars."
+        }
+      ]
+    },
+    {
+      "id": "animals_002",
+      "world": "discovery_galaxy",
+      "module": "animal_friends",
+      "skill": "animals",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Animal homes",
+      "questions": [
+        {
+          "prompt": "Who lives in the sea?",
+          "options": ["whale", "cow", "monkey"],
+          "answer": "whale",
+          "show": ["emoji:🌊"],
+          "pictures": {
+            "whale": "emoji:🐳",
+            "cow": "emoji:🐄",
+            "monkey": "emoji:🐒"
+          },
+          "labels": {
+            "whale": "whale",
+            "cow": "cow",
+            "monkey": "monkey"
+          },
+          "hint": "This animal is very big and swims.",
+          "praise": "Yes! The whale lives in the sea."
+        },
+        {
+          "prompt": "Who swings in the trees?",
+          "options": ["sheep", "whale", "monkey"],
+          "answer": "monkey",
+          "show": ["emoji:🌳"],
+          "pictures": {
+            "monkey": "emoji:🐒",
+            "whale": "emoji:🐳",
+            "sheep": "emoji:🐑"
+          },
+          "labels": {
+            "monkey": "monkey",
+            "whale": "whale",
+            "sheep": "sheep"
+          },
+          "hint": "This animal loves bananas.",
+          "praise": "Yes! The monkey lives in the trees."
+        },
+        {
+          "prompt": "Who lives in the ice and snow?",
+          "options": ["penguin", "monkey", "camel"],
+          "answer": "penguin",
+          "show": ["emoji:❄️"],
+          "pictures": {
+            "penguin": "emoji:🐧",
+            "camel": "emoji:🐪",
+            "monkey": "emoji:🐒"
+          },
+          "labels": {
+            "penguin": "penguin",
+            "camel": "camel",
+            "monkey": "monkey"
+          },
+          "hint": "This bird cannot fly, but it swims in icy water.",
+          "praise": "Yes! The penguin lives in the snow."
+        },
+        {
+          "prompt": "Who lives in the hot desert?",
+          "options": ["camel", "penguin", "whale"],
+          "answer": "camel",
+          "show": ["emoji:🏜️"],
+          "pictures": {
+            "camel": "emoji:🐪",
+            "penguin": "emoji:🐧",
+            "whale": "emoji:🐳"
+          },
+          "labels": {
+            "camel": "camel",
+            "penguin": "penguin",
+            "whale": "whale"
+          },
+          "hint": "This animal can walk a long time without water.",
+          "praise": "Yes! The camel lives in the desert."
+        },
+        {
+          "prompt": "Who makes honey?",
+          "options": ["butterfly", "duck", "bee"],
+          "answer": "bee",
+          "show": ["emoji:🍯"],
+          "pictures": {
+            "bee": "emoji:🐝",
+            "butterfly": "emoji:🦋",
+            "duck": "emoji:🦆"
+          },
+          "labels": {
+            "bee": "bee",
+            "butterfly": "butterfly",
+            "duck": "duck"
+          },
+          "hint": "It buzzes from flower to flower.",
+          "praise": "Yes! Bees make honey."
+        },
+        {
+          "prompt": "Who lives on the farm?",
+          "options": ["penguin", "lion", "cow"],
+          "answer": "cow",
+          "show": ["emoji:🚜"],
+          "pictures": {
+            "cow": "emoji:🐄",
+            "lion": "emoji:🦁",
+            "penguin": "emoji:🐧"
+          },
+          "labels": {
+            "cow": "cow",
+            "lion": "lion",
+            "penguin": "penguin"
+          },
+          "hint": "This animal gives us milk.",
+          "praise": "Yes! The cow lives on the farm."
+        }
+      ]
+    },
+    {
+      "id": "weather_001",
+      "world": "discovery_galaxy",
+      "module": "weather_watch",
+      "skill": "weather",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "What to wear",
+      "questions": [
+        {
+          "prompt": "It is raining! What do you need?",
+          "options": ["sunglasses", "gloves", "umbrella"],
+          "answer": "umbrella",
+          "show": ["emoji:🌧️"],
+          "pictures": {
+            "umbrella": "emoji:☂️",
+            "sunglasses": "emoji:🕶️",
+            "gloves": "emoji:🧤"
+          },
+          "labels": {
+            "umbrella": "umbrella",
+            "sunglasses": "sunglasses",
+            "gloves": "gloves"
+          },
+          "hint": "What keeps the rain off your head?",
+          "praise": "Yes! An umbrella keeps you dry."
+        },
+        {
+          "prompt": "It is sunny! What do you need?",
+          "options": ["sunglasses", "scarf", "gloves"],
+          "answer": "sunglasses",
+          "show": ["emoji:☀️"],
+          "pictures": {
+            "sunglasses": "emoji:🕶️",
+            "gloves": "emoji:🧤",
+            "scarf": "emoji:🧣"
+          },
+          "labels": {
+            "sunglasses": "sunglasses",
+            "gloves": "gloves",
+            "scarf": "scarf"
+          },
+          "hint": "What helps your eyes in bright sun?",
+          "praise": "Yes! Sunglasses protect your eyes."
+        },
+        {
+          "prompt": "It is snowing! What warms your hands?",
+          "options": ["gloves", "umbrella", "sunglasses"],
+          "answer": "gloves",
+          "show": ["emoji:❄️"],
+          "pictures": {
+            "gloves": "emoji:🧤",
+            "sunglasses": "emoji:🕶️",
+            "umbrella": "emoji:☂️"
+          },
+          "labels": {
+            "gloves": "gloves",
+            "sunglasses": "sunglasses",
+            "umbrella": "umbrella"
+          },
+          "hint": "You wear them on your hands.",
+          "praise": "Yes! Gloves keep your hands warm."
+        },
+        {
+          "prompt": "What can you build in the snow?",
+          "options": ["umbrella", "snowman", "sunglasses"],
+          "answer": "snowman",
+          "show": ["emoji:❄️"],
+          "pictures": {
+            "snowman": "emoji:⛄",
+            "umbrella": "emoji:☂️",
+            "sunglasses": "emoji:🕶️"
+          },
+          "labels": {
+            "snowman": "snowman",
+            "umbrella": "umbrella",
+            "sunglasses": "sunglasses"
+          },
+          "hint": "Roll big snowballs and stack them up.",
+          "praise": "Yes! A snowman!"
+        },
+        {
+          "prompt": "It is hot! What is nice to eat?",
+          "options": ["scarf", "icecream", "gloves"],
+          "answer": "icecream",
+          "show": ["emoji:🌞"],
+          "pictures": {
+            "icecream": "emoji:🍦",
+            "scarf": "emoji:🧣",
+            "gloves": "emoji:🧤"
+          },
+          "labels": {
+            "icecream": "ice cream",
+            "scarf": "scarf",
+            "gloves": "gloves"
+          },
+          "hint": "Something cold and sweet!",
+          "praise": "Yes! Ice cream cools you down."
+        }
+      ]
+    },
+    {
+      "id": "weather_002",
+      "world": "discovery_galaxy",
+      "module": "weather_watch",
+      "skill": "weather",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Look at the sky",
+      "questions": [
+        {
+          "prompt": "Which picture shows rain?",
+          "options": ["sun", "rain", "snow"],
+          "answer": "rain",
+          "captions": false,
+          "pictures": {
+            "rain": "emoji:🌧️",
+            "sun": "emoji:☀️",
+            "snow": "emoji:❄️"
+          },
+          "labels": {
+            "rain": "rain",
+            "sun": "sun",
+            "snow": "snow"
+          },
+          "hint": "Look for drops falling from a cloud.",
+          "praise": "Yes! Rain falls from the clouds."
+        },
+        {
+          "prompt": "What do we see at night?",
+          "options": ["rainbow", "sun", "moon"],
+          "answer": "moon",
+          "pictures": {
+            "moon": "emoji:🌙",
+            "sun": "emoji:☀️",
+            "rainbow": "emoji:🌈"
+          },
+          "labels": {
+            "moon": "moon",
+            "sun": "sun",
+            "rainbow": "rainbow"
+          },
+          "hint": "It shines when it is dark.",
+          "praise": "Yes! We see the moon at night."
+        },
+        {
+          "prompt": "What do we see after rain and sun?",
+          "options": ["rainbow", "snow", "moon"],
+          "answer": "rainbow",
+          "pictures": {
+            "rainbow": "emoji:🌈",
+            "snow": "emoji:❄️",
+            "moon": "emoji:🌙"
+          },
+          "labels": {
+            "rainbow": "rainbow",
+            "snow": "snow",
+            "moon": "moon"
+          },
+          "hint": "It has many colors in a big arch.",
+          "praise": "Yes! A rainbow!"
+        },
+        {
+          "prompt": "Which picture shows snow?",
+          "options": ["rain", "sun", "snow"],
+          "answer": "snow",
+          "captions": false,
+          "pictures": {
+            "snow": "emoji:❄️",
+            "rain": "emoji:🌧️",
+            "sun": "emoji:☀️"
+          },
+          "labels": {
+            "snow": "snow",
+            "rain": "rain",
+            "sun": "sun"
+          },
+          "hint": "Snow is white and very cold.",
+          "praise": "Yes! That is a snowflake."
+        },
+        {
+          "prompt": "What flashes in a storm?",
+          "options": ["lightning", "rainbow", "moon"],
+          "answer": "lightning",
+          "pictures": {
+            "lightning": "emoji:⚡",
+            "rainbow": "emoji:🌈",
+            "moon": "emoji:🌙"
+          },
+          "labels": {
+            "lightning": "lightning",
+            "rainbow": "rainbow",
+            "moon": "moon"
+          },
+          "hint": "It comes with a loud boom of thunder.",
+          "praise": "Yes! Lightning flashes in a storm."
+        }
+      ]
+    },
+    {
+      "id": "body_001",
+      "world": "discovery_galaxy",
+      "module": "my_body",
+      "skill": "body",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "My five senses",
+      "questions": [
+        {
+          "prompt": "What do you see with?",
+          "options": ["nose", "ear", "eyes"],
+          "answer": "eyes",
+          "pictures": {
+            "eyes": "emoji:👀",
+            "ear": "emoji:👂",
+            "nose": "emoji:👃"
+          },
+          "labels": {
+            "eyes": "eyes",
+            "ear": "ear",
+            "nose": "nose"
+          },
+          "hint": "Close them and everything goes dark.",
+          "praise": "Yes! We see with our eyes."
+        },
+        {
+          "prompt": "What do you hear with?",
+          "options": ["ear", "eyes", "hand"],
+          "answer": "ear",
+          "pictures": {
+            "ear": "emoji:👂",
+            "hand": "emoji:✋",
+            "eyes": "emoji:👀"
+          },
+          "labels": {
+            "ear": "ear",
+            "hand": "hand",
+            "eyes": "eyes"
+          },
+          "hint": "Cover them and sounds get quiet.",
+          "praise": "Yes! We hear with our ears."
+        },
+        {
+          "prompt": "What do you smell with?",
+          "options": ["tongue", "ear", "nose"],
+          "answer": "nose",
+          "pictures": {
+            "nose": "emoji:👃",
+            "ear": "emoji:👂",
+            "tongue": "emoji:👅"
+          },
+          "labels": {
+            "nose": "nose",
+            "ear": "ear",
+            "tongue": "tongue"
+          },
+          "hint": "It is in the middle of your face.",
+          "praise": "Yes! We smell with our nose."
+        },
+        {
+          "prompt": "What do you taste with?",
+          "options": ["eyes", "hand", "tongue"],
+          "answer": "tongue",
+          "pictures": {
+            "tongue": "emoji:👅",
+            "eyes": "emoji:👀",
+            "hand": "emoji:✋"
+          },
+          "labels": {
+            "tongue": "tongue",
+            "eyes": "eyes",
+            "hand": "hand"
+          },
+          "hint": "It is inside your mouth.",
+          "praise": "Yes! We taste with our tongue."
+        },
+        {
+          "prompt": "What do you touch with?",
+          "options": ["ear", "hand", "nose"],
+          "answer": "hand",
+          "pictures": {
+            "hand": "emoji:✋",
+            "nose": "emoji:👃",
+            "ear": "emoji:👂"
+          },
+          "labels": {
+            "hand": "hand",
+            "nose": "nose",
+            "ear": "ear"
+          },
+          "hint": "You can wave it and clap with it.",
+          "praise": "Yes! We touch with our hands."
+        }
+      ]
+    },
+    {
+      "id": "body_002",
+      "world": "discovery_galaxy",
+      "module": "my_body",
+      "skill": "body",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Healthy habits",
+      "questions": [
+        {
+          "prompt": "Which food makes you strong?",
+          "options": ["lollipop", "doughnut", "apple"],
+          "answer": "apple",
+          "pictures": {
+            "apple": "emoji:🍎",
+            "lollipop": "emoji:🍭",
+            "doughnut": "emoji:🍩"
+          },
+          "labels": {
+            "apple": "apple",
+            "lollipop": "lollipop",
+            "doughnut": "doughnut"
+          },
+          "hint": "Fruit is good for your body.",
+          "praise": "Yes! An apple is healthy food."
+        },
+        {
+          "prompt": "What is best to drink?",
+          "options": ["icecream", "water", "chocolate"],
+          "answer": "water",
+          "pictures": {
+            "water": "emoji:💧",
+            "icecream": "emoji:🍦",
+            "chocolate": "emoji:🍫"
+          },
+          "labels": {
+            "water": "water",
+            "icecream": "ice cream",
+            "chocolate": "chocolate"
+          },
+          "hint": "It is clear and has no sugar.",
+          "praise": "Yes! Water is the best drink."
+        },
+        {
+          "prompt": "Where do you sleep at night?",
+          "options": ["bath", "car", "bed"],
+          "answer": "bed",
+          "pictures": {
+            "bed": "emoji:🛏️",
+            "car": "emoji:🚗",
+            "bath": "emoji:🛁"
+          },
+          "labels": {
+            "bed": "bed",
+            "car": "car",
+            "bath": "bath"
+          },
+          "hint": "It has a pillow and a blanket.",
+          "praise": "Yes! A good sleep in bed helps you grow."
+        },
+        {
+          "prompt": "Where do you wash your body?",
+          "options": ["car", "bath", "bed"],
+          "answer": "bath",
+          "pictures": {
+            "bath": "emoji:🛁",
+            "bed": "emoji:🛏️",
+            "car": "emoji:🚗"
+          },
+          "labels": {
+            "bath": "bath",
+            "bed": "bed",
+            "car": "car"
+          },
+          "hint": "It is full of water and bubbles.",
+          "praise": "Yes! A bath keeps you clean."
+        },
+        {
+          "prompt": "Which one is a healthy snack?",
+          "options": ["lollipop", "doughnut", "banana"],
+          "answer": "banana",
+          "pictures": {
+            "banana": "emoji:🍌",
+            "lollipop": "emoji:🍭",
+            "doughnut": "emoji:🍩"
+          },
+          "labels": {
+            "banana": "banana",
+            "lollipop": "lollipop",
+            "doughnut": "doughnut"
+          },
+          "hint": "Pick the fruit.",
+          "praise": "Yes! A banana is a healthy snack."
+        }
+      ]
+    },
+    {
+      "id": "colors_001",
+      "world": "creativity_island",
+      "module": "colour_splash",
+      "skill": "colors",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Red, blue, yellow, green",
+      "questions": [
+        {
+          "prompt": "Find the red paint!",
+          "options": ["blue", "yellow", "red"],
+          "answer": "red",
+          "captions": false,
+          "pictures": {
+            "red": "color:#E5484D",
+            "blue": "color:#2F6FED",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "red": "red",
+            "blue": "blue",
+            "yellow": "yellow"
+          },
+          "hint": "Red is the color of a strawberry.",
+          "praise": "Yes, that is red!"
+        },
+        {
+          "prompt": "Find the blue paint!",
+          "options": ["green", "red", "blue"],
+          "answer": "blue",
+          "captions": false,
+          "pictures": {
+            "blue": "color:#2F6FED",
+            "green": "color:#30A46C",
+            "red": "color:#E5484D"
+          },
+          "labels": {
+            "blue": "blue",
+            "green": "green",
+            "red": "red"
+          },
+          "hint": "Blue is the color of the sky.",
+          "praise": "Yes, that is blue!"
+        },
+        {
+          "prompt": "Find the yellow paint!",
+          "options": ["green", "blue", "yellow"],
+          "answer": "yellow",
+          "captions": false,
+          "pictures": {
+            "yellow": "color:#FFC53D",
+            "green": "color:#30A46C",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "yellow": "yellow",
+            "green": "green",
+            "blue": "blue"
+          },
+          "hint": "Yellow is the color of the sun.",
+          "praise": "Yes, that is yellow!"
+        },
+        {
+          "prompt": "Find the green paint!",
+          "options": ["yellow", "red", "green"],
+          "answer": "green",
+          "captions": false,
+          "pictures": {
+            "green": "color:#30A46C",
+            "red": "color:#E5484D",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "green": "green",
+            "red": "red",
+            "yellow": "yellow"
+          },
+          "hint": "Green is the color of grass.",
+          "praise": "Yes, that is green!"
+        },
+        {
+          "prompt": "What color is the banana?",
+          "options": ["yellow", "red", "blue"],
+          "answer": "yellow",
+          "show": ["emoji:🍌"],
+          "captions": false,
+          "pictures": {
+            "yellow": "color:#FFC53D",
+            "red": "color:#E5484D",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "yellow": "yellow",
+            "red": "red",
+            "blue": "blue"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The banana is yellow."
+        },
+        {
+          "prompt": "What color is the frog?",
+          "options": ["yellow", "green", "blue"],
+          "answer": "green",
+          "show": ["emoji:🐸"],
+          "captions": false,
+          "pictures": {
+            "green": "color:#30A46C",
+            "yellow": "color:#FFC53D",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "green": "green",
+            "yellow": "yellow",
+            "blue": "blue"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The frog is green."
+        },
+        {
+          "prompt": "What color is the strawberry?",
+          "options": ["yellow", "red", "green"],
+          "answer": "red",
+          "show": ["emoji:🍓"],
+          "captions": false,
+          "pictures": {
+            "red": "color:#E5484D",
+            "green": "color:#30A46C",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "red": "red",
+            "green": "green",
+            "yellow": "yellow"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The strawberry is red."
+        }
+      ]
+    },
+    {
+      "id": "colors_002",
+      "world": "creativity_island",
+      "module": "colour_splash",
+      "skill": "colors",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Orange, purple, pink, brown",
+      "questions": [
+        {
+          "prompt": "Find the orange paint!",
+          "options": ["orange", "pink", "purple"],
+          "answer": "orange",
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6",
+            "pink": "color:#F27BB0"
+          },
+          "labels": {
+            "orange": "orange",
+            "purple": "purple",
+            "pink": "pink"
+          },
+          "hint": "Orange is the color of a carrot.",
+          "praise": "Yes, that is orange!"
+        },
+        {
+          "prompt": "Find the purple paint!",
+          "options": ["purple", "brown", "pink"],
+          "answer": "purple",
+          "captions": false,
+          "pictures": {
+            "purple": "color:#8E4EC6",
+            "pink": "color:#F27BB0",
+            "brown": "color:#8D5B3A"
+          },
+          "labels": {
+            "purple": "purple",
+            "pink": "pink",
+            "brown": "brown"
+          },
+          "hint": "Purple is the color of grapes.",
+          "praise": "Yes, that is purple!"
+        },
+        {
+          "prompt": "Find the pink paint!",
+          "options": ["pink", "purple", "orange"],
+          "answer": "pink",
+          "captions": false,
+          "pictures": {
+            "pink": "color:#F27BB0",
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6"
+          },
+          "labels": {
+            "pink": "pink",
+            "orange": "orange",
+            "purple": "purple"
+          },
+          "hint": "Pink is the color of a pretty flower.",
+          "praise": "Yes, that is pink!"
+        },
+        {
+          "prompt": "Find the brown paint!",
+          "options": ["orange", "pink", "brown"],
+          "answer": "brown",
+          "captions": false,
+          "pictures": {
+            "brown": "color:#8D5B3A",
+            "orange": "color:#F76B15",
+            "pink": "color:#F27BB0"
+          },
+          "labels": {
+            "brown": "brown",
+            "orange": "orange",
+            "pink": "pink"
+          },
+          "hint": "Brown is the color of chocolate.",
+          "praise": "Yes, that is brown!"
+        },
+        {
+          "prompt": "What color is the carrot?",
+          "options": ["purple", "green", "orange"],
+          "answer": "orange",
+          "show": ["emoji:🥕"],
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "orange": "orange",
+            "purple": "purple",
+            "green": "green"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The carrot is orange."
+        },
+        {
+          "prompt": "What color are the grapes?",
+          "options": ["purple", "yellow", "orange"],
+          "answer": "purple",
+          "show": ["emoji:🍇"],
+          "captions": false,
+          "pictures": {
+            "purple": "color:#8E4EC6",
+            "orange": "color:#F76B15",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "purple": "purple",
+            "orange": "orange",
+            "yellow": "yellow"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The grapes are purple."
+        },
+        {
+          "prompt": "What color is the flower?",
+          "options": ["pink", "brown", "blue"],
+          "answer": "pink",
+          "show": ["emoji:🌸"],
+          "captions": false,
+          "pictures": {
+            "pink": "color:#F27BB0",
+            "brown": "color:#8D5B3A",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "pink": "pink",
+            "brown": "brown",
+            "blue": "blue"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The flower is pink."
+        },
+        {
+          "prompt": "What color is the chocolate?",
+          "options": ["pink", "green", "brown"],
+          "answer": "brown",
+          "show": ["emoji:🍫"],
+          "captions": false,
+          "pictures": {
+            "brown": "color:#8D5B3A",
+            "pink": "color:#F27BB0",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "brown": "brown",
+            "pink": "pink",
+            "green": "green"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The chocolate is brown."
+        }
+      ]
+    },
+    {
+      "id": "colors_003",
+      "world": "creativity_island",
+      "module": "colour_splash",
+      "skill": "colors",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Black, white and mixing",
+      "questions": [
+        {
+          "prompt": "Find the black paint!",
+          "options": ["blue", "brown", "black"],
+          "answer": "black",
+          "captions": false,
+          "pictures": {
+            "black": "color:#2B2E33",
+            "brown": "color:#8D5B3A",
+            "blue": "color:#2F6FED"
+          },
+          "labels": {
+            "black": "black",
+            "brown": "brown",
+            "blue": "blue"
+          },
+          "hint": "Black is the color of the night sky.",
+          "praise": "Yes, that is black!"
+        },
+        {
+          "prompt": "Find the white paint!",
+          "options": ["yellow", "pink", "white"],
+          "answer": "white",
+          "captions": false,
+          "pictures": {
+            "white": "color:#FFFFFF",
+            "yellow": "color:#FFC53D",
+            "pink": "color:#F27BB0"
+          },
+          "labels": {
+            "white": "white",
+            "yellow": "yellow",
+            "pink": "pink"
+          },
+          "hint": "White is the color of milk.",
+          "praise": "Yes, that is white!"
+        },
+        {
+          "prompt": "What color is the milk?",
+          "options": ["brown", "white", "black"],
+          "answer": "white",
+          "show": ["emoji:🥛"],
+          "captions": false,
+          "pictures": {
+            "white": "color:#FFFFFF",
+            "black": "color:#2B2E33",
+            "brown": "color:#8D5B3A"
+          },
+          "labels": {
+            "white": "white",
+            "black": "black",
+            "brown": "brown"
+          },
+          "hint": "Picture it in your mind. What color do you see?",
+          "praise": "Yes! The milk is white."
+        },
+        {
+          "prompt": "Red and yellow make…?",
+          "options": ["orange", "green", "purple"],
+          "answer": "orange",
+          "show": ["color:#E5484D", "color:#FFC53D"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "green": "color:#30A46C",
+            "purple": "color:#8E4EC6"
+          },
+          "labels": {
+            "orange": "orange",
+            "green": "green",
+            "purple": "purple"
+          },
+          "hint": "It is the color of a carrot.",
+          "praise": "Red and yellow make orange!"
+        },
+        {
+          "prompt": "Blue and yellow make…?",
+          "options": ["purple", "green", "orange"],
+          "answer": "green",
+          "show": ["color:#2F6FED", "color:#FFC53D"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "green": "color:#30A46C",
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6"
+          },
+          "labels": {
+            "green": "green",
+            "orange": "orange",
+            "purple": "purple"
+          },
+          "hint": "It is the color of grass.",
+          "praise": "Blue and yellow make green!"
+        },
+        {
+          "prompt": "Red and blue make…?",
+          "options": ["green", "purple", "orange"],
+          "answer": "purple",
+          "show": ["color:#E5484D", "color:#2F6FED"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "purple": "color:#8E4EC6",
+            "green": "color:#30A46C",
+            "orange": "color:#F76B15"
+          },
+          "labels": {
+            "purple": "purple",
+            "green": "green",
+            "orange": "orange"
+          },
+          "hint": "It is the color of grapes.",
+          "praise": "Red and blue make purple!"
+        },
+        {
+          "prompt": "Red and white make…?",
+          "options": ["pink", "brown", "orange"],
+          "answer": "pink",
+          "show": ["color:#E5484D", "color:#FFFFFF"],
+          "join": "+",
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "pink": "color:#F27BB0",
+            "brown": "color:#8D5B3A",
+            "orange": "color:#F76B15"
+          },
+          "labels": {
+            "pink": "pink",
+            "brown": "brown",
+            "orange": "orange"
+          },
+          "hint": "It is the color of a pretty flower.",
+          "praise": "Red and white make pink!"
+        }
+      ]
+    },
+    {
+      "id": "shapes_001",
+      "world": "creativity_island",
+      "module": "shape_factory",
+      "skill": "shapes",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Circle, square, triangle",
+      "questions": [
+        {
+          "prompt": "Find the circle.",
+          "options": ["triangle", "square", "circle"],
+          "answer": "circle",
+          "captions": false,
+          "pictures": {
+            "circle": "shape:circle:#2F6FED",
+            "square": "shape:square:#2F6FED",
+            "triangle": "shape:triangle:#2F6FED"
+          },
+          "labels": {
+            "circle": "circle",
+            "square": "square",
+            "triangle": "triangle"
+          },
+          "hint": "A circle is round, like a ball.",
+          "praise": "Yes, that is the circle!"
+        },
+        {
+          "prompt": "Find the square.",
+          "options": ["triangle", "circle", "square"],
+          "answer": "square",
+          "captions": false,
+          "pictures": {
+            "square": "shape:square:#30A46C",
+            "triangle": "shape:triangle:#30A46C",
+            "circle": "shape:circle:#30A46C"
+          },
+          "labels": {
+            "square": "square",
+            "triangle": "triangle",
+            "circle": "circle"
+          },
+          "hint": "A square has four sides that are all the same.",
+          "praise": "Yes, that is the square!"
+        },
+        {
+          "prompt": "Find the triangle.",
+          "options": ["circle", "triangle", "square"],
+          "answer": "triangle",
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#F76B15",
+            "circle": "shape:circle:#F76B15",
+            "square": "shape:square:#F76B15"
+          },
+          "labels": {
+            "triangle": "triangle",
+            "circle": "circle",
+            "square": "square"
+          },
+          "hint": "A triangle has three sides and three corners.",
+          "praise": "Yes, that is the triangle!"
+        },
+        {
+          "prompt": "What shape is the cookie?",
+          "options": ["circle", "triangle", "square"],
+          "answer": "circle",
+          "show": ["emoji:🍪"],
+          "captions": false,
+          "pictures": {
+            "circle": "shape:circle:#8E4EC6",
+            "triangle": "shape:triangle:#8E4EC6",
+            "square": "shape:square:#8E4EC6"
+          },
+          "labels": {
+            "circle": "circle",
+            "triangle": "triangle",
+            "square": "square"
+          },
+          "hint": "Look at its edges and corners.",
+          "praise": "Yes! The cookie is a circle."
+        },
+        {
+          "prompt": "What shape is the pizza slice?",
+          "options": ["triangle", "square", "circle"],
+          "answer": "triangle",
+          "show": ["emoji:🍕"],
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#8E4EC6",
+            "square": "shape:square:#8E4EC6",
+            "circle": "shape:circle:#8E4EC6"
+          },
+          "labels": {
+            "triangle": "triangle",
+            "square": "square",
+            "circle": "circle"
+          },
+          "hint": "Look at its edges and corners.",
+          "praise": "Yes! The pizza slice is a triangle."
+        },
+        {
+          "prompt": "What shape is the present?",
+          "options": ["triangle", "square", "circle"],
+          "answer": "square",
+          "show": ["emoji:🎁"],
+          "captions": false,
+          "pictures": {
+            "square": "shape:square:#8E4EC6",
+            "circle": "shape:circle:#8E4EC6",
+            "triangle": "shape:triangle:#8E4EC6"
+          },
+          "labels": {
+            "square": "square",
+            "circle": "circle",
+            "triangle": "triangle"
+          },
+          "hint": "Look at its edges and corners.",
+          "praise": "Yes! The present is a square."
+        }
+      ]
+    },
+    {
+      "id": "shapes_002",
+      "world": "creativity_island",
+      "module": "shape_factory",
+      "skill": "shapes",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "More shapes",
+      "questions": [
+        {
+          "prompt": "Find the rectangle.",
+          "options": ["rectangle", "circle", "square"],
+          "answer": "rectangle",
+          "captions": false,
+          "pictures": {
+            "rectangle": "shape:rectangle:#2F6FED",
+            "square": "shape:square:#2F6FED",
+            "circle": "shape:circle:#2F6FED"
+          },
+          "labels": {
+            "rectangle": "rectangle",
+            "square": "square",
+            "circle": "circle"
+          },
+          "hint": "A rectangle is long, like a door.",
+          "praise": "Yes, that is the rectangle!"
+        },
+        {
+          "prompt": "Find the star.",
+          "options": ["heart", "star", "triangle"],
+          "answer": "star",
+          "captions": false,
+          "pictures": {
+            "star": "shape:star:#FFC53D",
+            "heart": "shape:heart:#FFC53D",
+            "triangle": "shape:triangle:#FFC53D"
+          },
+          "labels": {
+            "star": "star",
+            "heart": "heart",
+            "triangle": "triangle"
+          },
+          "hint": "A star has five points.",
+          "praise": "Yes, that is the star!"
+        },
+        {
+          "prompt": "Find the heart.",
+          "options": ["oval", "star", "heart"],
+          "answer": "heart",
+          "captions": false,
+          "pictures": {
+            "heart": "shape:heart:#E5484D",
+            "star": "shape:star:#E5484D",
+            "oval": "shape:oval:#E5484D"
+          },
+          "labels": {
+            "heart": "heart",
+            "star": "star",
+            "oval": "oval"
+          },
+          "hint": "A heart is the shape we draw for love.",
+          "praise": "Yes, that is the heart!"
+        },
+        {
+          "prompt": "Find the oval.",
+          "options": ["rectangle", "oval", "circle"],
+          "answer": "oval",
+          "captions": false,
+          "pictures": {
+            "oval": "shape:oval:#30A46C",
+            "circle": "shape:circle:#30A46C",
+            "rectangle": "shape:rectangle:#30A46C"
+          },
+          "labels": {
+            "oval": "oval",
+            "circle": "circle",
+            "rectangle": "rectangle"
+          },
+          "hint": "An oval is round but long, like an egg.",
+          "praise": "Yes, that is the oval!"
+        },
+        {
+          "prompt": "Find the diamond.",
+          "options": ["diamond", "triangle", "square"],
+          "answer": "diamond",
+          "captions": false,
+          "pictures": {
+            "diamond": "shape:diamond:#8E4EC6",
+            "square": "shape:square:#8E4EC6",
+            "triangle": "shape:triangle:#8E4EC6"
+          },
+          "labels": {
+            "diamond": "diamond",
+            "square": "square",
+            "triangle": "triangle"
+          },
+          "hint": "A diamond stands on one point, like a kite.",
+          "praise": "Yes, that is the diamond!"
+        },
+        {
+          "prompt": "Which shape has three sides?",
+          "options": ["circle", "square", "triangle"],
+          "answer": "triangle",
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#F76B15",
+            "square": "shape:square:#F76B15",
+            "circle": "shape:circle:#F76B15"
+          },
+          "labels": {
+            "triangle": "triangle",
+            "square": "square",
+            "circle": "circle"
+          },
+          "hint": "Count the sides with your finger.",
+          "praise": "Yes! A triangle has three sides."
+        },
+        {
+          "prompt": "What shape is the egg?",
+          "options": ["rectangle", "oval", "circle"],
+          "answer": "oval",
+          "show": ["emoji:🥚"],
+          "captions": false,
+          "pictures": {
+            "oval": "shape:oval:#F27BB0",
+            "circle": "shape:circle:#F27BB0",
+            "rectangle": "shape:rectangle:#F27BB0"
+          },
+          "labels": {
+            "oval": "oval",
+            "circle": "circle",
+            "rectangle": "rectangle"
+          },
+          "hint": "Look at its edges and corners.",
+          "praise": "Yes! The egg is an oval."
+        },
+        {
+          "prompt": "What shape is the door?",
+          "options": ["rectangle", "triangle", "oval"],
+          "answer": "rectangle",
+          "show": ["emoji:🚪"],
+          "captions": false,
+          "pictures": {
+            "rectangle": "shape:rectangle:#F27BB0",
+            "triangle": "shape:triangle:#F27BB0",
+            "oval": "shape:oval:#F27BB0"
+          },
+          "labels": {
+            "rectangle": "rectangle",
+            "triangle": "triangle",
+            "oval": "oval"
+          },
+          "hint": "Look at its edges and corners.",
+          "praise": "Yes! The door is a rectangle."
+        }
+      ]
+    },
+    {
+      "id": "patterns_001",
+      "world": "creativity_island",
+      "module": "pattern_path",
+      "skill": "patterns",
+      "type": "picture_choice",
+      "difficulty": 1,
+      "title": "Color patterns",
+      "questions": [
+        {
+          "prompt": "What comes next?",
+          "options": ["blue", "green", "red"],
+          "answer": "red",
+          "show": ["color:#E5484D", "color:#2F6FED", "color:#E5484D", "color:#2F6FED"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "red": "color:#E5484D",
+            "blue": "color:#2F6FED",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "red": "red",
+            "blue": "blue",
+            "green": "green"
+          },
+          "hint": "Say it out loud: red, blue, red, blue…",
+          "praise": "Yes! Red comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["red", "yellow", "green"],
+          "answer": "yellow",
+          "show": ["color:#30A46C", "color:#FFC53D", "color:#30A46C", "color:#FFC53D", "color:#30A46C"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "yellow": "color:#FFC53D",
+            "green": "color:#30A46C",
+            "red": "color:#E5484D"
+          },
+          "labels": {
+            "yellow": "yellow",
+            "green": "green",
+            "red": "red"
+          },
+          "hint": "Say it out loud: green, yellow, green, yellow, green…",
+          "praise": "Yes! Yellow comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["red", "blue", "yellow"],
+          "answer": "blue",
+          "show": ["color:#E5484D", "color:#E5484D", "color:#2F6FED", "color:#E5484D", "color:#E5484D"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "blue": "color:#2F6FED",
+            "red": "color:#E5484D",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "blue": "blue",
+            "red": "red",
+            "yellow": "yellow"
+          },
+          "hint": "Say it out loud: red, red, blue, red, red…",
+          "praise": "Yes! Blue comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["green", "purple", "orange"],
+          "answer": "orange",
+          "show": ["color:#8E4EC6", "color:#F76B15", "color:#F76B15", "color:#8E4EC6", "color:#F76B15"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "orange": "color:#F76B15",
+            "purple": "color:#8E4EC6",
+            "green": "color:#30A46C"
+          },
+          "labels": {
+            "orange": "orange",
+            "purple": "purple",
+            "green": "green"
+          },
+          "hint": "Say it out loud: purple, orange, orange, purple, orange…",
+          "praise": "Yes! Orange comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["red", "yellow", "blue"],
+          "answer": "blue",
+          "show": ["color:#E5484D", "color:#FFC53D", "color:#2F6FED", "color:#E5484D", "color:#FFC53D"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "blue": "color:#2F6FED",
+            "red": "color:#E5484D",
+            "yellow": "color:#FFC53D"
+          },
+          "labels": {
+            "blue": "blue",
+            "red": "red",
+            "yellow": "yellow"
+          },
+          "hint": "Say it out loud: red, yellow, blue, red, yellow…",
+          "praise": "Yes! Blue comes next."
+        }
+      ]
+    },
+    {
+      "id": "patterns_002",
+      "world": "creativity_island",
+      "module": "pattern_path",
+      "skill": "patterns",
+      "type": "picture_choice",
+      "difficulty": 2,
+      "title": "Picture patterns",
+      "questions": [
+        {
+          "prompt": "What comes next?",
+          "options": ["grapes", "apple", "banana"],
+          "answer": "apple",
+          "show": ["emoji:🍎", "emoji:🍌", "emoji:🍎", "emoji:🍌"],
+          "next": true,
+          "pictures": {
+            "apple": "emoji:🍎",
+            "banana": "emoji:🍌",
+            "grapes": "emoji:🍇"
+          },
+          "labels": {
+            "apple": "apple",
+            "banana": "banana",
+            "grapes": "grapes"
+          },
+          "hint": "Say it out loud: apple, banana, apple, banana…",
+          "praise": "Yes! Apple comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["dog", "cat", "fish"],
+          "answer": "cat",
+          "show": ["emoji:🐶", "emoji:🐱", "emoji:🐶", "emoji:🐱", "emoji:🐶"],
+          "next": true,
+          "pictures": {
+            "cat": "emoji:🐱",
+            "dog": "emoji:🐶",
+            "fish": "emoji:🐟"
+          },
+          "labels": {
+            "cat": "cat",
+            "dog": "dog",
+            "fish": "fish"
+          },
+          "hint": "Say it out loud: dog, cat, dog, cat, dog…",
+          "praise": "Yes! Cat comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["moon", "star", "sun"],
+          "answer": "moon",
+          "show": ["emoji:☀️", "emoji:🌙", "emoji:🌙", "emoji:☀️", "emoji:🌙"],
+          "next": true,
+          "pictures": {
+            "moon": "emoji:🌙",
+            "sun": "emoji:☀️",
+            "star": "emoji:⭐"
+          },
+          "labels": {
+            "moon": "moon",
+            "sun": "sun",
+            "star": "star"
+          },
+          "hint": "Say it out loud: sun, moon, moon, sun, moon…",
+          "praise": "Yes! Moon comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["bike", "bus", "car"],
+          "answer": "bus",
+          "show": ["emoji:🚗", "emoji:🚗", "emoji:🚌", "emoji:🚗", "emoji:🚗"],
+          "next": true,
+          "pictures": {
+            "bus": "emoji:🚌",
+            "car": "emoji:🚗",
+            "bike": "emoji:🚲"
+          },
+          "labels": {
+            "bus": "bus",
+            "car": "car",
+            "bike": "bike"
+          },
+          "hint": "Say it out loud: car, car, bus, car, car…",
+          "praise": "Yes! Bus comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["butterfly", "fish", "frog"],
+          "answer": "butterfly",
+          "show": ["emoji:🐸", "emoji:🐟", "emoji:🦋", "emoji:🐸", "emoji:🐟"],
+          "next": true,
+          "pictures": {
+            "butterfly": "emoji:🦋",
+            "frog": "emoji:🐸",
+            "fish": "emoji:🐟"
+          },
+          "labels": {
+            "butterfly": "butterfly",
+            "frog": "frog",
+            "fish": "fish"
+          },
+          "hint": "Say it out loud: frog, fish, butterfly, frog, fish…",
+          "praise": "Yes! Butterfly comes next."
+        },
+        {
+          "prompt": "What comes next?",
+          "options": ["square", "circle", "triangle"],
+          "answer": "triangle",
+          "show": ["shape:circle:#E5484D", "shape:square:#2F6FED", "shape:triangle:#FFC53D", "shape:circle:#E5484D", "shape:square:#2F6FED"],
+          "next": true,
+          "captions": false,
+          "pictures": {
+            "triangle": "shape:triangle:#FFC53D",
+            "circle": "shape:circle:#E5484D",
+            "square": "shape:square:#2F6FED"
+          },
+          "labels": {
+            "triangle": "triangle",
+            "circle": "circle",
+            "square": "square"
+          },
+          "hint": "Say it out loud: circle, square, triangle, circle, square…",
+          "praise": "Yes! Triangle comes next."
         }
       ]
     }

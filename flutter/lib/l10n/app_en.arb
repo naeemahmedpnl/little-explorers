@@ -1,13 +1,13 @@
 {
   "@@locale": "en",
-  "appTitle": "Little Explorers",
+  "appTitle": "Pipland",
   "tagline": "Learn. Play. Discover.",
   "letsExplore": "Let's explore",
   "loadingBackpack": "Packing the backpack…",
   "welcomeTitle": "Hi! I'm Pip.",
-  "welcomeBody": "Little Explorers is made for kids aged 4–8. Let's ask a grown-up to set things up together.",
-  "welcomeNoAds": "No ads during lessons",
-  "welcomeNoAdsBody": "Only short, child-safe breaks between them",
+  "welcomeBody": "Pipland is made for kids aged 4–8. Let's ask a grown-up to set things up together.",
+  "welcomeNoAds": "No ads, no purchases",
+  "welcomeNoAdsBody": "Nothing to buy, nothing to distract",
   "welcomeOffline": "Learn offline",
   "welcomeOfflineBody": "Lessons work without the internet",
   "welcomeNoAccount": "No child account needed",
@@ -65,6 +65,7 @@
     }
   },
   "parentArea": "Parent area (grown-ups only)",
+  "profileSettingsHint": "Language and settings (grown-ups only)",
   "soundOn": "Sound on",
   "soundOff": "Sound off",
   "play": "Play",
@@ -226,5 +227,38 @@
   "errorDownloadFailed": "Download failed. Your child's progress isn't affected.",
   "errorDownloadDamaged": "The download was damaged, so it wasn't saved. Please try again.",
   "errorStorageFull": "Not enough space on this device. Remove a pack or free up space.",
-  "offlineLibraryBody": "Downloads and storage"
+  "offlineLibraryBody": "Downloads and storage",
+  "parentAccount": "Parent account",
+  "signInTitle": "Sign in to back up",
+  "signInBody": "We'll email you a sign-in code. Your email is used only to sign in.",
+  "emailLabel": "Email address",
+  "emailInvalid": "Enter a valid email address.",
+  "sendCode": "Send code",
+  "codeLabel": "Code from the email",
+  "codeSentTo": "We sent a code to {email}.",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signIn": "Sign in",
+  "useDifferentEmail": "Use a different email",
+  "codeRejected": "That code didn't work. Check it, or ask for a new one.",
+  "backupConsent": "By turning on backup you agree that we store your email, your child's nickname, age band, language and progress. You can turn it off or delete it at any time.",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "backupOn": "Backup is on. Progress is saved to the cloud.",
+  "backupUnavailable": "Cloud backup isn't available in this version yet.",
+  "cloudNetworkError": "Couldn't reach the server. Check the internet connection and try again.",
+  "cloudRejectedError": "Something went wrong on the server. Please try again.",
+  "deleteCloudNote": "Your cloud backup will be deleted too."
 }

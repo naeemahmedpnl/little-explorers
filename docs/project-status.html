@@ -132,9 +132,9 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
   <h1>Little Explorers: where things stand</h1>
   <p class="lede">A 3D learning app for children aged 4–8, built in Flutter with a Supabase backend. It teaches letters, phonics, writing and numbers in four languages. This report covers what is finished, where each part lives in the repository, what is still needed before launch, and what comes after.</p>
   <div class="meta">
-    <span><b>Date:</b> 30 Nov 2026</span>
+    <span><b>Date:</b> 12 Dec 2026</span>
     <span><b>Repository:</b> naeemahmedpnl/little-explorers</span>
-    <span><b>Latest branch:</b> <code>feature/p0-screens</code> (commit <code>ed3efb1</code>, pushed, PR not opened yet)</span>
+    <span><b>Code:</b> branch <code>docs/status-after-android-check</code> at commit <code>d3a3a47</code> (not merged to <code>main</code> yet)</span>
   </div>
 </header>
 
@@ -144,9 +144,9 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
     <div class="stat"><span class="n">33</span><span class="l">screens designed</span></div>
     <div class="stat"><span class="n">6</span><span class="l">playable activities</span></div>
     <div class="stat"><span class="n">4</span><span class="l">languages (en-US, en-GB, de-DE, ur-PK)</span></div>
-    <div class="stat"><span class="n">62</span><span class="l">automated tests, all passing</span></div>
-    <div class="stat"><span class="n">6,190</span><span class="l">lines of app code</span></div>
-    <div class="stat"><span class="n">896</span><span class="l">lines of tests</span></div>
+    <div class="stat"><span class="n">75</span><span class="l">app tests, all passing (plus backend pgTAP tests)</span></div>
+    <div class="stat"><span class="n">6,216</span><span class="l">lines of app code</span></div>
+    <div class="stat"><span class="n">927</span><span class="l">lines of tests</span></div>
     <div class="stat"><span class="n">15</span><span class="l">database tables, all with row-level security</span></div>
     <div class="stat"><span class="n">575</span><span class="l">lines of backend SQL and TypeScript</span></div>
   </div>
@@ -170,7 +170,8 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
         <li>Onboarding, parent gate, child profile, world map, 6 activities, rewards</li>
         <li>Parent dashboard, settings, privacy centre, offline library</li>
         <li>Works fully offline; progress saved on the phone</li>
-        <li>Missing: sound, ads, parent sign-in, real 3D art</li>
+        <li>Runs on iPhone and on the Android emulator (debug and release builds)</li>
+        <li>Missing: sound, ads, parent sign-in, bundled fonts, real 3D art</li>
       </ul>
     </div>
     <div class="area">
@@ -185,6 +186,8 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
       <div class="area-head"><h3>Git, CI and release</h3><span class="chip part">CI done, release not started</span></div>
       <ul>
         <li>Code on GitHub; CI checks format, analysis, tests, migrations and the edge function on every push</li>
+        <li>PR #1 (P0 screens and Android fixes) merged into <code>main</code></li>
+        <li>CI does not build an Android or iOS app yet</li>
         <li>Not started: signing, store listings, privacy policy</li>
       </ul>
     </div>
@@ -202,21 +205,22 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
         <tr><td>World map</td><td>Four worlds on a path. Alphabet Forest and Number City are open; Creative Island and Explorer Galaxy show "coming soon". Shows stars and an "Up next" card. Mirrored for Urdu.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Letter recognition</td><td>Find the right letter among choices.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Counting, addition, subtraction</td><td>Count objects, add two groups, take objects away. Numbers appear on the objects after a correct answer.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td>Phonics Garden</td><td>Hear a sound, pick the picture that starts with it (for example چ → چاند).</td><td><span class="chip part">Done, no audio yet</span></td></tr>
+        <tr><td>Phonics Garden</td><td>Hear a sound, pick the picture that starts with it (for example چ → چاند). Prompts are spoken by device text-to-speech; real recorded letter sounds are still needed.</td><td><span class="chip part">Needs recorded sounds</span></td></tr>
         <tr><td>Trace &amp; Write</td><td>Trace a letter with a finger. Checks that at least 80% of each stroke is covered. Has a "Watch me" demo and Start over.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Hints and feedback</td><td>Wrong answer gives a gentle hint; right answer gives praise. Stars: 3 at 90%+, 2 at 71%+, otherwise 1.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Completion and rewards</td><td>Stars screen after each activity, break reminder, rewards page.</td><td><span class="chip done">Done</span></td></tr>
         <tr class="group"><td colspan="3">For parents</td></tr>
         <tr><td>Parent gate</td><td>Tap numbers in the order they are spelled out. Locks for 30 seconds after 3 wrong tries.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Dashboard</td><td>Activities completed, stars, average score and a bar per skill.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td>Settings</td><td>Learning options and reduce motion, in the parent's language.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td>Privacy centre</td><td>Explains what is stored. "Delete all" removes learning data from this phone.</td><td><span class="chip part">Phone only</span></td></tr>
+        <tr><td>Settings</td><td>Learning options, sound and voice, reduce motion, in the parent's language.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Privacy centre</td><td>Explains what is stored. Cloud backup switch with parent sign-in (email code), consent recording, sign-out. "Delete all" asks the server to erase cloud data first, then clears this phone.</td><td><span class="chip part">Done, untested with live server</span></td></tr>
         <tr><td>Offline library</td><td>Lists built-in lesson packs per language, downloads newer packs, checks them before installing, shows clear errors (no internet, damaged, storage full).</td><td><span class="chip part">Done, untested with live server</span></td></tr>
         <tr class="group"><td colspan="3">Quality</td></tr>
-        <tr><td>Languages</td><td>127 interface strings in English, British English, German and Urdu. Urdu uses Nastaliq type, right-to-left layout and Urdu digits.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Languages</td><td>127 interface strings in English, British English, German and Urdu. Urdu uses Nastaliq type, right-to-left layout and Urdu digits. All fonts are bundled, so Nastaliq works offline from the first launch.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Error and loading states</td><td>Friendly error screen with retry for lessons and the map; loading skeleton on the map.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td>Accessibility</td><td>Screen-reader labels on game elements; the OS or parent "Reduce motion" setting turns off animations.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td>Tests</td><td>62 tests covering learning rules, content parsing, parent gate, activity flow, storage, offline packs and the app start-up flow.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td>Android</td><td>Every screen checked on a Pixel 9 emulator in Urdu and English: right-to-left layout, Nastaliq, tracing, completion and the parent area. Fixed: Back closing the app on the parent dashboard and setup, a map label hidden behind the "Up next" card, and the missing internet permission in release builds.</td><td><span class="chip part">Emulator only</span></td></tr>
+        <tr><td>Tests</td><td>63 tests covering learning rules, content parsing, parent gate, activity flow, storage, offline packs, the app start-up flow and Android Back on the parent dashboard.</td><td><span class="chip done">Done</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -224,7 +228,7 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
 
 <section>
   <h2>Folder map</h2>
-  <p class="lede">Everything lives in <code>Documents/LittleE</code>. Generated platform folders (<code>ios/</code>, <code>android/</code> and so on) and font files are left out.</p>
+  <p class="lede">Everything lives in <code>Documents/LittleE</code>. Generated platform folders (<code>ios/</code>, <code>android/</code> and so on) are left out.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Path</th><th>What is inside</th><th>Status</th></tr></thead>
@@ -239,14 +243,17 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
         <tr><td class="path">migrations/…initial_schema.sql</td><td>15 tables (parents, child profiles, consents, worlds, modules, activities, translations, questions, achievements, content packs, progress, attempts and more), 7 enum types, row-level security on every table.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">migrations/…sync_and_privacy_functions.sql</td><td><code>sync_progress</code> (uploads attempts once, even if sent twice), <code>request_account_deletion</code>, <code>purge_old_attempts</code> (removes attempts older than 90 days), ownership checks.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">migrations/…content_pack_storage.sql</td><td>Public <code>content-packs</code> storage bucket for lesson downloads.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td class="path">seed.sql</td><td>Worlds, modules, the 6 activities and pack rows. Pack checksums are still placeholders.</td><td><span class="chip part">Needs real checksums</span></td></tr>
-        <tr><td class="path">functions/process-deletions/</td><td>Edge function that carries out deletion requests. Protected by a cron secret.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">seed.sql</td><td>Worlds, modules, the 6 activities and pack rows. Pack checksums are still placeholders, the pack sizes (64–96 MB) look like placeholders too, and there is no en-GB pack row.</td><td><span class="chip part">Needs real pack data</span></td></tr>
+        <tr><td class="path">functions/process-deletions/</td><td>Edge function that carries out deletion requests. Protected by a cron secret. Retries failures with backoff (up to 5 tries), picks up requests stuck in "processing", and reports the ones that need a person.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">migrations/…deletion_retries.sql</td><td>Claims deletion requests safely (row locks), records retries and backoff.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">tests/database/</td><td>pgTAP tests: row-level security (owner can, other parent cannot, anonymous cannot) and the deletion worker. Written; first local run pending.</td><td><span class="chip part">Not run yet</span></td></tr>
+        <tr><td class="path">templates/sign_in_code.html</td><td>Sign-in email that shows the 6-digit code.</td><td><span class="chip done">Done</span></td></tr>
 
         <tr class="group"><td colspan="3">flutter/ (project settings)</td></tr>
         <tr><td class="path">pubspec.yaml</td><td>Packages: flutter_bloc, go_router, drift, supabase_flutter, google_fonts, http, crypto, intl, uuid; tests use bloc_test and mocktail.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">analysis_options.yaml, l10n.yaml, build.yaml</td><td>Strict lint rules, translation generation, database code generation.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">assets/learning_content/&lt;locale&gt;/content.json</td><td>All lesson content per language: worlds, modules, questions, hints, praise, trace strokes. Adding lessons means editing these files, not code.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td class="path">assets/google_fonts/</td><td>Bundled fonts (Baloo 2, Nunito, Noto Nastaliq Urdu, Noto Naskh Arabic) so the app works offline.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">assets/google_fonts/</td><td>Meant to hold the font files (Baloo 2, Nunito, Noto Nastaliq Urdu, Noto Naskh Arabic) so text renders offline. Today it holds only a README listing the files; no <code>.ttf</code> is bundled, and the app downloads fonts on first launch.</td><td><span class="chip todo">Fonts missing</span></td></tr>
 
         <tr class="group"><td colspan="3">flutter/lib/app</td></tr>
         <tr><td class="path">main.dart, app/app.dart</td><td>Start-up: opens the database, connects Supabase when keys are given, sets theme, language and reduce motion.</td><td><span class="chip done">Done</span></td></tr>
@@ -255,8 +262,8 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
 
         <tr class="group"><td colspan="3">flutter/lib/core</td></tr>
         <tr><td class="path">core/design_system/</td><td>Colours, spacing, type, and shared widgets: clay buttons, answer tiles, feedback sheet, Pip mascot, step progress, error view.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td class="path">core/database/</td><td>Local database (Drift/SQLite): profiles, attempts, settings.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td class="path">core/audio/</td><td>Audio interface. Only a silent version exists today.</td><td><span class="chip todo">Not built</span></td></tr>
+        <tr><td class="path">core/database/</td><td>Local database (Drift/SQLite): profiles, attempts, settings. Schema version 2 stores the server-side profile ID.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">core/audio/</td><td>Device text-to-speech for prompts and praise, plus generated sound effects (correct, wrong, finished). Falls back to silence if the device has no voice.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">core/config/env.dart</td><td>Reads <code>SUPABASE_URL</code> and <code>SUPABASE_PUBLISHABLE_KEY</code> at build time.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">core/utils/digits.dart</td><td>Converts digits to Urdu numerals.</td><td><span class="chip done">Done</span></td></tr>
 
@@ -270,11 +277,11 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
         <tr><td class="path">parent_area/</td><td>Dashboard, settings and privacy screens.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">offline/</td><td>Pack catalogue, downloader, safe installer and the offline library screen.</td><td><span class="chip done">Done</span></td></tr>
         <tr><td class="path">profile/</td><td>Child profile model and storage.</td><td><span class="chip done">Done</span></td></tr>
-        <tr><td class="path">sync/</td><td>Uploads unsynced attempts to Supabase. Written and tested, but nothing calls it yet.</td><td><span class="chip part">Not wired up</span></td></tr>
+        <tr><td class="path">sync/</td><td>Parent account (email code sign-in), cloud backup service, progress upload after each activity and on start, server-side deletion.</td><td><span class="chip part">Done, untested with live server</span></td></tr>
         <tr><td class="path">l10n/</td><td>Translation files: <code>app_en.arb</code>, <code>app_en_GB.arb</code>, <code>app_de.arb</code>, <code>app_ur.arb</code>.</td><td><span class="chip done">Done</span></td></tr>
 
         <tr class="group"><td colspan="3">flutter/test</td></tr>
-        <tr><td class="path">test/*.dart</td><td>10 files: learning rules, content parser, parent gate, activity flow, repositories, widgets, app flow, overview, P0 features, shared helpers.</td><td><span class="chip done">Done</span></td></tr>
+        <tr><td class="path">test/</td><td>75 tests: learning rules, content parser, parent gate, activity flow, repositories, widgets, app flow, overview, P0 features, sound effects, cloud backup and sign-in, database upgrade.</td><td><span class="chip done">Done</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -287,26 +294,27 @@ footer { color: var(--ink-3); font-size: 0.88rem; border-top: 1px solid var(--li
   <div class="gaps">
     <h3>Gaps to know about</h3>
     <ul>
-      <li><b>No sound at all.</b> Prompts are not read aloud, and phonics has no letter sounds. A 4-year-old cannot use the app without audio.</li>
-      <li><b>Progress never leaves the phone.</b> The sync code exists, but there is no parent sign-in and nothing triggers an upload.</li>
-      <li><b>"Delete all" only clears this phone.</b> The server-side deletion request is built but not called from the app.</li>
-      <li><b>Only tested on iPhone.</b> Android has not been run yet.</li>
+      <li><b>No Supabase project yet.</b> Sign-in, backup, sync and server-side deletion are built and tested against fakes, but have never talked to a real server.</li>
+      <li><b>No recorded letter sounds.</b> Device text-to-speech reads prompts and praise; phonics needs native-speaker recordings per language.</li>
+      <li><b>Android checked on the emulator only.</b> Start-up took about 8 seconds there, but the emulator itself was slow; it needs measuring on a real phone.</li>
+      <li><b>"Send anonymous crash reports" is on by default</b>, but crash reporting is not built yet. For a kids' app it may be better to start it switched off.</li>
     </ul>
   </div>
 
   <div class="tasks">
-    <div class="task"><span class="pri">P0</span><div class="t">Open the pull request for <code>feature/p0-screens</code> <span class="who">You: run gh auth login</span></div><div class="d">The GitHub CLI is installed. Once you are logged in, the PR text is ready.</div></div>
-    <div class="task"><span class="pri">P0</span><div class="t">Create and connect a Supabase project <span class="who">You: project URL and key</span></div><div class="d">Push the migrations, deploy <code>process-deletions</code>, schedule it and <code>purge_old_attempts</code>, then build the app with the two keys.</div></div>
-    <div class="task"><span class="pri">P0</span><div class="t">Audio: spoken prompts and letter sounds <span class="who">You: decide recordings or text-to-speech</span></div><div class="d">Replace the silent audio service. Phonics needs real recorded sounds per language; prompts and praise can use device text-to-speech at first.</div></div>
-    <div class="task"><span class="pri">P0</span><div class="t">Parent account and sync <span class="who">Claude</span></div><div class="d">Add parent sign-in (email link or Apple/Google), link the child profile, upload attempts when online, and send deletion requests to the server.</div></div>
-    <div class="task"><span class="pri">P0</span><div class="t">Run and fix on Android <span class="who">Claude</span></div><div class="d">Emulator check of every screen, fonts, RTL and the tracing board.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Create and connect a Supabase project <span class="who">You: project URL and key; Claude: test</span></div><div class="d">Follow <code>backend/README.md</code> → "Connect the app": push the migrations, deploy and schedule <code>process-deletions</code>, set the sign-in email template, then build the app with the two keys and test sign-in, backup and deletion end to end.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Record letter sounds <span class="who">You: native-speaker recordings</span></div><div class="d">Text-to-speech and sound effects are in. Phonics still needs real recorded sounds for each letter in each language.</div></div>
+    <div class="task"><span class="pri">P0</span><div class="t">Check on a real Android phone <span class="who">You: connect a phone; Claude: test</span></div><div class="d">The emulator walkthrough passed and its fixes are merged. Still to do on a phone: start-up time, tracing with a real finger, and Nastaliq on a smaller screen.</div></div>
     <div class="task"><span class="pri">P0</span><div class="t">Privacy policy and consent <span class="who">You, with legal review</span></div><div class="d">Required for the App Store Kids category, Google Play Families, COPPA and GDPR-K. The consent tables already exist in the database.</div></div>
-    <div class="task"><span class="pri p1">P1</span><div class="t">Upload lesson packs and real checksums <span class="who">Claude</span></div><div class="d">Put pack files in the <code>content-packs</code> bucket and replace <code>REPLACE_WITH_SHA256</code> in <code>seed.sql</code>, then test a real download.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Upload lesson packs and real checksums <span class="who">Claude</span></div><div class="d">Put pack files in the <code>content-packs</code> bucket, replace <code>REPLACE_WITH_SHA256</code> and the placeholder sizes in <code>seed.sql</code>, add an en-GB pack row, then test a real download.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Run the backend tests <span class="who">Claude</span></div><div class="d">Retries for <code>process-deletions</code> and the pgTAP tests are written and pushed; run <code>supabase test db</code> locally and fix anything that fails.</div></div>
     <div class="task"><span class="pri p1">P1</span><div class="t">Final Pip character and art <span class="who">You: 3D artist</span></div><div class="d">The 3D brief is in the design canvas. Today the app uses a simple drawn mascot and icons.</div></div>
     <div class="task"><span class="pri p1">P1</span><div class="t">Kid-safe ads <span class="who">You: choose ad network; Claude: build</span></div><div class="d">The ad break is designed but not built. Must use child-directed settings (no personalised ads) and appear only between activities.</div></div>
-    <div class="task"><span class="pri p1">P1</span><div class="t">App icon, splash screen and signing <span class="who">Claude, with your developer accounts</span></div><div class="d">Generate icons and splash for both platforms; set up iOS certificates and the Android keystore.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">App icon, splash screen and signing <span class="who">Claude, with your developer accounts</span></div><div class="d">Generate icons and splash for both platforms (Android still shows the Flutter logo); set up iOS certificates and the Android keystore; add an app build to CI.</div></div>
+    <div class="task"><span class="pri p1">P1</span><div class="t">Crash report switch off by default <span class="who">You: decide; Claude: change</span></div><div class="d">The privacy screen offers anonymous crash reports switched on, before any crash reporting exists. Decide the default before launch.</div></div>
     <div class="task"><span class="pri p2">P2</span><div class="t">Store listings <span class="who">You and Claude</span></div><div class="d">Screenshots from the real app (designs exist), descriptions in four languages, age rating forms.</div></div>
     <div class="task"><span class="pri p2">P2</span><div class="t">Crash reporting and privacy-safe analytics <span class="who">Claude</span></div><div class="d">Know about crashes after launch without collecting personal data about children.</div></div>
+    <div class="task"><span class="pri p2">P2</span><div class="t">Tracing: add letter dots <span class="who">Claude</span></div><div class="d">Urdu ب is traced without its dot (nuqta). Add dot strokes to the lesson content for letters that have them.</div></div>
   </div>
 </section>
 
@@ -371,6 +379,6 @@ flutter test</pre>
   </div>
 </section>
 
-<footer>Prepared from the repository on 30 Nov 2026 at commit <code>ed3efb1</code>. Line counts cover tracked <code>.dart</code>, <code>.sql</code> and <code>.ts</code> files.</footer>
+<footer>Prepared from the repository on 30 Nov 2026 at commit <code>bde3d83</code>, after the Android emulator check. Corrected on 1 Dec 2026 after checking the report against the code: fonts, the cloud backup switch, the server profile ID, seed pack data and deletion retries. Line counts cover tracked <code>.dart</code>, <code>.sql</code> and <code>.ts</code> files.</footer>
 
 </div>

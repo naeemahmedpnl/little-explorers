@@ -1,4 +1,4 @@
-package com.littleexplorers.little_explorers
+package com.pipland.kids
 
 import io.flutter.embedding.android.FlutterActivity
 
