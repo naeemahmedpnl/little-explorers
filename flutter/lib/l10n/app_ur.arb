@@ -175,5 +175,19 @@
   "swipeOops": "اوہو!",
   "swipeCardLabel": "کارڈ: {picture}",
   "swipeProgress": "{total} میں سے {done} کارڈ",
-  "swipeDoneBody": "{total} میں سے {right} ٹھیک"
+  "swipeDoneBody": "{total} میں سے {right} ٹھیک",
+  "gameFeedPip": "پپ کو کھلاؤ",
+  "feedPipPrompt": "پپ کو {count} {food} کھلاؤ!",
+  "feedApple": "{count, plural, =1{سیب} other{سیب}}",
+  "feedBanana": "{count, plural, =1{کیلا} other{کیلے}}",
+  "feedStrawberry": "{count, plural, =1{اسٹرابیری} other{اسٹرابیریاں}}",
+  "feedCarrot": "{count, plural, =1{گاجر} other{گاجریں}}",
+  "feedCookie": "{count, plural, =1{بسکٹ} other{بسکٹ}}",
+  "feedPipHungry": "مجھے بھوک لگی ہے!",
+  "feedPipYum": "مزے دار!",
+  "feedPipWrong": "یہ نہیں!",
+  "feedPipHint": "کھانا پپ تک لے جاؤ یا اس پر ٹیپ کرو",
+  "feedPipProgress": "{total} میں سے {done} کھائے",
+  "feedPipPlate": "پلیٹ میں {count} میں سے {fed}",
+  "feedPipDoneBody": "پپ نے {count} چیزیں کھائیں"
 }
