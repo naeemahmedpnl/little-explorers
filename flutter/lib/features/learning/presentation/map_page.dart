@@ -54,11 +54,19 @@ class MapPage extends StatelessWidget {
                 Expanded(
                   child: content == null ? const _MapSkeleton() : _WorldPath(content: content, overview: overview),
                 ),
-                if (overview.upNext case final next?)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s4),
-                    child: _UpNextCard(activity: next),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s4),
+                  child: Row(
+                    children: [
+                      if (overview.upNext case final next?)
+                        Expanded(child: _UpNextCard(activity: next))
+                      else
+                        const Spacer(),
+                      const SizedBox(width: AppSpacing.s3),
+                      const _BubblePopButton(),
+                    ],
                   ),
+                ),
               ],
             );
           },
@@ -418,6 +426,75 @@ class _UpNextCard extends StatelessWidget {
             child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 32),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Opens the Bubble Pop mini-game; sits beside "Up next".
+class _BubblePopButton extends StatelessWidget {
+  const _BubblePopButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final title = context.l10n.gameBubblePop;
+    return ClayPressable(
+      color: AppColors.surface,
+      shade: const Color(0xFFA9C7E6),
+      radius: AppRadius.xl,
+      depth: AppClay.lg - 1,
+      width: 96,
+      height: 88,
+      onTap: () => context.push(Routes.bubblePop),
+      semanticLabel: '${context.l10n.play}: $title',
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(
+            width: 52,
+            height: 44,
+            child: Stack(
+              children: [
+                Positioned(left: 0, top: 6, child: _MiniBubble(size: 34, color: Color(0xFF6FA2FF))),
+                Positioned(right: 0, top: 0, child: _MiniBubble(size: 24, color: Color(0xFFFF9CC2))),
+                Positioned(right: 6, bottom: 0, child: _MiniBubble(size: 18, color: Color(0xFF5CC47C))),
+              ],
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            title,
+            style: context.text.labelSmall!.copyWith(color: AppColors.ink, letterSpacing: 0),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniBubble extends StatelessWidget {
+  const _MiniBubble({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color.withValues(alpha: .35),
+        border: Border.all(color: color, width: 2.5),
+      ),
+      alignment: const Alignment(-.35, -.4),
+      child: Container(
+        width: size * .28,
+        height: size * .2,
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(size)),
       ),
     );
   }
