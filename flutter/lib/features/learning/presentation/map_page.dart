@@ -460,6 +460,20 @@ class _GamesRow extends StatelessWidget {
         Expanded(
           child: _GameButton(title: l10n.gameSwipeSort, route: Routes.swipeSort, art: const _MiniCards()),
         ),
+        const SizedBox(width: AppSpacing.s3),
+        Expanded(
+          child: _GameButton(
+            title: l10n.gameFeedPip,
+            route: Routes.feedPip,
+            art: const SizedBox(
+              width: 44,
+              height: 40,
+              child: Center(
+                child: Text('🍎', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 30, height: 1)),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -480,21 +494,20 @@ class _GameButton extends StatelessWidget {
       shade: const Color(0xFFA9C7E6),
       radius: AppRadius.xl,
       depth: AppClay.md,
-      height: 60,
-      padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.s3, 0, AppSpacing.s2, 0),
+      height: 80,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
       onTap: () => context.push(route),
       semanticLabel: '${context.l10n.play}: $title',
-      child: Row(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           art,
-          const SizedBox(width: AppSpacing.s2),
-          Expanded(
-            child: Text(
-              title,
-              style: context.typo.tile(18).copyWith(color: AppColors.ink),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+          const SizedBox(height: 4),
+          Text(
+            title,
+            style: context.typo.tile(15).copyWith(color: AppColors.ink),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

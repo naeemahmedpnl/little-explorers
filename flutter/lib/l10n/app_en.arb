@@ -374,5 +374,115 @@
         "type": "String"
       }
     }
+  },
+  "gameFeedPip": "Feed Pip",
+  "@gameFeedPip": {
+    "description": "Name of the Feed Pip mini-game, on its map button."
+  },
+  "feedPipPrompt": "Give Pip {count} {food}!",
+  "@feedPipPrompt": {
+    "description": "Ask in Feed Pip, e.g. Give Pip 3 apples!; food is a feedApple-style word.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "feedApple": "{count, plural, =1{apple} other{apples}}",
+  "@feedApple": {
+    "description": "Food word for Feed Pip; count picks singular or plural.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedBanana": "{count, plural, =1{banana} other{bananas}}",
+  "@feedBanana": {
+    "description": "Food word for Feed Pip; count picks singular or plural.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedStrawberry": "{count, plural, =1{strawberry} other{strawberries}}",
+  "@feedStrawberry": {
+    "description": "Food word for Feed Pip; count picks singular or plural.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedCarrot": "{count, plural, =1{carrot} other{carrots}}",
+  "@feedCarrot": {
+    "description": "Food word for Feed Pip; count picks singular or plural.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedCookie": "{count, plural, =1{cookie} other{cookies}}",
+  "@feedCookie": {
+    "description": "Food word for Feed Pip; count picks singular or plural.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedPipHungry": "I'm hungry!",
+  "@feedPipHungry": {
+    "description": "Pip's speech bubble before eating."
+  },
+  "feedPipYum": "Yum!",
+  "@feedPipYum": {
+    "description": "Pip says it after the last piece of an ask."
+  },
+  "feedPipWrong": "Not that one!",
+  "@feedPipWrong": {
+    "description": "Pip says it when given the wrong food."
+  },
+  "feedPipHint": "Drag food to Pip, or tap it",
+  "@feedPipHint": {
+    "description": "Hint under the food tray."
+  },
+  "feedPipProgress": "{done} of {total} eaten",
+  "@feedPipProgress": {
+    "description": "Screen reader label of the progress bar.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPipPlate": "{fed} of {count} on the plate",
+  "@feedPipPlate": {
+    "description": "Screen reader label of the plate under Pip.",
+    "placeholders": {
+      "fed": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPipDoneBody": "Pip ate {count} snacks",
+  "@feedPipDoneBody": {
+    "description": "Line on the done screen.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }
