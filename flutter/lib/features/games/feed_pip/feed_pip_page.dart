@@ -29,6 +29,15 @@ class FeedPipPage extends StatefulWidget {
   /// Pass a seeded one in tests so a round repeats.
   final math.Random? random;
 
+  /// Every line the game can say, for recorded audio (see `tool/voice`).
+  static List<String> spokenLines(AppLocalizations l10n, Locale locale) => [
+    for (final food in Food.values)
+      for (var count = 2; count <= 5; count++) _FeedPipPageState._promptFor(l10n, locale, food, count),
+    for (var fed = 1; fed <= 4; fed++) _FeedPipPageState._countLine(l10n, fed, last: false),
+    for (var fed = 2; fed <= 5; fed++) _FeedPipPageState._countLine(l10n, fed, last: true),
+    l10n.feedPipWrong,
+  ];
+
   static const activityId = 'game.feed_pip';
   static const worldId = 'games';
   static const skill = 'counting';
@@ -97,11 +106,14 @@ class _FeedPipPageState extends State<FeedPipPage> with SingleTickerProviderStat
     Food.cookie => l10n.feedCookie(count),
   };
 
-  String _prompt(FeedTask task) {
-    final l10n = context.l10n;
-    final count = localizeDigits(task.count, Localizations.localeOf(context));
-    return l10n.feedPipPrompt(count, _noun(l10n, task.food, task.count));
-  }
+  String _prompt(FeedTask task) => _promptFor(context.l10n, Localizations.localeOf(context), task.food, task.count);
+
+  static String _promptFor(AppLocalizations l10n, Locale locale, Food food, int count) =>
+      l10n.feedPipPrompt(localizeDigits(count, locale), _noun(l10n, food, count));
+
+  /// Pip counting a bite: "2!", and "3! Yum!" on the last one.
+  static String _countLine(AppLocalizations l10n, int fed, {required bool last}) =>
+      last ? '$fed! ${l10n.feedPipYum}' : '$fed';
 
   void _askAloud() {
     if (_round.finished) return;
@@ -145,7 +157,7 @@ class _FeedPipPageState extends State<FeedPipPage> with SingleTickerProviderStat
     final say = last ? '$count! ${l10n.feedPipYum}' : '$count!';
     HapticFeedback.selectionClick();
     GameKit.effect(context, SoundEffect.correct);
-    GameKit.say(context, last ? '$fed! ${l10n.feedPipYum}' : '$fed');
+    GameKit.say(context, _countLine(l10n, fed, last: last));
     if (!context.reduceMotion) _chomp.forward(from: 0);
     setState(() {
       _mood = PipMood.cheer;

@@ -74,17 +74,19 @@ class CompletionPage extends StatelessWidget {
                 side: BorderSide.none,
               ),
               const Spacer(),
+              // Back to the world's steps, where this one now shows as done and
+              // the next one has opened.
               ClayButton(
-                label: l10n.playAgain,
-                icon: Icons.replay_rounded,
-                onPressed: () => context.pushReplacement(Routes.activity(result.activityId)),
+                label: l10n.continueLabel,
+                icon: Icons.arrow_forward_rounded,
+                onPressed: () => context.go(Routes.world(result.worldId)),
               ),
               const SizedBox(height: AppSpacing.s3),
               ClayButton(
-                label: l10n.backToMap,
+                label: l10n.playAgain,
                 variant: ClayButtonVariant.secondary,
-                icon: Icons.map_outlined,
-                onPressed: () => context.go(Routes.map),
+                icon: Icons.replay_rounded,
+                onPressed: () => context.pushReplacement(Routes.activity(result.activityId)),
               ),
             ],
           ),

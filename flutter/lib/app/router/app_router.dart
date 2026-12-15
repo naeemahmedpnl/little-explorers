@@ -52,10 +52,15 @@ GoRouter buildRouter(AppSessionCubit session) {
         builder: (_, state) => ParentGatePage(next: _safeNext(state.uri.queryParameters['next'])),
       ),
       GoRoute(path: Routes.setup, builder: (_, _) => const SetupPage()),
-      GoRoute(path: Routes.map, builder: (_, _) => const MapPage()),
       GoRoute(
-        path: '/world/:id',
-        builder: (_, state) => WorldPage(worldId: state.pathParameters['id']!),
+        path: Routes.map,
+        builder: (_, _) => const MapPage(),
+        routes: [
+          GoRoute(
+            path: 'world/:id',
+            builder: (_, state) => WorldPage(worldId: state.pathParameters['id']!),
+          ),
+        ],
       ),
       GoRoute(
         path: '/activity/:id',

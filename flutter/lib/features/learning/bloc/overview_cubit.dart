@@ -18,12 +18,20 @@ class OverviewState extends Equatable {
 
   int completedIn(LearningWorld world) => world.activityIds.where(progress.completedActivityIds.contains).length;
 
-  /// A module opens once the previous module in its world has been completed.
+  bool isDone(String activityId) => progress.completedActivityIds.contains(activityId);
+
+  /// A module opens once every step of the module before it is done. One the
+  /// child has already played in stays open, so no progress is ever hidden.
   bool isModuleUnlocked(LearningWorld world, int moduleIndex) {
     if (moduleIndex == 0) return true;
-    final previous = world.modules[moduleIndex - 1];
-    return previous.activityIds.any(progress.completedActivityIds.contains);
+    if (world.modules[moduleIndex].activityIds.any(isDone)) return true;
+    return world.modules[moduleIndex - 1].activityIds.every(isDone);
   }
+
+  /// Steps open one at a time: a step opens once the step before it is done.
+  /// A finished step stays open, to play again.
+  bool isStepUnlocked(LearningModule module, int stepIndex) =>
+      stepIndex == 0 || isDone(module.activityIds[stepIndex]) || isDone(module.activityIds[stepIndex - 1]);
 
   /// The activity a module card opens: the first one not finished yet, or
   /// the first one again once the whole module is done.

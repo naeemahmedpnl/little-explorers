@@ -198,5 +198,7 @@
   "wordTrainLetter": "حرف {letter}",
   "wordTrainLoaded": "ریل میں {total} میں سے {done} حرف",
   "wordTrainProgress": "{total} میں سے {done} لفظ",
-  "wordTrainDoneBody": "تم نے {count} لفظ بنائے"
+  "wordTrainDoneBody": "تم نے {count} لفظ بنائے",
+  "worldStep": "مرحلہ {number}: {title}",
+  "stepDone": "مکمل"
 }

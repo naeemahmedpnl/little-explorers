@@ -31,6 +31,11 @@ class BubblePopPage extends StatefulWidget {
   final math.Random? random;
 
   /// Saved with the result, so the stars count on the map.
+  /// Every line the game can say, for recorded audio (see `tool/voice`).
+  static List<String> spokenLines(AppLocalizations l10n, Locale locale) => [
+    for (final letter in BubbleAlphabet.lettersFor(locale.languageCode)) l10n.bubblePopPrompt(letter),
+  ];
+
   static const activityId = 'game.bubble_pop';
   static const worldId = 'games';
   static const skill = 'letter_recognition';
