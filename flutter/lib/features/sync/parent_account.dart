@@ -142,7 +142,11 @@ class SupabaseParentAccount implements ParentAccount {
 
   @override
   Future<String> createChildProfile(ChildProfile profile) => _call(() async {
-    final row = await _client.from('child_profiles').insert({'parent_id': _uid, ..._fields(profile)}).select('id').single();
+    final row = await _client
+        .from('child_profiles')
+        .insert({'parent_id': _uid, ..._fields(profile)})
+        .select('id')
+        .single();
     return row['id'] as String;
   });
 
