@@ -56,14 +56,13 @@ class MapPage extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s4),
-                  child: Row(
+                  child: Column(
                     children: [
-                      if (overview.upNext case final next?)
-                        Expanded(child: _UpNextCard(activity: next))
-                      else
-                        const Spacer(),
-                      const SizedBox(width: AppSpacing.s3),
-                      const _BubblePopButton(),
+                      const _GamesRow(),
+                      if (overview.upNext case final next?) ...[
+                        const SizedBox(height: AppSpacing.s3),
+                        _UpNextCard(activity: next),
+                      ],
                     ],
                   ),
                 ),
@@ -431,43 +430,104 @@ class _UpNextCard extends StatelessWidget {
   }
 }
 
-/// Opens the Bubble Pop mini-game; sits beside "Up next".
-class _BubblePopButton extends StatelessWidget {
-  const _BubblePopButton();
+/// The mini-games, above "Up next".
+class _GamesRow extends StatelessWidget {
+  const _GamesRow();
 
   @override
   Widget build(BuildContext context) {
-    final title = context.l10n.gameBubblePop;
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Expanded(
+          child: _GameButton(
+            title: l10n.gameBubblePop,
+            route: Routes.bubblePop,
+            art: const SizedBox(
+              width: 44,
+              height: 40,
+              child: Stack(
+                children: [
+                  Positioned(left: 0, top: 6, child: _MiniBubble(size: 30, color: Color(0xFF6FA2FF))),
+                  Positioned(right: 0, top: 0, child: _MiniBubble(size: 20, color: Color(0xFFFF9CC2))),
+                  Positioned(right: 6, bottom: 0, child: _MiniBubble(size: 16, color: Color(0xFF5CC47C))),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.s3),
+        Expanded(
+          child: _GameButton(title: l10n.gameSwipeSort, route: Routes.swipeSort, art: const _MiniCards()),
+        ),
+      ],
+    );
+  }
+}
+
+/// Opens a mini-game.
+class _GameButton extends StatelessWidget {
+  const _GameButton({required this.title, required this.route, required this.art});
+
+  final String title;
+  final String route;
+  final Widget art;
+
+  @override
+  Widget build(BuildContext context) {
     return ClayPressable(
       color: AppColors.surface,
       shade: const Color(0xFFA9C7E6),
       radius: AppRadius.xl,
-      depth: AppClay.lg - 1,
-      width: 96,
-      height: 88,
-      onTap: () => context.push(Routes.bubblePop),
+      depth: AppClay.md,
+      height: 60,
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.s3, 0, AppSpacing.s2, 0),
+      onTap: () => context.push(route),
       semanticLabel: '${context.l10n.play}: $title',
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Row(
         children: [
-          const SizedBox(
-            width: 52,
-            height: 44,
-            child: Stack(
-              children: [
-                Positioned(left: 0, top: 6, child: _MiniBubble(size: 34, color: Color(0xFF6FA2FF))),
-                Positioned(right: 0, top: 0, child: _MiniBubble(size: 24, color: Color(0xFFFF9CC2))),
-                Positioned(right: 6, bottom: 0, child: _MiniBubble(size: 18, color: Color(0xFF5CC47C))),
-              ],
+          art,
+          const SizedBox(width: AppSpacing.s2),
+          Expanded(
+            child: Text(
+              title,
+              style: context.typo.tile(18).copyWith(color: AppColors.ink),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            title,
-            style: context.text.labelSmall!.copyWith(color: AppColors.ink, letterSpacing: 0),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Two tilted cards with a tick and a cross: the Swipe Sort icon.
+class _MiniCards extends StatelessWidget {
+  const _MiniCards();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget card(Color color, IconData icon, double angle) => Transform.rotate(
+      angle: angle,
+      child: Container(
+        width: 24,
+        height: 32,
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: .18),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: color, width: 2.5),
+        ),
+        child: Icon(icon, size: 16, color: color),
+      ),
+    );
+    return SizedBox(
+      width: 44,
+      height: 40,
+      child: Stack(
+        children: [
+          Positioned(left: 0, top: 4, child: card(AppColors.mascot, Icons.close_rounded, -.2)),
+          Positioned(right: 0, top: 2, child: card(AppColors.success, Icons.check_rounded, .2)),
         ],
       ),
     );

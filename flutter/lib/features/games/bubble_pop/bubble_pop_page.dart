@@ -1,13 +1,10 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../app/router/routes.dart';
 import '../../../app/session/app_session_cubit.dart';
 import '../../../core/audio/audio_service.dart';
 import '../../../core/design_system/app_colors.dart';
@@ -17,9 +14,8 @@ import '../../../core/design_system/widgets/clay.dart';
 import '../../../core/design_system/widgets/pip_mascot.dart';
 import '../../../core/utils/digits.dart';
 import '../../../l10n/l10n.dart';
-import '../../learning/data/progress_repository.dart';
 import '../../learning/domain/learning_rules.dart';
-import '../../sync/cloud_backup.dart';
+import '../common/game_shell.dart';
 import 'bubble_pop_round.dart';
 
 /// Bubble Pop: letters float up in bubbles, and the child pops the ones that
@@ -130,15 +126,11 @@ class _BubblePopPageState extends State<BubblePopPage> with SingleTickerProvider
   // ── Sound ──────────────────────────────────────────────────────────────
 
   void _speakPrompt() {
-    final session = context.read<AppSessionCubit>().state;
-    final profile = session.profile;
-    if (!session.settings.voiceOn || profile == null) return;
-    context.read<AudioService>().speak(context.l10n.bubblePopPrompt(_round.target), localeTag: profile.language.tag);
+    GameKit.say(context, context.l10n.bubblePopPrompt(_round.target));
   }
 
   void _effect(SoundEffect effect) {
-    if (!context.read<AppSessionCubit>().state.settings.soundOn) return;
-    context.read<AudioService>().play(effect);
+    GameKit.effect(context, effect);
   }
 
   // ── Placing bubbles ────────────────────────────────────────────────────
@@ -339,16 +331,7 @@ class _BubblePopPageState extends State<BubblePopPage> with SingleTickerProvider
     _result = result;
     _ticker.stop();
     _effect(SoundEffect.complete);
-    final profile = context.read<AppSessionCubit>().state.profile;
-    if (profile != null) {
-      final backup = context.read<CloudBackupService>();
-      unawaited(
-        context.read<ProgressRepository>().recordAttempt(profileId: profile.id, result: result).then((_) {
-          // Back it up if the parent opted in. Never throws.
-          backup.syncNow();
-        }),
-      );
-    }
+    GameKit.save(context, result);
   }
 
   void _restart() {
@@ -366,16 +349,20 @@ class _BubblePopPageState extends State<BubblePopPage> with SingleTickerProvider
     _speakPrompt();
   }
 
-  void _leave() => context.canPop() ? context.pop() : context.go(Routes.map);
+  void _leave() => GameKit.leave(context);
 
   // ── Build ──────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
     final result = _result;
-    if (_phase == _Phase.done && result != null) return _DoneView(result: result, onAgain: _restart);
-
     final l10n = context.l10n;
+    final locale = Localizations.localeOf(context);
+    if (_phase == _Phase.done && result != null) {
+      final body = l10n.bubblePopDoneBody(localizeDigits(result.total, locale));
+      return GameDoneView(result: result, body: body, onAgain: _restart);
+    }
+
     return Scaffold(
       backgroundColor: AppColors.bgSky,
       body: Stack(
@@ -394,7 +381,7 @@ class _BubblePopPageState extends State<BubblePopPage> with SingleTickerProvider
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      const _Clouds(),
+                      const GameClouds(),
                       for (final b in _bubbles)
                         if (!b.gone) _buildBubble(context, b),
                     ],
@@ -406,7 +393,15 @@ class _BubblePopPageState extends State<BubblePopPage> with SingleTickerProvider
           SafeArea(
             child: Column(
               children: [
-                _TopBar(found: _round.found, total: _round.total, onClose: _leave),
+                GameTopBar(
+                  done: _round.found,
+                  total: _round.total,
+                  progressLabel: l10n.bubblePopProgress(
+                    localizeDigits(_round.found, locale),
+                    localizeDigits(_round.total, locale),
+                  ),
+                  onClose: _leave,
+                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, 0),
                   child: _PromptCard(
@@ -507,77 +502,6 @@ class _BubblePopPageState extends State<BubblePopPage> with SingleTickerProvider
                     ),
                   ),
                 ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.found, required this.total, required this.onClose});
-
-  final int found;
-  final int total;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final locale = Localizations.localeOf(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, 0),
-      child: Row(
-        children: [
-          ClayIconButton(
-            icon: Icons.close_rounded,
-            semanticLabel: l10n.close,
-            shade: const Color(0xFFA9C7E6),
-            onPressed: onClose,
-          ),
-          const SizedBox(width: AppSpacing.s3),
-          Expanded(
-            child: Semantics(
-              label: l10n.bubblePopProgress(localizeDigits(found, locale), localizeDigits(total, locale)),
-              excludeSemantics: true,
-              child: Container(
-                height: 16,
-                decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(99)),
-                alignment: AlignmentDirectional.centerStart,
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(end: total == 0 ? 0 : found / total),
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeOut,
-                  builder: (context, v, _) => FractionallySizedBox(
-                    widthFactor: v,
-                    heightFactor: 1,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(99)),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.s3),
-          ExcludeSemantics(
-            child: Container(
-              height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(99),
-                boxShadow: const [BoxShadow(color: Color(0xFFA9C7E6), offset: Offset(0, 4))],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.star_rounded, color: AppColors.accent, size: 24),
-                  const SizedBox(width: AppSpacing.s1),
-                  Text(localizeDigits(found, locale), style: context.typo.tile(18)),
-                ],
               ),
             ),
           ),
@@ -830,118 +754,6 @@ class _WaveBanner extends StatelessWidget {
       curve: Curves.easeOutBack,
       builder: (context, t, child) => Transform.scale(scale: t, child: child),
       child: card,
-    );
-  }
-}
-
-/// Soft clouds behind the bubbles.
-class _Clouds extends StatelessWidget {
-  const _Clouds();
-
-  @override
-  Widget build(BuildContext context) {
-    Widget cloud(double w, double h) => Container(
-      width: w,
-      height: h,
-      decoration: BoxDecoration(color: const Color(0xFFDDF1FF), borderRadius: BorderRadius.circular(h)),
-    );
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: Stack(
-          children: [
-            Positioned(left: -40, top: 320, child: cloud(170, 60)),
-            Positioned(right: -30, top: 520, child: cloud(200, 70)),
-            Positioned(left: 60, bottom: 60, child: cloud(150, 52)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// "Well done, all finished!" with stars and a clear way out.
-class _DoneView extends StatelessWidget {
-  const _DoneView({required this.result, required this.onAgain});
-
-  final ActivityResult result;
-  final VoidCallback onAgain;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final locale = Localizations.localeOf(context);
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.s6),
-          child: Column(
-            children: [
-              const SizedBox(height: AppSpacing.s4),
-              Semantics(
-                label: l10n.starsEarned(result.stars),
-                excludeSemantics: true,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    for (var i = 0; i < 3; i++)
-                      _DoneStar(earned: i < result.stars, big: i == 1, delayMs: 200 + i * 250),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s4),
-              const PipMascot(size: 150, mood: PipMood.cheer),
-              const SizedBox(height: AppSpacing.s3),
-              Text(
-                l10n.bubblePopDoneTitle,
-                style: context.text.displayLarge!.copyWith(fontSize: 40),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.s2),
-              Text(
-                l10n.bubblePopDoneBody(localizeDigits(result.total, locale)),
-                style: context.text.bodyLarge!.copyWith(color: AppColors.ink2),
-                textAlign: TextAlign.center,
-              ),
-              const Spacer(),
-              ClayButton(label: l10n.playAgain, icon: Icons.replay_rounded, onPressed: onAgain),
-              const SizedBox(height: AppSpacing.s3),
-              ClayButton(
-                label: l10n.backToMap,
-                variant: ClayButtonVariant.secondary,
-                icon: Icons.map_outlined,
-                onPressed: () => context.go(Routes.map),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DoneStar extends StatelessWidget {
-  const _DoneStar({required this.earned, required this.big, required this.delayMs});
-
-  final bool earned;
-  final bool big;
-  final int delayMs;
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = Icon(
-      earned ? Icons.star_rounded : Icons.star_outline_rounded,
-      size: big ? 96 : 72,
-      color: earned ? AppColors.accent : AppColors.accentShade.withValues(alpha: .4),
-    );
-    if (context.reduceMotion) return icon;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 500 + delayMs),
-      curve: Interval(delayMs / (500 + delayMs), 1, curve: Curves.elasticOut),
-      builder: (context, t, child) => Transform.scale(scale: t, child: child),
-      child: icon,
     );
   }
 }
