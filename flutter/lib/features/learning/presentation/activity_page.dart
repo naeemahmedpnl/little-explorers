@@ -21,6 +21,7 @@ import '../bloc/activity_bloc.dart';
 import '../data/content_repository.dart';
 import '../data/progress_repository.dart';
 import '../domain/learning_content.dart';
+import 'picture_view.dart';
 import 'picture_words.dart';
 import 'question_visuals.dart';
 import 'trace_board.dart';
@@ -159,15 +160,28 @@ class _ActivityView extends StatelessWidget {
                           ),
                         )
                       else ...[
+                        // The picture may use all the free space (20 objects need it);
+                        // answers stay at the bottom.
                         if (question.visual is! NoVisual)
-                          Flexible(
-                            child: QuestionVisualView(
-                              visual: question.visual,
-                              revealAnswer: state.solved,
-                              onPlaySound: () => _speak(context, question.prompt),
+                          Expanded(
+                            // On a small phone with the feedback sheet open there may be
+                            // no room left; skip the card rather than draw an empty strip.
+                            child: LayoutBuilder(
+                              builder: (context, box) => box.maxHeight < 56
+                                  ? const SizedBox.shrink()
+                                  : Align(
+                                      alignment: Alignment.topCenter,
+                                      child: QuestionVisualView(
+                                        visual: question.visual,
+                                        revealAnswer: state.solved,
+                                        onPlaySound: () => _speak(context, question.prompt),
+                                      ),
+                                    ),
                             ),
-                          ),
-                        const Spacer(),
+                          )
+                        else
+                          const Spacer(),
+                        const SizedBox(height: AppSpacing.s4),
                         _Options(
                           question: question,
                           wrong: state.wrong,
@@ -280,7 +294,11 @@ class _Options extends StatelessWidget {
     final locale = Localizations.localeOf(context);
     final columns = question.options.length == 4 ? 2 : question.options.length;
     final pictures = question.optionLabels.isNotEmpty;
-    final tileHeight = pictures ? 140.0 : (columns == 2 ? 130.0 : 100.0);
+    // Picture choice draws its own art; phonics uses the icon set.
+    final art = question.pictures.isNotEmpty;
+    // With a picture or pattern above, slightly smaller tiles leave it room.
+    final withVisual = art && question.visual is! NoVisual;
+    final tileHeight = withVisual ? 116.0 : (pictures ? 140.0 : (columns == 2 ? 130.0 : 100.0));
     final fontSize = pictures ? 56.0 : (columns == 2 ? 78.0 : 54.0);
     String label(String raw) => question.numeric ? localizeDigits(int.parse(raw), locale) : question.labelFor(raw);
 
@@ -296,8 +314,16 @@ class _Options extends StatelessWidget {
                 width: width,
                 child: AnswerTile(
                   label: label(option),
-                  icon: pictures ? PictureArt.of(option).$1 : null,
-                  iconColor: pictures ? PictureArt.of(option).$2 : null,
+                  icon: pictures && !art ? PictureArt.of(option).$1 : null,
+                  iconColor: pictures && !art ? PictureArt.of(option).$2 : null,
+                  picture: art
+                      ? PictureView(
+                          question.pictures[option]!,
+                          size: withVisual ? (question.captions ? 60 : 80) : (question.captions ? 76 : 96),
+                          dimmed: wrong.contains(option),
+                        )
+                      : null,
+                  showCaption: question.captions,
                   height: tileHeight,
                   fontSize: fontSize,
                   state: solved && question.isCorrect(option)

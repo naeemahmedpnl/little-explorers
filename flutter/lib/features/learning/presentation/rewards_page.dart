@@ -95,7 +95,8 @@ class RewardsPage extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: AppSpacing.s3,
                 crossAxisSpacing: AppSpacing.s3,
-                childAspectRatio: .85,
+                // Nastaliq lines are about twice as tall, so Urdu badges need more room.
+                childAspectRatio: Directionality.of(context) == TextDirection.rtl ? .68 : .85,
                 children: [
                   for (final a in activities)
                     _Badge(
@@ -161,14 +162,17 @@ class _Badge extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.s2),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: context.text.bodySmall!.copyWith(
-                fontWeight: FontWeight.w800,
-                color: earned ? AppColors.ink : AppColors.ink3,
+            // Flexible: with large system text the title shrinks to fit instead of overflowing.
+            Flexible(
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: context.text.bodySmall!.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: earned ? AppColors.ink : AppColors.ink3,
+                ),
               ),
             ),
           ],
