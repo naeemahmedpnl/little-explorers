@@ -556,5 +556,21 @@
         "type": "String"
       }
     }
+  },
+  "worldStep": "Step {number}: {title}",
+  "@worldStep": {
+    "description": "A step in a world module, read by screen readers.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "stepDone": "done",
+  "@stepDone": {
+    "description": "Status of a finished step, read by screen readers."
   }
 }

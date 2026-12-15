@@ -361,7 +361,7 @@ class _WorldNodeState extends State<_WorldNode> with SingleTickerProviderStateMi
         label: '$name, $status',
         excludeSemantics: true,
         child: GestureDetector(
-          onTap: open ? () => context.push(Routes.world(widget.world.id)) : null,
+          onTap: open ? () => context.go(Routes.world(widget.world.id)) : null,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -457,19 +457,27 @@ class _GamesRow extends StatelessWidget {
       _GameButton(title: l10n.gameFeedPip, route: Routes.feedPip, art: const _MiniEmoji('🍎')),
       _GameButton(title: l10n.gameWordTrain, route: Routes.wordTrain, art: const _MiniEmoji('🚂')),
     ];
-    // More games than fit side by side: the row scrolls, and the last tile
+    // More games than fit side by side: the row scrolls, and the next tile
     // peeks in at the edge so a child sees there is more.
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        children: [
-          for (var i = 0; i < games.length; i++) ...[
-            if (i > 0) const SizedBox(width: AppSpacing.s3),
-            SizedBox(width: 118, child: games[i]),
-          ],
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Three tiles and a strip of the fourth, whatever the phone's width:
+        // the row runs on to the screen edge, past the page padding.
+        const peek = 40.0;
+        final tile = math.min(118.0, (box.maxWidth + AppSpacing.s4 - 2 * AppSpacing.s3 - peek) / 3);
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (var i = 0; i < games.length; i++) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.s3),
+                SizedBox(width: tile, child: games[i]),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }
