@@ -290,11 +290,87 @@
     }
   },
   "bubblePopNextLetter": "Great! Next letter",
-  "bubblePopDoneTitle": "Well done, all finished!",
+  "gameDoneTitle": "Well done, all finished!",
   "bubblePopDoneBody": "You popped {count} bubbles",
   "@bubblePopDoneBody": {
     "placeholders": {
       "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSwipeSort": "Swipe Sort",
+  "@gameSwipeSort": {
+    "description": "Name of the yes/no swipe card mini-game, on its map button."
+  },
+  "swipeYes": "Yes",
+  "@swipeYes": {
+    "description": "Yes button in Swipe Sort."
+  },
+  "swipeNo": "No",
+  "@swipeNo": {
+    "description": "No button in Swipe Sort."
+  },
+  "swipeHint": "Swipe the card or tap a button",
+  "@swipeHint": {
+    "description": "Small hint under the Swipe Sort buttons."
+  },
+  "swipeQFruit": "Is it a fruit?",
+  "swipeQAnimal": "Is it an animal?",
+  "swipeQYellow": "Is it yellow?",
+  "swipeQFlies": "Can it fly?",
+  "swipeQSum": "Is this right?",
+  "@swipeQSum": {
+    "description": "Question on a sum card, such as 2 + 3 = 5."
+  },
+  "swipeFactFruit": "It is a fruit.",
+  "@swipeFactFruit": {
+    "description": "Said after a fruit card, to teach the answer."
+  },
+  "swipeFactNotFruit": "It is not a fruit.",
+  "swipeFactAnimal": "It is an animal.",
+  "swipeFactNotAnimal": "It is not an animal.",
+  "swipeFactYellow": "It is yellow.",
+  "swipeFactNotYellow": "It is not yellow.",
+  "swipeFactFlies": "It can fly.",
+  "swipeFactNotFlies": "It cannot fly.",
+  "swipeRight": "Right!",
+  "@swipeRight": {
+    "description": "Feedback for a right answer in Swipe Sort."
+  },
+  "swipeOops": "Oops!",
+  "@swipeOops": {
+    "description": "Gentle feedback for a wrong answer in Swipe Sort."
+  },
+  "swipeCardLabel": "Card: {picture}",
+  "@swipeCardLabel": {
+    "description": "Screen reader label of a card; picture is an emoji or a sum.",
+    "placeholders": {
+      "picture": {
+        "type": "String"
+      }
+    }
+  },
+  "swipeProgress": "{done} of {total} cards",
+  "@swipeProgress": {
+    "description": "Screen reader label of the progress bar.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "swipeDoneBody": "{right} of {total} right",
+  "@swipeDoneBody": {
+    "description": "Line on the done screen.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      },
+      "total": {
         "type": "String"
       }
     }
