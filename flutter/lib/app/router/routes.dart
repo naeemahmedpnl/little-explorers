@@ -15,6 +15,9 @@ abstract final class Routes {
   static const parentOffline = '/parent/offline'; // 24 · 29
   static const parentSignIn = '/parent/sign-in';
 
+  /// Mini-games, outside the worlds.
+  static const bubblePop = '/games/bubble-pop';
+
   static String world(String id) => '/world/$id'; // 08 · 17
   static String activity(String id) => '/activity/$id'; // 05 · 09–12
 

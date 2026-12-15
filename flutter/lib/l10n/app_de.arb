@@ -146,5 +146,12 @@
   "backupUnavailable": "Die Cloud-Sicherung ist in dieser Version noch nicht verfügbar.",
   "cloudNetworkError": "Der Server ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
   "cloudRejectedError": "Auf dem Server ist etwas schiefgelaufen. Bitte versuche es noch einmal.",
-  "deleteCloudNote": "Deine Cloud-Sicherung wird ebenfalls gelöscht."
+  "deleteCloudNote": "Deine Cloud-Sicherung wird ebenfalls gelöscht.",
+  "gameBubblePop": "Bubble Pop",
+  "bubblePopPrompt": "Lass die {letter}-Blasen platzen!",
+  "bubbleLabel": "Blase {letter}",
+  "bubblePopProgress": "{found} von {total} gefunden",
+  "bubblePopNextLetter": "Super! Nächster Buchstabe",
+  "bubblePopDoneTitle": "Super, alles geschafft!",
+  "bubblePopDoneBody": "Du hast {count} Blasen platzen lassen"
 }

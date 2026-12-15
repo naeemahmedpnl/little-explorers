@@ -260,5 +260,43 @@
   "backupUnavailable": "Cloud backup isn't available in this version yet.",
   "cloudNetworkError": "Couldn't reach the server. Check the internet connection and try again.",
   "cloudRejectedError": "Something went wrong on the server. Please try again.",
-  "deleteCloudNote": "Your cloud backup will be deleted too."
+  "deleteCloudNote": "Your cloud backup will be deleted too.",
+  "gameBubblePop": "Bubble Pop",
+  "bubblePopPrompt": "Pop the {letter} bubbles!",
+  "@bubblePopPrompt": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "bubbleLabel": "Bubble {letter}",
+  "@bubbleLabel": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "bubblePopProgress": "{found} of {total} found",
+  "@bubblePopProgress": {
+    "placeholders": {
+      "found": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "bubblePopNextLetter": "Great! Next letter",
+  "bubblePopDoneTitle": "Well done, all finished!",
+  "bubblePopDoneBody": "You popped {count} bubbles",
+  "@bubblePopDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }
