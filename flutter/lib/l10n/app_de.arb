@@ -189,5 +189,14 @@
   "feedPipHint": "Zieh das Essen zu Pip oder tippe es an",
   "feedPipProgress": "{done} von {total} gegessen",
   "feedPipPlate": "{fed} von {count} auf dem Teller",
-  "feedPipDoneBody": "Pip hat {count} Happen gegessen"
+  "feedPipDoneBody": "Pip hat {count} Happen gegessen",
+  "gameWordTrain": "Wortzug",
+  "wordTrainPrompt": "Bau das Wort {word}!",
+  "wordTrainHint": "Zieh einen Buchstaben zum Zug oder tippe ihn an",
+  "wordTrainWrong": "Probier einen anderen Buchstaben!",
+  "wordTrainCheer": "{word}! Tschu-tschu!",
+  "wordTrainLetter": "Buchstabe {letter}",
+  "wordTrainLoaded": "{done} von {total} Buchstaben im Zug",
+  "wordTrainProgress": "{done} von {total} Wörtern",
+  "wordTrainDoneBody": "Du hast {count} Wörter gebaut"
 }
