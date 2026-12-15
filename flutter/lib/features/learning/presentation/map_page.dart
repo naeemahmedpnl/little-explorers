@@ -437,46 +437,56 @@ class _GamesRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
-      children: [
-        Expanded(
-          child: _GameButton(
-            title: l10n.gameBubblePop,
-            route: Routes.bubblePop,
-            art: const SizedBox(
-              width: 44,
-              height: 40,
-              child: Stack(
-                children: [
-                  Positioned(left: 0, top: 6, child: _MiniBubble(size: 30, color: Color(0xFF6FA2FF))),
-                  Positioned(right: 0, top: 0, child: _MiniBubble(size: 20, color: Color(0xFFFF9CC2))),
-                  Positioned(right: 6, bottom: 0, child: _MiniBubble(size: 16, color: Color(0xFF5CC47C))),
-                ],
-              ),
-            ),
+    final games = [
+      _GameButton(
+        title: l10n.gameBubblePop,
+        route: Routes.bubblePop,
+        art: const SizedBox(
+          width: 44,
+          height: 40,
+          child: Stack(
+            children: [
+              Positioned(left: 0, top: 6, child: _MiniBubble(size: 30, color: Color(0xFF6FA2FF))),
+              Positioned(right: 0, top: 0, child: _MiniBubble(size: 20, color: Color(0xFFFF9CC2))),
+              Positioned(right: 6, bottom: 0, child: _MiniBubble(size: 16, color: Color(0xFF5CC47C))),
+            ],
           ),
         ),
-        const SizedBox(width: AppSpacing.s3),
-        Expanded(
-          child: _GameButton(title: l10n.gameSwipeSort, route: Routes.swipeSort, art: const _MiniCards()),
-        ),
-        const SizedBox(width: AppSpacing.s3),
-        Expanded(
-          child: _GameButton(
-            title: l10n.gameFeedPip,
-            route: Routes.feedPip,
-            art: const SizedBox(
-              width: 44,
-              height: 40,
-              child: Center(
-                child: Text('🍎', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 30, height: 1)),
-              ),
-            ),
-          ),
-        ),
-      ],
+      ),
+      _GameButton(title: l10n.gameSwipeSort, route: Routes.swipeSort, art: const _MiniCards()),
+      _GameButton(title: l10n.gameFeedPip, route: Routes.feedPip, art: const _MiniEmoji('🍎')),
+      _GameButton(title: l10n.gameWordTrain, route: Routes.wordTrain, art: const _MiniEmoji('🚂')),
+    ];
+    // More games than fit side by side: the row scrolls, and the last tile
+    // peeks in at the edge so a child sees there is more.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: Row(
+        children: [
+          for (var i = 0; i < games.length; i++) ...[
+            if (i > 0) const SizedBox(width: AppSpacing.s3),
+            SizedBox(width: 118, child: games[i]),
+          ],
+        ],
+      ),
     );
   }
+}
+
+class _MiniEmoji extends StatelessWidget {
+  const _MiniEmoji(this.emoji);
+
+  final String emoji;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 44,
+    height: 40,
+    child: Center(
+      child: Text(emoji, textScaler: TextScaler.noScaling, style: const TextStyle(fontSize: 30, height: 1)),
+    ),
+  );
 }
 
 /// Opens a mini-game.
